@@ -1,0 +1,12 @@
+{
+  "times": [0, 2, 3.9, 4.04, 4.12, 4.3, 4.7, 5.4],
+  "knobs": {},
+  "variants": [
+    { "name": "orange-to-blue", "knobs": { "liquid": "#3A7BFF" } },
+    { "name": "brittle", "knobs": { "snap": 2.5 } },
+    { "name": "early-trigger", "knobs": { "trigger": 70 } },
+    { "name": "big-drop", "knobs": { "dropSize": 70 } },
+    { "name": "heavy-fall", "knobs": { "weight": 3 } },
+    { "name": "light-fall", "knobs": { "weight": 0.5 } }
+  ]
+}

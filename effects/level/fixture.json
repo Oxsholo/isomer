@@ -1,0 +1,15 @@
+{
+  "times": [0],
+  "knobs": {},
+  "variants": [
+    { "name": "tilt-right", "knobs": { "tiltX": 0.65, "tiltY": -0.25, "moveT": 4 } },
+    { "name": "tilt-left", "knobs": { "tiltX": -0.65, "tiltY": 0.25, "moveT": 4 } },
+    { "name": "low-fill", "knobs": { "fill": 0.3 } },
+    { "name": "slosh-start", "knobs": { "tiltX": 0.65, "moveT": 0 } },
+    { "name": "slosh-early", "knobs": { "tiltX": 0.65, "moveT": 0.1 } },
+    { "name": "fresh-slosh", "knobs": { "tiltX": 0.65, "moveT": 0.25 } },
+    { "name": "slosh-return", "knobs": { "tiltX": 0.65, "moveT": 0.5 } },
+    { "name": "slosh-settled", "knobs": { "tiltX": 0.65, "moveT": 1.2 } },
+    { "name": "heavy-slosh", "knobs": { "tiltX": 0.65, "moveT": 0.25, "weight": 3 } }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "times": [0.1, 0.4, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "color-replaced", "knobs": { "color": "#FFB38A" } },
+    { "name": "jitter-high", "knobs": { "jitter": 0.95 } }
+  ]
+}

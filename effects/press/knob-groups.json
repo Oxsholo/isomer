@@ -1,0 +1,34 @@
+{
+  "color": {
+    "group": "Colour",
+    "core": true
+  },
+  "radius": {
+    "group": "Shape",
+    "core": true
+  },
+  "pressDuration": {
+    "group": "Shape",
+    "core": true
+  },
+  "pressedScale": {
+    "group": "Shape",
+    "core": true
+  },
+  "downStiffness": {
+    "group": "Shape",
+    "core": false
+  },
+  "downDamping": {
+    "group": "Motion",
+    "core": false
+  },
+  "upStiffness": {
+    "group": "Shape",
+    "core": false
+  },
+  "upDamping": {
+    "group": "Motion",
+    "core": false
+  }
+}

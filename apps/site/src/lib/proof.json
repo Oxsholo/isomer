@@ -1,0 +1,8 @@
+{
+  "_comment": "The parity page's side-by-side: which effects it offers and the deliberate mistake its wrong-knob switch shows. scripts/sync-effects.mjs copies these variants' browser captures (and only these) next to the base captures.",
+  "sets": [
+    { "name": "ember", "variant": "horizon-raised" },
+    { "name": "shallows", "variant": "tilted" },
+    { "name": "wetink", "variant": "feather-tripled" }
+  ]
+}

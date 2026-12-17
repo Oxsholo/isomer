@@ -1,0 +1,54 @@
+{
+  "block": {
+    "group": "Colour",
+    "core": true
+  },
+  "sheenColor": {
+    "group": "Colour",
+    "core": false
+  },
+  "sheenStrength": {
+    "group": "Light",
+    "core": true
+  },
+  "sheenWidth": {
+    "group": "Light",
+    "core": false
+  },
+  "rows": {
+    "group": "Shape",
+    "core": true
+  },
+  "cornerRadius": {
+    "group": "Shape",
+    "core": false
+  },
+  "lineWidths": {
+    "group": "Shape",
+    "core": false
+  },
+  "avatarSize": {
+    "group": "Shape",
+    "core": false
+  },
+  "speed": {
+    "group": "Motion",
+    "core": true
+  },
+  "pause": {
+    "group": "Motion",
+    "core": false
+  },
+  "angle": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "lightFollow": {
+    "group": "Interaction",
+    "core": false
+  }
+}

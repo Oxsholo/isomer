@@ -1,0 +1,42 @@
+{
+  "ink": {
+    "group": "Colour",
+    "core": true
+  },
+  "layerCount": {
+    "group": "Shape",
+    "core": true
+  },
+  "shadowSoftness": {
+    "group": "Light",
+    "core": true
+  },
+  "depth": {
+    "group": "Interaction",
+    "core": false
+  },
+  "driftSpeed": {
+    "group": "Motion",
+    "core": true
+  },
+  "tintFalloff": {
+    "group": "Colour",
+    "core": false
+  },
+  "shadowLean": {
+    "group": "Light",
+    "core": false
+  },
+  "backGlow": {
+    "group": "Light",
+    "core": false
+  },
+  "ridgeHeight": {
+    "group": "Shape",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

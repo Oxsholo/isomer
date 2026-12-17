@@ -1,0 +1,26 @@
+{
+  "paper": {
+    "group": "Colour",
+    "core": true
+  },
+  "inkTint": {
+    "group": "Colour",
+    "core": true
+  },
+  "depth": {
+    "group": "Interaction",
+    "core": true
+  },
+  "wallSoftness": {
+    "group": "Shape",
+    "core": true
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

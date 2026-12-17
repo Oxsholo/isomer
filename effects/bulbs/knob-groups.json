@@ -1,0 +1,50 @@
+{
+  "bulb": {
+    "group": "Colour",
+    "core": true
+  },
+  "board": {
+    "group": "Colour",
+    "core": false
+  },
+  "halo": {
+    "group": "Light",
+    "core": true
+  },
+  "brightness": {
+    "group": "Light",
+    "core": false
+  },
+  "glass": {
+    "group": "Light",
+    "core": false
+  },
+  "bulbSize": {
+    "group": "Shape",
+    "core": false
+  },
+  "spacing": {
+    "group": "Shape",
+    "core": true
+  },
+  "deadBulbs": {
+    "group": "Shape",
+    "core": false
+  },
+  "chaseSpeed": {
+    "group": "Motion",
+    "core": true
+  },
+  "pattern": {
+    "group": "Motion",
+    "core": false
+  },
+  "flicker": {
+    "group": "Texture",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

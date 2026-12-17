@@ -1,0 +1,42 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "tickColour": {
+    "group": "Colour",
+    "core": true
+  },
+  "border": {
+    "group": "Colour",
+    "core": false
+  },
+  "boxSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "cornerRadius": {
+    "group": "Shape",
+    "core": false
+  },
+  "strokeWidth": {
+    "group": "Shape",
+    "core": false
+  },
+  "drawSpeed": {
+    "group": "Motion",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": false
+  },
+  "dampingRatio": {
+    "group": "Motion",
+    "core": false
+  },
+  "fillGlow": {
+    "group": "Light",
+    "core": false
+  }
+}

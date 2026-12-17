@@ -1,0 +1,22 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "pile": {
+    "group": "Shape",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": true
+  },
+  "relax": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

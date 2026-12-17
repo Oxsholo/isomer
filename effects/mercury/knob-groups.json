@@ -1,0 +1,38 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "trackHeight": {
+    "group": "Shape",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": true
+  },
+  "split": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "windowTint": {
+    "group": "Colour",
+    "core": false
+  },
+  "trackTone": {
+    "group": "Colour",
+    "core": false
+  },
+  "lampStrength": {
+    "group": "Light",
+    "core": false
+  },
+  "windowHeight": {
+    "group": "Light",
+    "core": false
+  }
+}

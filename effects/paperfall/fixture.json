@@ -1,0 +1,9 @@
+{
+  "times": [0, 0.12, 0.4, 0.85, 1.6, 2.8, 6],
+  "knobs": {},
+  "variants": [
+    { "name": "cream-paper", "knobs": { "baseColor": "#DCCBA3", "tintSpread": 0.35 } },
+    { "name": "broad-burst", "knobs": { "spreadAngle": 1.4, "count": 120 } },
+    { "name": "heavy-paper", "knobs": { "gravity": 1.6, "drag": 1.2 } }
+  ]
+}

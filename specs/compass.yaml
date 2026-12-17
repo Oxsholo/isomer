@@ -1,0 +1,161 @@
+name: compass
+kind: surface
+description: A red-tipped compass needle swings past its new heading and settles with weight. Fine dial marks, a polished pivot and a quiet glass reflection sit over a dark face. Transparent outside the dial.
+surface: { transparent: true }
+poster: { t: 3 }
+settleAt: 3
+knobs:
+  accent:   { type: color, default: "#C94B40", group: Colour, core: true }
+  # size is reserved by the compiler; diameter is the dial size in points.
+  diameter: { type: float, default: 224, min: 96, max: 320, group: Shape, core: true }
+  weight:   { type: float, default: 1.2, min: 0.5, max: 3, group: Motion, core: true }
+  ticks:    { type: float, default: 1, min: 0.5, max: 2, group: Shape, core: true }
+  grain:    { type: float, default: 0.18, min: 0, max: 0.8, group: Texture, core: false }
+  # Turns the room's window around the dial, in degrees clockwise. The bezel's bright arc, the bevel lit on the needle, the pivot highlight, the needle's shadow and the glass reflection all turn together.
+  lightAngle: { type: float, default: 0, min: -180, max: 180, group: Light, core: false }
+  # How strong the window's reflection in the cover glass is. 0 is uncoated glass with no reflection; 3 is a bright sheen across the upper dial.
+  glare: { type: float, default: 1.0, min: 0.0, max: 3.0, group: Light, core: false }
+  # Half the needle's width at the pivot, as a fraction of the dial radius. Low is a slender survey needle; high is a broad, stubby pocket needle. Its shadow follows.
+  needleWidth: { type: float, default: 0.068, min: 0.04, max: 0.11, group: Shape, core: false }
+  # How much the needle overshoots before it settles. Low swings past the heading several times; high settles almost without overshoot.
+  damping: { type: float, default: 0.52, min: 0.3, max: 0.9, group: Motion, core: false }
+# Radians clockwise from north. A new heading retargets from the needle's current angle.
+inputs: [time, size, { name: heading, default: 0.65 }, { name: fromHeading, default: -1.2 }]
+live:
+  # Hosts feed a heading for tilt or north. The generic press source toggles its state between 0 and 1.
+  event:
+    trigger: press
+    state: heading
+    from: fromHeading
+    spring: { stiffness: "170 / clamp(weight, 0.5, 3)", dampingRatio: "clamp(damping, 0.3, 0.9)" }
+fixture:
+  times: [0, 0.08, 0.18, 0.35, 0.7, 1.4, 3]
+  variants:
+    - { name: brass-tip, knobs: { accent: "#CBA25D" } }
+    - { name: large-dial, knobs: { diameter: 312 } }
+    - { name: heavy-needle, knobs: { weight: 3 } }
+    - { name: west, knobs: { heading: -1.5707963 } }
+    - { name: pale-dial, knobs: { accent: "#702C2A" } }
+    - { name: lamp-east, knobs: { lightAngle: 120 } }
+    - { name: loose-swing, knobs: { damping: 0.3 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  helpers: [spring]
+  source: |
+    float compass_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // Range reduction and an eleventh-order polynomial, never hardware trig for a pixel edge.
+    // cos(a) is the same polynomial at a + pi/2. Both the needle and every tick use this pair.
+    float compass_sine(float a) {
+        float x = a - 6.283185307 * floor((a + 3.141592654) / 6.283185307);
+        if (x > 1.570796327) x = 3.141592654 - x;
+        if (x < -1.570796327) x = -3.141592654 - x;
+        float x2 = x * x;
+        return x * (1.0 - x2 * (0.166666667 - x2 * (0.00833333333 - x2 * (0.000198412698 - x2 * (0.00000275573192 - x2 * 0.0000000250521084)))));
+    }
+    vec2 compass_direction(float a) {
+        return vec2(compass_sine(a), compass_sine(a + 1.570796327));
+    }
+    vec2 compass_turn(vec2 v, float s, float c) {
+        return vec2(v.x * c - v.y * s, v.x * s + v.y * c);
+    }
+    float compass_triangle(vec2 p, float len, float width) {
+        // An isosceles blade, with its base across the pivot and its tip at positive y.
+        vec2 side = normalize(vec2(len, width));
+        return max(dot(vec2(abs(p.x), p.y), side) - width * side.x, -p.y);
+    }
+    vec4 compass(vec2 uv, vec2 sizePts, float t, float heading, float fromHeading, vec3 accent, float diameter, float weight, float ticks, float grain, float lightAngle, float glare, float needleWidth, float damping) {
+        float D = min(clamp(diameter, 96.0, 320.0), min(sizePts.x, sizePts.y) * 0.9);
+        float R = max(D * 0.5, 1.0);
+        vec2 p = (uv - vec2(0.5)) * sizePts;
+        float radial = length(p);
+        float coverage = 1.0 - smoothstep(-0.35, 0.35, radial - R);
+        if (coverage <= 0.0) return vec4(0.0);
+        vec2 dir = radial > 0.001 ? p / radial : vec2(0.0, 1.0);
+        float turn = lightAngle * -0.0174532925;
+        float ls = compass_sine(turn);
+        float lh = compass_sine(turn * 0.5);
+        float lc = 1.0 - 2.0 * lh * lh;
+        vec2 windowDir = compass_turn(normalize(vec2(-0.65, 0.76)), ls, lc);
+        float facing = dot(dir, windowDir);
+        float daylight = 1.0 - smoothstep(0.26, 0.38, dot(accent, vec3(0.2126, 0.7152, 0.0722)));
+        float tooth = compass_hash(floor(uv * sizePts * 3.0)) - 0.5;
+        vec3 face = mix(vec3(0.058, 0.064, 0.066), vec3(0.87, 0.85, 0.80), daylight);
+        face *= 1.0 - 0.25 * smoothstep(0.45 * R, 0.93 * R, radial);
+        face += tooth * clamp(grain, 0.0, 0.8) * mix(0.09, 0.065, daylight);
+        // A still machined bezel: its bright arc faces a window at the upper left.
+        float shine = max(facing, 0.0);
+        float rim = 0.1 + 0.34 * shine * shine * shine + 0.06 * max(-facing, 0.0);
+        float lip = 1.0 - smoothstep(0.0, 1.1, abs(radial - R * 0.955));
+        vec3 bezel = vec3(0.84, 0.85, 0.82) * rim + vec3(lip * 0.11);
+        vec3 col = mix(face, bezel, smoothstep(R * 0.91 - 0.3, R * 0.91 + 0.3, radial));
+        float innerRim = 1.0 - smoothstep(0.1, 0.7, abs(radial - R * 0.89));
+        col = mix(col, vec3(0.01), innerRim * 0.8);
+        // Default is one tick every ten degrees. Count stays a multiple of four for fixed cardinal marks.
+        float count = 4.0 * floor(clamp(ticks, 0.5, 2.0) * 9.0 + 0.5);
+        float quarter = count * 0.25;
+        float tickMask = 0.0;
+        for (int i = 0; i < 72; i++) {
+            float index = float(i);
+            if (index < count) {
+                float cardinal = 1.0 - step(0.25, abs(index - quarter * floor(index / quarter + 0.5)));
+                vec2 axis = compass_direction(index * 6.283185307 / count);
+                float along = dot(p, axis), across = dot(p, vec2(axis.y, -axis.x));
+                float lo = mix(0.76, 0.64, cardinal) * R;
+                float hi = 0.855 * R;
+                float width = mix(0.42, 1.1, cardinal);
+                float sd = max(abs(across) - width, max(lo - along, along - hi));
+                tickMask = max(tickMask, 1.0 - smoothstep(-0.25, 0.25, sd));
+            }
+        }
+        vec3 markings = mix(vec3(0.59, 0.59, 0.55), vec3(0.24, 0.24, 0.21), daylight);
+        col = mix(col, markings, tickMask);
+        // A fixed north pip is cut into the dial, independent of the moving needle.
+        float northPip = compass_triangle(vec2(p.x, p.y - 0.57 * R), 0.06 * R, 0.026 * R);
+        col = mix(col, accent * 0.7, 1.0 - smoothstep(-0.25, 0.25, northPip));
+        float spring = isomer_spring(min(max(t, 0.0), 3.0), 170.0 / clamp(weight, 0.5, 3.0), clamp(damping, 0.3, 0.9));
+        float angle = mix(fromHeading, heading, spring);
+        vec2 needle = compass_direction(angle);
+        vec2 crossNeedle = vec2(needle.y, -needle.x);
+        vec2 blade = vec2(dot(p, crossNeedle), dot(p, needle));
+        // The needle casts a small offset shadow onto the stationary dial beneath it.
+        vec2 displaced = p - compass_turn(vec2(1.1, -1.7), ls, lc);
+        vec2 shadowPt = vec2(dot(displaced, crossNeedle), dot(displaced, needle));
+        float shadowEdge = min(compass_triangle(shadowPt, 0.68 * R, needleWidth * R), compass_triangle(-shadowPt, 0.53 * R, needleWidth * R));
+        col *= 1.0 - 0.65 * (1.0 - smoothstep(-0.3, 2.3, shadowEdge));
+        float front = 1.0 - smoothstep(-0.3, 0.3, compass_triangle(blade, 0.68 * R, needleWidth * R));
+        float back = 1.0 - smoothstep(-0.3, 0.3, compass_triangle(-blade, 0.53 * R, needleWidth * R));
+        // Two bevels catch the same window. The middle crease remains crisp as the blade turns.
+        float bevel = smoothstep(-0.3, 0.3, blade.x);
+        float lightSide = dot(crossNeedle, windowDir);
+        float folded = mix(0.71 - 0.23 * lightSide, 0.71 + 0.23 * lightSide, bevel);
+        col = mix(col, accent * folded + vec3(0.08, 0.055, 0.04), front);
+        col = mix(col, vec3(0.86, 0.85, 0.79) * folded, back);
+        // Polished pivot cap, seated above the two blades.
+        float capR = max(0.055 * R, 3.0);
+        float cap = 1.0 - smoothstep(capR - 0.3, capR + 0.3, radial);
+        vec2 capPt = p / capR;
+        float capZ = sqrt(max(1.0 - dot(capPt, capPt), 0.0));
+        vec3 capSun = normalize(vec3(-0.5, 0.65, 0.7));
+        capSun.xy = compass_turn(capSun.xy, ls, lc);
+        float capLight = max(dot(vec3(capPt, capZ), capSun), 0.0);
+        vec3 capColor = vec3(0.61, 0.61, 0.56) * (0.18 + capLight * 0.74);
+        capColor += vec3(0.22) * capLight * capLight * capLight * capLight * capLight * capLight;
+        col = mix(col, capColor, cap);
+        // A broad window reflected in the glass. It is on the dial, never on the host outside it.
+        float band = dot(p / R, compass_turn(normalize(vec2(0.45, 0.9)), ls, lc)) - 0.38;
+        float glass = (1.0 - smoothstep(0.0, 0.48, abs(band))) * (1.0 - smoothstep(0.7 * R, 0.9 * R, radial)) * glare;
+        col += vec3(0.038, 0.042, 0.044) * glass * mix(1.0, 0.6, daylight);
+        return vec4(clamp(col, vec3(0.0), vec3(1.0)) * coverage, coverage);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }

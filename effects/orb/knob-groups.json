@@ -1,0 +1,42 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "orbSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "swirl": {
+    "group": "Shape",
+    "core": true
+  },
+  "breath": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "rimWhite": {
+    "group": "Colour",
+    "core": false
+  },
+  "lightHeight": {
+    "group": "Light",
+    "core": false
+  },
+  "poolGlow": {
+    "group": "Light",
+    "core": false
+  },
+  "smokeScale": {
+    "group": "Texture",
+    "core": false
+  },
+  "smokeSpeed": {
+    "group": "Motion",
+    "core": false
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "fog": {
+    "group": "Shape",
+    "core": true
+  },
+  "regrow": {
+    "group": "Motion",
+    "core": true
+  },
+  "beads": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "skyTone": {
+    "group": "Colour",
+    "core": false
+  },
+  "fogLight": {
+    "group": "Light",
+    "core": false
+  },
+  "bloom": {
+    "group": "Light",
+    "core": false
+  },
+  "softFocus": {
+    "group": "Shape",
+    "core": false
+  },
+  "mottle": {
+    "group": "Texture",
+    "core": false
+  },
+  "fingerWidth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

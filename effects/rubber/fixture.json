@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.08, 0.18, 0.45, 0.8, 2, 5],
+  "knobs": {},
+  "variants": [
+    { "name": "graphite", "knobs": { "rubberColour": "#3F4851", "highlight": "#B7C3C8" } },
+    { "name": "released", "knobs": { "pressure": 0, "fromPressure": 1 } },
+    { "name": "resting", "knobs": { "pressure": 0 } },
+    { "name": "square-shoulders", "knobs": { "cornerRadius": 12 } }
+  ]
+}

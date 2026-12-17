@@ -1,0 +1,10 @@
+{
+  "times": [0, 1, 3.4, 7],
+  "knobs": {},
+  "variants": [
+    { "name": "accent-replaced", "knobs": { "accent": "#3D7AFF" } },
+    { "name": "horizon-raised", "knobs": { "horizon": 0.55 } },
+    { "name": "flat-world", "knobs": { "planetSize": 3, "falloff": 5 } },
+    { "name": "pure-flame", "knobs": { "whiteHot": 0, "rays": 24 } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "times": [0, 1.64, 1.88, 2.3, 4, 7.7],
+  "knobs": {},
+  "variants": [
+    { "name": "warm-flash", "knobs": { "flash": "#E8C9A2" } },
+    { "name": "daylight", "knobs": { "sky": "#B6C0CE", "cloud": "#48515F", "flash": "#F7F7FF" } },
+    { "name": "deep-billows", "knobs": { "billows": 1 } },
+    { "name": "no-bolt", "knobs": { "boltChance": 0 } },
+    { "name": "pointer", "knobs": { "px": 0.15, "py": 0.8 } }
+  ]
+}

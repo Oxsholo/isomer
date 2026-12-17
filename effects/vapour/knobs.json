@@ -1,0 +1,1 @@
+{ "ink": "#EFE8DA", "smoke": "#CFC6B6", "ground": "#0E0D0C", "lift": 150.0, "wispScale": 1.0, "erosion": 0.6, "density": 1.6, "rise": 1.0, "curl": 1.0, "softness": 0.5, "grain": 0.5, "glow": 0.5, "spread": 1.4, "clumping": 0.9 }

@@ -1,0 +1,44 @@
+name: pullDrop
+kind: surface
+description: "Test fixture for the scroll live sources (scroll.y and scroll.overscroll). Not an effect."
+knobs:
+  liquid: { type: color, default: "#FF7A3D" }
+  reach:  { type: float, default: 140, min: 40, max: 400 }   # points of pull for a full stretch
+# pull: points the scroll view is pulled past its top. scrolled: points it has scrolled. Both are 0 at rest.
+inputs:
+  - time
+  - size
+  - { name: pull, default: 0 }
+  - { name: scrolled, default: 0 }
+live:
+  inputs: { pull: scroll.overscroll, scrolled: scroll.y }
+fixture:
+  times: [0]
+  variants:
+    - { name: pulled, knobs: { pull: 100, scrolled: 160 } }
+    - { name: short-reach, knobs: { pull: 100, scrolled: 160, reach: 60 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    vec4 pullDrop(vec2 uv, vec2 size, float t, vec3 liquid, float reach, float pull, float scrolled) {
+        // points from the top edge, centre; y up, so everything below the top edge is negative
+        vec2 p = (uv - vec2(0.5, 1.0)) * size;
+        float stretch = clamp(pull / reach, 0.0, 1.0);
+        float len = 150.0 * stretch;
+        // a capsule from the top edge down to a bead, thin at the neck, round at the bead
+        vec2 ba = vec2(0.0, -len);
+        float h = clamp(dot(p, ba) / max(dot(ba, ba), 0.0001), 0.0, 1.0);
+        float neck = mix(14.0, 5.0, stretch) * (1.0 - 0.6 * smoothstep(0.0, 0.7, h));
+        float bead = mix(10.0, 22.0, stretch);
+        float d = length(p - ba * h) - mix(neck, bead, smoothstep(0.55, 1.0, h));
+        float drop = (1.0 - smoothstep(-1.0, 1.0, d)) * step(0.001, stretch);
+        // a ruler tick on the right edge that rides down with the scroll offset
+        float tickY = size.y - 60.0 - clamp(scrolled, 0.0, 600.0);
+        float tick = (1.0 - smoothstep(1.0, 2.0, abs(uv.y * size.y - tickY))) * step(size.x - 36.0, uv.x * size.x);
+        float a = clamp(drop + tick, 0.0, 1.0);
+        return vec4(mix(liquid, vec3(1.0), tick) * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas }

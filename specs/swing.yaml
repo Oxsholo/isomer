@@ -1,0 +1,157 @@
+name: swing
+kind: micro
+description: Letters suspended from a cafe rail on individual chains. A scroll flick kicks each pendulum, with the capital and wider letters moving more slowly, then the sign settles.
+knobs:
+  ink: { type: color, default: "#E8DBB8", group: Colour, core: true }
+  weight: { type: float, default: 1, min: 0.65, max: 1.8, group: Motion, core: true }
+  damping: { type: float, default: 0.12, min: 0.06, max: 0.4, group: Motion, core: true }
+  kick: { type: float, default: 220, min: -360, max: 360, group: Interaction, core: true }
+  wall: { type: color, default: "#111815", group: Colour }
+  metal: { type: color, default: "#8D8A74", group: Colour }
+  letterSize: { type: float, default: 48, min: 40, max: 58, group: Shape }
+  spacing: { type: float, default: 1, min: 0.85, max: 1.05, group: Shape }
+  chainLength: { type: float, default: 54, min: 32, max: 82, group: Shape }
+  chainWidth: { type: float, default: 1.4, min: 0.8, max: 2.4, group: Shape }
+  scrollInfluence: { type: float, default: 0.12, min: 0.04, max: 0.2, group: Interaction }
+inputs: [time, kick, scroll]
+poster: { t: 0.24 }
+live:
+  inputs: { kick: scroll.velocity }
+motion:
+  pendulum0: { stiffness: "34 / (weight * 1.48) * 54 / chainLength", dampingRatio: damping }
+  pendulum1: { stiffness: "34 / (weight * 1.1) * 54 / chainLength", dampingRatio: damping }
+  pendulum2: { stiffness: "34 / (weight * 1.04) * 54 / chainLength", dampingRatio: damping }
+  pendulum3: { stiffness: "34 / (weight * 1.12) * 54 / chainLength", dampingRatio: damping }
+  pendulum4: { stiffness: "34 / (weight * 0.64) * 54 / chainLength", dampingRatio: damping }
+  pendulum5: { stiffness: "34 / (weight * 1.08) * 54 / chainLength", dampingRatio: damping }
+  pendulum6: { stiffness: "34 / (weight * 0.78) * 54 / chainLength", dampingRatio: damping }
+  pendulum7: { stiffness: "34 / (weight * 1.04) * 54 / chainLength", dampingRatio: damping }
+animations:
+  angle0: [{ spring: pendulum0, from: 0, to: 0, initialVelocity: "clamp(0.25 * kick * 1 * scrollInfluence / 0.12, -95, 95)" }]
+  angle1: [{ spring: pendulum1, from: 0, to: 0, initialVelocity: "clamp(0.25 * kick * 0.77 * scrollInfluence / 0.12, -95, 95)" }]
+  angle2: [{ spring: pendulum2, from: 0, to: 0, initialVelocity: "clamp(0.25 * kick * 0.86 * scrollInfluence / 0.12, -95, 95)" }]
+  angle3: [{ spring: pendulum3, from: 0, to: 0, initialVelocity: "clamp(0.25 * kick * 0.91 * scrollInfluence / 0.12, -95, 95)" }]
+  angle4: [{ spring: pendulum4, from: 0, to: 0, initialVelocity: "clamp(0.25 * kick * 0.78 * scrollInfluence / 0.12, -95, 95)" }]
+  angle5: [{ spring: pendulum5, from: 0, to: 0, initialVelocity: "clamp(0.25 * kick * 0.83 * scrollInfluence / 0.12, -95, 95)" }]
+  angle6: [{ spring: pendulum6, from: 0, to: 0, initialVelocity: "clamp(0.25 * kick * 0.93 * scrollInfluence / 0.12, -95, 95)" }]
+  angle7: [{ spring: pendulum7, from: 0, to: 0, initialVelocity: "clamp(0.25 * kick * 0.72 * scrollInfluence / 0.12, -95, 95)" }]
+scene:
+  - rect: { id: wallFace, w: 2400, h: 2400, fill: wall }
+  - rect: { id: rail, w: "432 * spacing * 0.82", h: 3, y: -98, radius: 1.5, fill: metal }
+  - circle: { id: hook0, d: 6, x: "-177 * spacing * 0.82", y: -98, fill: metal }
+  - circle: { id: hookHole0, d: 3.5, x: "-177 * spacing * 0.82", y: -98, fill: wall }
+  - rect: { id: chain0, w: chainWidth, h: chainLength, x: "-177 * spacing * 0.82", y: "-98 + chainLength / 2", radius: "chainWidth / 2", fill: metal, rotate: angle0, anchor: ["chainWidth / 2", 0] }
+  - rect: { id: link0n0, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-177 * spacing * 0.82", y: "-98 + chainLength * 0.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle0, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 0.5 / 8"] }
+  - rect: { id: link0n1, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-177 * spacing * 0.82", y: "-98 + chainLength * 1.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle0, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 1.5 / 8"] }
+  - rect: { id: link0n2, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-177 * spacing * 0.82", y: "-98 + chainLength * 2.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle0, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 2.5 / 8"] }
+  - rect: { id: link0n3, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-177 * spacing * 0.82", y: "-98 + chainLength * 3.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle0, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 3.5 / 8"] }
+  - rect: { id: link0n4, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-177 * spacing * 0.82", y: "-98 + chainLength * 4.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle0, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 4.5 / 8"] }
+  - rect: { id: link0n5, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-177 * spacing * 0.82", y: "-98 + chainLength * 5.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle0, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 5.5 / 8"] }
+  - rect: { id: link0n6, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-177 * spacing * 0.82", y: "-98 + chainLength * 6.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle0, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 6.5 / 8"] }
+  - rect: { id: link0n7, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-177 * spacing * 0.82", y: "-98 + chainLength * 7.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle0, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 7.5 / 8"] }
+  - text: { id: edge0, string: "O", font: Mona Sans, sizePts: letterSize, weight: 600, w: "45 * letterSize / 58", h: "letterSize * 1.2", x: "-177 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.35", fill: "mix(wall, ink, 0.34)", offsetX: 0.8, offsetY: 1.4, rotate: angle0, anchor: ["45 * letterSize / 116", "letterSize * 0.25 - chainLength"] }
+  - text: { id: letter0, string: "O", font: Mona Sans, sizePts: letterSize, weight: 600, w: "45 * letterSize / 58", h: "letterSize * 1.2", x: "-177 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.35", fill: ink, rotate: angle0, anchor: ["45 * letterSize / 116", "letterSize * 0.25 - chainLength"] }
+  - circle: { id: hook1, d: 6, x: "-122 * spacing * 0.82", y: -98, fill: metal }
+  - circle: { id: hookHole1, d: 3.5, x: "-122 * spacing * 0.82", y: -98, fill: wall }
+  - rect: { id: chain1, w: chainWidth, h: chainLength, x: "-122 * spacing * 0.82", y: "-98 + chainLength / 2", radius: "chainWidth / 2", fill: metal, rotate: angle1, anchor: ["chainWidth / 2", 0] }
+  - rect: { id: link1n0, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-122 * spacing * 0.82", y: "-98 + chainLength * 0.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle1, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 0.5 / 8"] }
+  - rect: { id: link1n1, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-122 * spacing * 0.82", y: "-98 + chainLength * 1.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle1, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 1.5 / 8"] }
+  - rect: { id: link1n2, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-122 * spacing * 0.82", y: "-98 + chainLength * 2.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle1, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 2.5 / 8"] }
+  - rect: { id: link1n3, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-122 * spacing * 0.82", y: "-98 + chainLength * 3.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle1, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 3.5 / 8"] }
+  - rect: { id: link1n4, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-122 * spacing * 0.82", y: "-98 + chainLength * 4.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle1, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 4.5 / 8"] }
+  - rect: { id: link1n5, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-122 * spacing * 0.82", y: "-98 + chainLength * 5.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle1, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 5.5 / 8"] }
+  - rect: { id: link1n6, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-122 * spacing * 0.82", y: "-98 + chainLength * 6.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle1, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 6.5 / 8"] }
+  - rect: { id: link1n7, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-122 * spacing * 0.82", y: "-98 + chainLength * 7.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle1, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 7.5 / 8"] }
+  - text: { id: edge1, string: "p", font: Mona Sans, sizePts: letterSize, weight: 600, w: "34 * letterSize / 58", h: "letterSize * 1.2", x: "-122 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: "mix(wall, ink, 0.34)", offsetX: 0.8, offsetY: 1.4, rotate: angle1, anchor: ["34 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - text: { id: letter1, string: "p", font: Mona Sans, sizePts: letterSize, weight: 600, w: "34 * letterSize / 58", h: "letterSize * 1.2", x: "-122 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: ink, rotate: angle1, anchor: ["34 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - circle: { id: hook2, d: 6, x: "-71 * spacing * 0.82", y: -98, fill: metal }
+  - circle: { id: hookHole2, d: 3.5, x: "-71 * spacing * 0.82", y: -98, fill: wall }
+  - rect: { id: chain2, w: chainWidth, h: chainLength, x: "-71 * spacing * 0.82", y: "-98 + chainLength / 2", radius: "chainWidth / 2", fill: metal, rotate: angle2, anchor: ["chainWidth / 2", 0] }
+  - rect: { id: link2n0, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-71 * spacing * 0.82", y: "-98 + chainLength * 0.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle2, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 0.5 / 8"] }
+  - rect: { id: link2n1, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-71 * spacing * 0.82", y: "-98 + chainLength * 1.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle2, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 1.5 / 8"] }
+  - rect: { id: link2n2, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-71 * spacing * 0.82", y: "-98 + chainLength * 2.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle2, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 2.5 / 8"] }
+  - rect: { id: link2n3, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-71 * spacing * 0.82", y: "-98 + chainLength * 3.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle2, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 3.5 / 8"] }
+  - rect: { id: link2n4, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-71 * spacing * 0.82", y: "-98 + chainLength * 4.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle2, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 4.5 / 8"] }
+  - rect: { id: link2n5, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-71 * spacing * 0.82", y: "-98 + chainLength * 5.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle2, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 5.5 / 8"] }
+  - rect: { id: link2n6, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-71 * spacing * 0.82", y: "-98 + chainLength * 6.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle2, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 6.5 / 8"] }
+  - rect: { id: link2n7, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-71 * spacing * 0.82", y: "-98 + chainLength * 7.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle2, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 7.5 / 8"] }
+  - text: { id: edge2, string: "e", font: Mona Sans, sizePts: letterSize, weight: 600, w: "33 * letterSize / 58", h: "letterSize * 1.2", x: "-71 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: "mix(wall, ink, 0.34)", offsetX: 0.8, offsetY: 1.4, rotate: angle2, anchor: ["33 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - text: { id: letter2, string: "e", font: Mona Sans, sizePts: letterSize, weight: 600, w: "33 * letterSize / 58", h: "letterSize * 1.2", x: "-71 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: ink, rotate: angle2, anchor: ["33 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - circle: { id: hook3, d: 6, x: "-20 * spacing * 0.82", y: -98, fill: metal }
+  - circle: { id: hookHole3, d: 3.5, x: "-20 * spacing * 0.82", y: -98, fill: wall }
+  - rect: { id: chain3, w: chainWidth, h: chainLength, x: "-20 * spacing * 0.82", y: "-98 + chainLength / 2", radius: "chainWidth / 2", fill: metal, rotate: angle3, anchor: ["chainWidth / 2", 0] }
+  - rect: { id: link3n0, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-20 * spacing * 0.82", y: "-98 + chainLength * 0.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle3, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 0.5 / 8"] }
+  - rect: { id: link3n1, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-20 * spacing * 0.82", y: "-98 + chainLength * 1.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle3, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 1.5 / 8"] }
+  - rect: { id: link3n2, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-20 * spacing * 0.82", y: "-98 + chainLength * 2.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle3, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 2.5 / 8"] }
+  - rect: { id: link3n3, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-20 * spacing * 0.82", y: "-98 + chainLength * 3.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle3, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 3.5 / 8"] }
+  - rect: { id: link3n4, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-20 * spacing * 0.82", y: "-98 + chainLength * 4.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle3, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 4.5 / 8"] }
+  - rect: { id: link3n5, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-20 * spacing * 0.82", y: "-98 + chainLength * 5.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle3, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 5.5 / 8"] }
+  - rect: { id: link3n6, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-20 * spacing * 0.82", y: "-98 + chainLength * 6.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle3, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 6.5 / 8"] }
+  - rect: { id: link3n7, w: chainWidth, h: "chainLength / 8 + 0.5", x: "-20 * spacing * 0.82", y: "-98 + chainLength * 7.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle3, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 7.5 / 8"] }
+  - text: { id: edge3, string: "n", font: Mona Sans, sizePts: letterSize, weight: 600, w: "34 * letterSize / 58", h: "letterSize * 1.2", x: "-20 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: "mix(wall, ink, 0.34)", offsetX: 0.8, offsetY: 1.4, rotate: angle3, anchor: ["34 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - text: { id: letter3, string: "n", font: Mona Sans, sizePts: letterSize, weight: 600, w: "34 * letterSize / 58", h: "letterSize * 1.2", x: "-20 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: ink, rotate: angle3, anchor: ["34 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - circle: { id: hook4, d: 6, x: "58 * spacing * 0.82", y: -98, fill: metal }
+  - circle: { id: hookHole4, d: 3.5, x: "58 * spacing * 0.82", y: -98, fill: wall }
+  - rect: { id: chain4, w: chainWidth, h: chainLength, x: "58 * spacing * 0.82", y: "-98 + chainLength / 2", radius: "chainWidth / 2", fill: metal, rotate: angle4, anchor: ["chainWidth / 2", 0] }
+  - rect: { id: link4n0, w: chainWidth, h: "chainLength / 8 + 0.5", x: "58 * spacing * 0.82", y: "-98 + chainLength * 0.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle4, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 0.5 / 8"] }
+  - rect: { id: link4n1, w: chainWidth, h: "chainLength / 8 + 0.5", x: "58 * spacing * 0.82", y: "-98 + chainLength * 1.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle4, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 1.5 / 8"] }
+  - rect: { id: link4n2, w: chainWidth, h: "chainLength / 8 + 0.5", x: "58 * spacing * 0.82", y: "-98 + chainLength * 2.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle4, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 2.5 / 8"] }
+  - rect: { id: link4n3, w: chainWidth, h: "chainLength / 8 + 0.5", x: "58 * spacing * 0.82", y: "-98 + chainLength * 3.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle4, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 3.5 / 8"] }
+  - rect: { id: link4n4, w: chainWidth, h: "chainLength / 8 + 0.5", x: "58 * spacing * 0.82", y: "-98 + chainLength * 4.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle4, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 4.5 / 8"] }
+  - rect: { id: link4n5, w: chainWidth, h: "chainLength / 8 + 0.5", x: "58 * spacing * 0.82", y: "-98 + chainLength * 5.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle4, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 5.5 / 8"] }
+  - rect: { id: link4n6, w: chainWidth, h: "chainLength / 8 + 0.5", x: "58 * spacing * 0.82", y: "-98 + chainLength * 6.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle4, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 6.5 / 8"] }
+  - rect: { id: link4n7, w: chainWidth, h: "chainLength / 8 + 0.5", x: "58 * spacing * 0.82", y: "-98 + chainLength * 7.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle4, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 7.5 / 8"] }
+  - text: { id: edge4, string: "l", font: Mona Sans, sizePts: letterSize, weight: 600, w: "16 * letterSize / 58", h: "letterSize * 1.2", x: "58 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.35", fill: "mix(wall, ink, 0.34)", offsetX: 0.8, offsetY: 1.4, rotate: angle4, anchor: ["16 * letterSize / 116", "letterSize * 0.25 - chainLength"] }
+  - text: { id: letter4, string: "l", font: Mona Sans, sizePts: letterSize, weight: 600, w: "16 * letterSize / 58", h: "letterSize * 1.2", x: "58 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.35", fill: ink, rotate: angle4, anchor: ["16 * letterSize / 116", "letterSize * 0.25 - chainLength"] }
+  - circle: { id: hook5, d: 6, x: "95 * spacing * 0.82", y: -98, fill: metal }
+  - circle: { id: hookHole5, d: 3.5, x: "95 * spacing * 0.82", y: -98, fill: wall }
+  - rect: { id: chain5, w: chainWidth, h: chainLength, x: "95 * spacing * 0.82", y: "-98 + chainLength / 2", radius: "chainWidth / 2", fill: metal, rotate: angle5, anchor: ["chainWidth / 2", 0] }
+  - rect: { id: link5n0, w: chainWidth, h: "chainLength / 8 + 0.5", x: "95 * spacing * 0.82", y: "-98 + chainLength * 0.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle5, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 0.5 / 8"] }
+  - rect: { id: link5n1, w: chainWidth, h: "chainLength / 8 + 0.5", x: "95 * spacing * 0.82", y: "-98 + chainLength * 1.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle5, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 1.5 / 8"] }
+  - rect: { id: link5n2, w: chainWidth, h: "chainLength / 8 + 0.5", x: "95 * spacing * 0.82", y: "-98 + chainLength * 2.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle5, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 2.5 / 8"] }
+  - rect: { id: link5n3, w: chainWidth, h: "chainLength / 8 + 0.5", x: "95 * spacing * 0.82", y: "-98 + chainLength * 3.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle5, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 3.5 / 8"] }
+  - rect: { id: link5n4, w: chainWidth, h: "chainLength / 8 + 0.5", x: "95 * spacing * 0.82", y: "-98 + chainLength * 4.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle5, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 4.5 / 8"] }
+  - rect: { id: link5n5, w: chainWidth, h: "chainLength / 8 + 0.5", x: "95 * spacing * 0.82", y: "-98 + chainLength * 5.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle5, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 5.5 / 8"] }
+  - rect: { id: link5n6, w: chainWidth, h: "chainLength / 8 + 0.5", x: "95 * spacing * 0.82", y: "-98 + chainLength * 6.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle5, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 6.5 / 8"] }
+  - rect: { id: link5n7, w: chainWidth, h: "chainLength / 8 + 0.5", x: "95 * spacing * 0.82", y: "-98 + chainLength * 7.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle5, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 7.5 / 8"] }
+  - text: { id: edge5, string: "a", font: Mona Sans, sizePts: letterSize, weight: 600, w: "33 * letterSize / 58", h: "letterSize * 1.2", x: "95 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: "mix(wall, ink, 0.34)", offsetX: 0.8, offsetY: 1.4, rotate: angle5, anchor: ["33 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - text: { id: letter5, string: "a", font: Mona Sans, sizePts: letterSize, weight: 600, w: "33 * letterSize / 58", h: "letterSize * 1.2", x: "95 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: ink, rotate: angle5, anchor: ["33 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - circle: { id: hook6, d: 6, x: "137 * spacing * 0.82", y: -98, fill: metal }
+  - circle: { id: hookHole6, d: 3.5, x: "137 * spacing * 0.82", y: -98, fill: wall }
+  - rect: { id: chain6, w: chainWidth, h: chainLength, x: "137 * spacing * 0.82", y: "-98 + chainLength / 2", radius: "chainWidth / 2", fill: metal, rotate: angle6, anchor: ["chainWidth / 2", 0] }
+  - rect: { id: link6n0, w: chainWidth, h: "chainLength / 8 + 0.5", x: "137 * spacing * 0.82", y: "-98 + chainLength * 0.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle6, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 0.5 / 8"] }
+  - rect: { id: link6n1, w: chainWidth, h: "chainLength / 8 + 0.5", x: "137 * spacing * 0.82", y: "-98 + chainLength * 1.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle6, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 1.5 / 8"] }
+  - rect: { id: link6n2, w: chainWidth, h: "chainLength / 8 + 0.5", x: "137 * spacing * 0.82", y: "-98 + chainLength * 2.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle6, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 2.5 / 8"] }
+  - rect: { id: link6n3, w: chainWidth, h: "chainLength / 8 + 0.5", x: "137 * spacing * 0.82", y: "-98 + chainLength * 3.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle6, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 3.5 / 8"] }
+  - rect: { id: link6n4, w: chainWidth, h: "chainLength / 8 + 0.5", x: "137 * spacing * 0.82", y: "-98 + chainLength * 4.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle6, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 4.5 / 8"] }
+  - rect: { id: link6n5, w: chainWidth, h: "chainLength / 8 + 0.5", x: "137 * spacing * 0.82", y: "-98 + chainLength * 5.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle6, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 5.5 / 8"] }
+  - rect: { id: link6n6, w: chainWidth, h: "chainLength / 8 + 0.5", x: "137 * spacing * 0.82", y: "-98 + chainLength * 6.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle6, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 6.5 / 8"] }
+  - rect: { id: link6n7, w: chainWidth, h: "chainLength / 8 + 0.5", x: "137 * spacing * 0.82", y: "-98 + chainLength * 7.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle6, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 7.5 / 8"] }
+  - text: { id: edge6, string: "t", font: Mona Sans, sizePts: letterSize, weight: 600, w: "23 * letterSize / 58", h: "letterSize * 1.2", x: "137 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.26", fill: "mix(wall, ink, 0.34)", offsetX: 0.8, offsetY: 1.4, rotate: angle6, anchor: ["23 * letterSize / 116", "letterSize * 0.34 - chainLength"] }
+  - text: { id: letter6, string: "t", font: Mona Sans, sizePts: letterSize, weight: 600, w: "23 * letterSize / 58", h: "letterSize * 1.2", x: "137 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.26", fill: ink, rotate: angle6, anchor: ["23 * letterSize / 116", "letterSize * 0.34 - chainLength"] }
+  - circle: { id: hook7, d: 6, x: "183 * spacing * 0.82", y: -98, fill: metal }
+  - circle: { id: hookHole7, d: 3.5, x: "183 * spacing * 0.82", y: -98, fill: wall }
+  - rect: { id: chain7, w: chainWidth, h: chainLength, x: "183 * spacing * 0.82", y: "-98 + chainLength / 2", radius: "chainWidth / 2", fill: metal, rotate: angle7, anchor: ["chainWidth / 2", 0] }
+  - rect: { id: link7n0, w: chainWidth, h: "chainLength / 8 + 0.5", x: "183 * spacing * 0.82", y: "-98 + chainLength * 0.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle7, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 0.5 / 8"] }
+  - rect: { id: link7n1, w: chainWidth, h: "chainLength / 8 + 0.5", x: "183 * spacing * 0.82", y: "-98 + chainLength * 1.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle7, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 1.5 / 8"] }
+  - rect: { id: link7n2, w: chainWidth, h: "chainLength / 8 + 0.5", x: "183 * spacing * 0.82", y: "-98 + chainLength * 2.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle7, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 2.5 / 8"] }
+  - rect: { id: link7n3, w: chainWidth, h: "chainLength / 8 + 0.5", x: "183 * spacing * 0.82", y: "-98 + chainLength * 3.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle7, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 3.5 / 8"] }
+  - rect: { id: link7n4, w: chainWidth, h: "chainLength / 8 + 0.5", x: "183 * spacing * 0.82", y: "-98 + chainLength * 4.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle7, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 4.5 / 8"] }
+  - rect: { id: link7n5, w: chainWidth, h: "chainLength / 8 + 0.5", x: "183 * spacing * 0.82", y: "-98 + chainLength * 5.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle7, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 5.5 / 8"] }
+  - rect: { id: link7n6, w: chainWidth, h: "chainLength / 8 + 0.5", x: "183 * spacing * 0.82", y: "-98 + chainLength * 6.5 / 8", radius: "chainWidth / 2", fill: "mix(metal, ink, 0.3)", rotate: angle7, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 6.5 / 8"] }
+  - rect: { id: link7n7, w: chainWidth, h: "chainLength / 8 + 0.5", x: "183 * spacing * 0.82", y: "-98 + chainLength * 7.5 / 8", radius: "chainWidth / 2", fill: "mix(wall, metal, 0.62)", rotate: angle7, anchor: ["chainWidth / 2", "(chainLength / 8 + 0.5) / 2 - chainLength * 7.5 / 8"] }
+  - text: { id: edge7, string: "e", font: Mona Sans, sizePts: letterSize, weight: 600, w: "33 * letterSize / 58", h: "letterSize * 1.2", x: "183 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: "mix(wall, ink, 0.34)", offsetX: 0.8, offsetY: 1.4, rotate: angle7, anchor: ["33 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+  - text: { id: letter7, string: "e", font: Mona Sans, sizePts: letterSize, weight: 600, w: "33 * letterSize / 58", h: "letterSize * 1.2", x: "183 * spacing * 0.82", y: "-98 + chainLength + letterSize * 0.13", fill: ink, rotate: angle7, anchor: ["33 * letterSize / 116", "letterSize * 0.47 - chainLength"] }
+platforms:
+  ios: { view: SwingView }
+  web: { mount: dom, demo: demo.js, background: "#111815" }
+fixture:
+  parity: geometry
+  times: [0, 0.18, 0.42, 0.85, 1.7, 4, 8]
+  variants:
+    - { name: heavier, knobs: { weight: 1.8 } }
+    - { name: damped, knobs: { damping: 0.4 } }
+    - { name: reverse, knobs: { kick: -360 } }
+rules:
+  - Native Mona Sans letters, each suspended from its own pivot. Compare geometry and colour only. Native glyph rasterisation differs across platforms; no text mask or frame-identical claim.
+  - The iOS host passes kick in points per second. A flick adds initial velocity while carrying each pendulum position; no native web overscroll is assumed.

@@ -1,0 +1,46 @@
+{
+  "paper": {
+    "group": "Colour",
+    "core": true
+  },
+  "line": {
+    "group": "Colour",
+    "core": true
+  },
+  "tint": {
+    "group": "Colour",
+    "core": false
+  },
+  "hillShade": {
+    "group": "Light",
+    "core": false
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "interval": {
+    "group": "Shape",
+    "core": true
+  },
+  "terrainScale": {
+    "group": "Shape",
+    "core": true
+  },
+  "indexEvery": {
+    "group": "Shape",
+    "core": false
+  },
+  "lineWeight": {
+    "group": "Shape",
+    "core": false
+  },
+  "driftSpeed": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

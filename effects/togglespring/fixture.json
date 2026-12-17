@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.06, 0.12, 0.2, 0.3, 0.45, 0.8],
+  "knobs": {},
+  "variants": [
+    { "name": "soft", "knobs": { "moveStiffness": 190 } },
+    { "name": "no-overshoot", "knobs": { "moveDamping": 1 } }
+  ]
+}

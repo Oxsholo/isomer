@@ -1,0 +1,26 @@
+{
+  "light": {
+    "group": "Colour",
+    "core": true
+  },
+  "tint": {
+    "group": "Colour",
+    "core": true
+  },
+  "rainAmount": {
+    "group": "Shape",
+    "core": true
+  },
+  "dropSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "runSpeed": {
+    "group": "Motion",
+    "core": false
+  },
+  "fog": {
+    "group": "Shape",
+    "core": false
+  }
+}

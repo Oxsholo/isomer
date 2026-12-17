@@ -1,0 +1,12 @@
+{
+  "times": [0, 0.7, 1.5, 3, 5],
+  "knobs": {},
+  "variants": [
+    { "name": "green-bulbs", "knobs": { "bulb": "#7DFFB0" } },
+    { "name": "blue-board", "knobs": { "board": "#12344B" } },
+    { "name": "chase-off", "knobs": { "chaseSpeed": 0, "flicker": 0 } },
+    { "name": "alternate-chase", "knobs": { "pattern": 1 } },
+    { "name": "large-grid", "knobs": { "spacing": 5.4, "bulbSize": 1 } },
+    { "name": "fine-grid", "knobs": { "spacing": 3.2, "bulbSize": 0.5 } }
+  ]
+}

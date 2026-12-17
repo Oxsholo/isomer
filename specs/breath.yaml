@@ -1,0 +1,192 @@
+name: breath
+kind: surface
+description: A cold window fogged by breath. A finger clears a streak to the night street beyond; condensation beads gather at its edges and the fog grows back.
+poster: { t: 2.4 }
+knobs:
+  accent: { type: color, default: "#EDBC82", group: Colour, core: true }
+  fog:    { type: float, default: 0.82, min: 0.0, max: 1.0, group: Shape, core: true }
+  regrow: { type: float, default: 4.8, min: 1.0, max: 8.0, group: Motion, core: true }
+  beads:  { type: float, default: 0.7, min: 0.0, max: 1.0, group: Shape, core: true }
+  grain:  { type: float, default: 0.35, min: 0.0, max: 1.0, group: Texture, core: false }
+  # How bright the night sky is behind the street. 0 is black; 3 is a deep blue dusk.
+  skyTone: { type: float, default: 1.0, min: 0.0, max: 3.0, group: Colour, core: false }
+  # How brightly the fog glows with room light. Low is a dim grey film; high is a bright milky one.
+  fogLight: { type: float, default: 0.86, min: 0.4, max: 1.4, group: Light, core: false }
+  # The soft halo around each street light. 0 leaves bare discs; high gives wide, wet glows.
+  bloom: { type: float, default: 0.30, min: 0.0, max: 0.9, group: Light, core: false }
+  # How blurred the buildings and windows are through the fog, in points. Low keeps them nearly sharp.
+  softFocus: { type: float, default: 12.0, min: 3.0, max: 28.0, group: Shape, core: false }
+  # How cloudy and patchy the fog is. 0 is an even film.
+  mottle: { type: float, default: 0.22, min: 0.0, max: 0.6, group: Texture, core: false }
+  # How wide a streak the finger clears, as a multiple of the default.
+  fingerWidth: { type: float, default: 1.0, min: 0.5, max: 2.0, group: Interaction, core: false }
+inputs: [time, size]
+live:
+  inputs:
+    trail: { samples: 32 }
+fixture:
+  times: [0, 1.45, 2.4, 4.2, 8.2]
+  trail: [[0.13, 0.29, 1.3], [0.16, 0.32097, 1.334], [0.19, 0.35056, 1.368], [0.22, 0.37875, 1.402], [0.25, 0.40556, 1.436], [0.28, 0.43097, 1.47], [0.31, 0.455, 1.504], [0.34, 0.47764, 1.538], [0.37, 0.49889, 1.572], [0.4, 0.51875, 1.606], [0.43, 0.53722, 1.64], [0.46, 0.55431, 1.674], [0.49, 0.57, 1.708], [0.52, 0.58431, 1.742], [0.55, 0.59722, 1.776], [0.58, 0.60875, 1.81], [0.61, 0.61889, 1.844], [0.64, 0.62764, 1.878], [0.67, 0.635, 1.912], [0.7, 0.64097, 1.946], [0.73, 0.64556, 1.98], [0.76, 0.64875, 2.014], [0.79, 0.65056, 2.048], [0.82, 0.65097, 2.082], [0.85, 0.65, 2.116]]
+  variants:
+    - { name: cold-lights, knobs: { accent: "#8EBACB" } }
+    - { name: thin-fog, knobs: { fog: 0.28 } }
+    - { name: quick-regrowth, knobs: { regrow: 1.2 } }
+    - { name: daylight, knobs: { accent: "#E1E9EB" } }
+    - { name: bright-fog, knobs: { fogLight: 1.3, mottle: 0.55 } }
+    - { name: wide-finger, knobs: { fingerWidth: 2.0, bloom: 0.9 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // Integer lattice noise. The glass and the street are still; only the wipe ages.
+    vec2 breath_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return vec2(float(q.x) * (1.0 / 4294967296.0), float(q.y) * (1.0 / 4294967296.0));
+    }
+    float breath_noise(vec2 p) {
+        vec2 i = floor(p), f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(breath_hash(i).x, breath_hash(i + vec2(1.0, 0.0)).x, u.x),
+                   mix(breath_hash(i + vec2(0.0, 1.0)).x, breath_hash(i + vec2(1.0)).x, u.x), u.y);
+    }
+    float breath_box(vec2 p, vec2 centre, vec2 halfSize, float feather) {
+        vec2 q = abs(p - centre) - halfSize;
+        float d = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0);
+        return 1.0 - smoothstep(-feather, feather, d);
+    }
+    // A row of street lights at several depths, facades at the horizon and rain on the road.
+    // Distant lights retain an optical disc through clear glass; condensation adds a wider halo.
+    vec3 breath_scene(vec2 uv, vec2 size, float focus, vec3 accent, float pale, float skyTone, float bloom, float softFocus) {
+        vec2 pt = uv * size;
+        float span = max(min(size.x, size.y), 1.0);
+        float blur = mix(softFocus, 0.65, focus);
+        vec3 sky = mix(vec3(0.060, 0.090, 0.118) * skyTone, vec3(0.64, 0.72, 0.77), pale);
+        vec3 col = sky * (0.60 + 0.40 * uv.y);
+        float horizon = 1.0 / (1.0 + (uv.y - 0.49) * (uv.y - 0.49) * 42.0);
+        col += mix(vec3(0.085, 0.077, 0.065), vec3(0.16), pale) * horizon;
+        float street = 1.0 - smoothstep(0.21, 0.40, uv.y);
+        col = mix(col, mix(vec3(0.035, 0.050, 0.067), sky * 0.74, pale), street);
+        // Narrow roof heights form a continuous, quiet silhouette rather than isolated rectangles.
+        for (int i = 0; i < 13; i++) {
+            vec2 h = breath_hash(vec2(float(i), 113.0));
+            vec2 centre = size * vec2((float(i) + 0.5) / 13.0, 0.41 + h.y * 0.11);
+            float height = size.y * (0.08 + 0.08 * h.x);
+            float facade = breath_box(pt, centre, vec2(size.x * 0.041, height), blur);
+            col *= 1.0 - facade * mix(0.24, 0.18, pale);
+            float window = breath_box(pt, centre + vec2(size.x * 0.010, height * 0.26), vec2(span * 0.004, span * 0.009), blur * 0.65);
+            col += mix(accent, vec3(0.35, 0.42, 0.45), pale) * window * 0.20;
+        }
+        for (int i = 0; i < 16; i++) {
+            vec2 h = breath_hash(vec2(float(i), 31.0));
+            vec2 k = breath_hash(vec2(float(i), 67.0));
+            float x = 0.045 + float(i) * 0.061;
+            float y = 0.45 + h.y * 0.18;
+            // Foreground shop lights sit under the arc swept by the frozen finger stroke.
+            if (i == 1) y = 0.33;
+            if (i == 3) y = 0.40;
+            if (i == 6) y = 0.54;
+            if (i == 9) y = 0.60;
+            if (i == 12) y = 0.65;
+            vec2 centre = vec2(x, y) * size;
+            float optical = (2.8 + 12.0 * k.x * k.x) * span / 402.0;
+            float radius = optical + (1.0 - focus) * (10.0 + 14.0 * h.x);
+            vec2 delta = pt - centre;
+            float d = length(delta);
+            float disc = 1.0 - smoothstep(radius * mix(0.30, 0.76, focus), radius, d);
+            float rim = smoothstep(radius * 0.55, radius * 0.85, d) * (1.0 - smoothstep(radius * 0.85, radius, d));
+            float halo = 1.0 / (1.0 + dot(delta, delta) / (radius * radius * 2.2));
+            halo *= halo;
+            float brightness = (0.68 + 0.65 * k.y) * mix(0.64, 1.05, focus);
+            vec3 tint = mix(accent * vec3(1.0, 0.92, 0.77), vec3(1.0, 0.95, 0.84), 0.28 + h.x * 0.50);
+            if (i == 5 || i == 13) tint = mix(vec3(0.48, 0.70, 0.84), accent, 0.10);
+            tint = mix(tint, tint * vec3(0.32, 0.40, 0.43), pale);
+            col += tint * brightness * (disc * (0.76 + rim * 0.25) + halo * bloom);
+            col += tint * 0.025 / (1.0 + dot(delta, delta) / (span * span * 0.012));
+            // Each light has its own broken vertical reflection, spread by the wet pavement.
+            float below = max(centre.y - pt.y, 0.0) / size.y;
+            float width = radius * 0.55 + below * span * 0.085;
+            float lateral = delta.x / width;
+            float streak = 1.0 / (1.0 + lateral * lateral * 2.5);
+            streak *= streak;
+            float road = (1.0 - smoothstep(0.28, 0.43, uv.y)) * smoothstep(0.015, 0.10, below);
+            float ripple = 0.35 + 0.65 * breath_noise(pt * vec2(0.025, 0.32) + vec2(float(i), 0.0));
+            col += tint * streak * road * ripple * (0.13 + k.y * 0.15) * (0.40 + focus * 0.60);
+        }
+        // A few defined storefront panes and their mullions become visible within the cleared glass.
+        for (int i = 0; i < 3; i++) {
+            vec2 centre = size * vec2(0.17 + float(i) * 0.31, 0.30 + float(i) * 0.12);
+            float window = breath_box(pt, centre, span * vec2(0.046, 0.030), blur);
+            float frame = breath_box(pt, centre, vec2(0.9, span * 0.031), blur * 0.30);
+            col += mix(accent, vec3(0.32, 0.39, 0.41), pale) * window * (1.0 - frame * 0.78) * 0.36;
+        }
+        return col;
+    }
+    // One small cap of condensed water per cell, kept strictly inside that cell.
+    // Its upper shoulder catches the window light and its lower rim bends into the dark street.
+    vec3 breath_bead(vec2 pt) {
+        float cellSize = 6.0;
+        vec2 cell = floor(pt / cellSize);
+        vec2 h = breath_hash(cell + vec2(37.0, 19.0));
+        vec2 k = breath_hash(cell + vec2(151.0, 79.0));
+        vec2 centre = (cell + vec2(0.26) + h * 0.48) * cellSize;
+        float radius = 0.50 + 0.90 * k.x * k.x;
+        vec2 q = (pt - centre) / radius;
+        float d = length(q);
+        float cap = 1.0 - smoothstep(0.72, 1.0, d);
+        float z = sqrt(max(1.0 - min(dot(q, q), 1.0), 0.0));
+        float highlight = max(dot(vec3(q, z), vec3(-0.45, 0.62, 0.64)), 0.0);
+        float h2 = highlight * highlight;
+        float glint = h2 * h2 * h2 * h2;
+        float rim = smoothstep(0.56, 0.95, d) * cap;
+        return vec3(cap, glint * cap, rim);
+    }
+    vec4 breath(vec2 uv, vec2 size, float t, vec3 accent, float fog, float regrow, float beads, float grain,
+                float skyTone, float fogLight, float bloom, float softFocus, float mottle, float fingerWidth) {
+        vec2 pt = uv * size;
+        float amount = clamp(fog, 0.0, 1.0);
+        float life = clamp(regrow, 1.0, 8.0);
+        float brush = clamp(min(size.x, size.y) * 0.085, 26.0, 44.0) * fingerWidth;
+        float coarse = breath_noise(pt * 0.009);
+        float fine = breath_noise(pt * 0.13);
+        // Keep the shared recorder and continuous trail field. Condensation invades the brush from its edges.
+        float age = smoothstep(0.0, life, isomer_trailT[0]);
+        float uneven = (breath_noise(pt * 0.065) - 0.5) * 0.17 * age;
+        float remaining = max(0.025, 1.0 - age + uneven);
+        float wipe = isomer_trailFieldScaled(uv, size, max(1.2, brush * remaining), life);
+        float front = (fine - 0.5) * 0.020;
+        float clear = smoothstep(0.025 + front, 0.17 + front, wipe);
+        float focus = 1.0 - amount * (1.0 - clear);
+        float pale = smoothstep(0.82, 0.90, dot(accent, vec3(0.2126, 0.7152, 0.0722)));
+        vec3 behind = breath_scene(uv, size, focus, accent, pale, skyTone, bloom, softFocus);
+        float edges = smoothstep(0.25, 0.49, abs(uv.x - 0.5));
+        float bottom = 1.0 - smoothstep(0.0, 0.42, uv.y);
+        float thickness = clamp(0.46 + edges * 0.27 + bottom * 0.22 + (coarse - 0.5) * 0.17, 0.32, 0.93);
+        float fogLayer = amount * (1.0 - clear) * thickness;
+        // Condensation scatters cool room light and keeps the coloured street visible underneath.
+        vec3 milk = mix(vec3(0.34, 0.40, 0.44), vec3(0.83, 0.87, 0.89), pale);
+        milk *= fogLight + coarse * mottle + fine * 0.025;
+        vec3 col = mix(behind, milk, fogLayer);
+        vec3 water = breath_bead(pt);
+        float edge = smoothstep(0.10, 0.34, clear) * (1.0 - smoothstep(0.80, 0.98, clear));
+        float edgeBeads = edge * clamp(beads, 0.0, 1.0) * amount;
+        col *= 1.0 - water.z * edgeBeads * 0.52;
+        vec3 beadLight = mix(vec3(0.78, 0.87, 0.92), clamp(behind * 1.6 + accent * 0.25, vec3(0.0), vec3(1.0)), 0.62);
+        col += beadLight * (water.y * 1.65 + water.z * 0.13) * edgeBeads;
+        // Fine stationary drops and a few larger caps break the silver film into wet glass.
+        float dew = breath_hash(floor(pt * 1.7)).x;
+        col += (dew - 0.5) * fogLayer * 0.025;
+        col += (water.y * 0.070 - water.z * 0.017) * fogLayer;
+        float glassReflection = 0.013 / (1.0 + (uv.x + 0.12 * uv.y - 0.16) * (uv.x + 0.12 * uv.y - 0.16) * 120.0);
+        col += vec3(0.78, 0.84, 0.88) * glassReflection * (0.4 + 0.6 * uv.y);
+        col += (breath_hash(floor(pt * 3.0)).x - 0.5) * clamp(grain, 0.0, 1.0) * 0.025;
+        return vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
+    }
+
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }

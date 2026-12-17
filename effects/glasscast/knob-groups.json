@@ -1,0 +1,26 @@
+{
+  "tableColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "lightColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": true
+  },
+  "cardHeight": {
+    "group": "Shape",
+    "core": true
+  },
+  "focus": {
+    "group": "Shape",
+    "core": false
+  },
+  "dispersion": {
+    "group": "Shape",
+    "core": false
+  }
+}

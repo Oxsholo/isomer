@@ -1,0 +1,18 @@
+{
+  "hue": {
+    "group": "Shape",
+    "core": true
+  },
+  "stripes": {
+    "group": "Shape",
+    "core": true
+  },
+  "shine": {
+    "group": "Shape",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": true
+  }
+}

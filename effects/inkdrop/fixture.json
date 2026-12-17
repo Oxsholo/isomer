@@ -1,0 +1,11 @@
+{
+  "times": [0, 0.45, 0.9, 1.4, 2.5, 4.2, 5.55, 5.6],
+  "knobs": {},
+  "variants": [
+    { "name": "amber-ink", "knobs": { "accent": "#A2592E" } },
+    { "name": "wide-bloom", "knobs": { "bloom": 1.4 } },
+    { "name": "slow-drop", "knobs": { "period": 9 } },
+    { "name": "river-current", "knobs": { "current": 0.25 } },
+    { "name": "narrow-plume", "knobs": { "spread": 0.02, "tendrils": 1 } }
+  ]
+}

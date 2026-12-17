@@ -1,0 +1,9 @@
+{
+  "times": [0, 0.3, 0.8, 1.4, 2, 2.6, 4, 6],
+  "knobs": {},
+  "variants": [
+    { "name": "pale-wall", "knobs": { "accent": "#20211E", "wall": "#D6D1C4" } },
+    { "name": "slow-spray", "knobs": { "spray": 2.8 } },
+    { "name": "dry-spray", "knobs": { "drips": 0, "overspray": 5, "coverage": 0.55 } }
+  ]
+}

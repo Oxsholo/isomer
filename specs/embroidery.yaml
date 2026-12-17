@@ -1,0 +1,125 @@
+name: embroidery
+kind: background
+poster: { t: 4 }
+settleAt: 7
+description: Satin thread stitched into natural linen. Fine diagonal stitches turn gently around each letter, with cylindrical highlights, soft fuzz and a raised edge casting a small shadow. The word is sewn from left to right, then holds still.
+knobs:
+  threadColor:          { type: color, default: "#985039", group: Colour, core: true }
+  linen:           { type: color, default: "#DED2BC", group: Colour, core: false }
+  sheen:           { type: float, default: 0.65, min: 0.1, max: 1, group: Light, core: true }
+  raise:           { type: float, default: 0.8, min: 0.1, max: 1.5, group: Light, core: false }
+  stitchAngle:     { type: float, default: 36, min: -30, max: 65, group: Shape, core: false }
+  stitchDensity:   { type: float, default: 0.65, min: 0.4, max: 1, group: Shape, core: true }
+  stitchSpeed:     { type: float, default: 1, min: 0.5, max: 2, group: Motion, core: true }
+  linenWeave:      { type: float, default: 0.6, min: 0, max: 1, group: Texture, core: false }
+  threadFuzz:      { type: float, default: 0.5, min: 0, max: 1, group: Texture, core: false }
+  sizeScale:       { type: float, default: 1, min: 0.8, max: 1.18, group: Shape, core: false }
+  lightAngle:      { type: float, default: 125, min: 35, max: 215, group: Light, core: false }
+  threadVariation: { type: float, default: 0.45, min: 0, max: 1, group: Texture, core: false }
+inputs: [time, size, image]
+text: { string: "Hand finished", font: Mona Sans, sizePts: 78, weight: 780 }
+live:
+  event: { trigger: press }
+fixture:
+  times: [0, 0.18, 0.55, 1.2, 2.1, 3, 4, 7]
+  variants:
+    - { name: cotton-thread, knobs: { sheen: 0.1 } }
+    - { name: coarse-stitches, knobs: { stitchDensity: 0.4 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // Both the yarn and the letter contours come from the same atlas on web and Metal.
+    float hashPoint(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float noisePoint(vec2 p) {
+        vec2 i = floor(p), f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hashPoint(i), hashPoint(i + vec2(1.0, 0.0)), u.x),
+                   mix(hashPoint(i + vec2(0.0, 1.0)), hashPoint(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    vec2 directionPoly(float a) {
+        // Reduce to [-pi, pi], then use only arithmetic for any coordinate rotation.
+        a -= 6.283185307 * floor((a + 3.141592654) / 6.283185307);
+        float a2 = a * a;
+        float sa = a * (1.0 + a2 * (-0.166666667 + a2 * (0.008333333 + a2 *
+                       (-0.000198413 + a2 * (0.000002756 - a2 * 0.000000025)))));
+        float ca = 1.0 + a2 * (-0.5 + a2 * (0.041666667 + a2 *
+                   (-0.001388889 + a2 * (0.000024802 - a2 * 0.000000276))));
+        return vec2(ca, sa);
+    }
+    vec4 embroidery(vec2 uv, vec2 size, float t, sampler2D image, vec3 threadColor, vec3 linen,
+                     float sheen, float raise, float stitchAngle, float stitchDensity, float stitchSpeed,
+                     float linenWeave, float threadFuzz, float sizeScale, float lightAngle, float threadVariation) {
+        vec2 pt = uv * size;
+        vec4 b = isomer_text_bounds;
+        vec2 span = max(b.zw - b.xy, vec2(1.0));
+        float fit = max(0.05, min(min(size.x * 0.75 / span.x, (size.y - 48.0) / span.y), 1.0) * sizeScale);
+        vec2 p = (pt - size * 0.5) / fit + (b.xy + b.zw) * 0.5;
+
+        // Fine woven linen, fixed in view points. A little wandering keeps it from reading as a printed grid.
+        vec2 warp = pt / 1.65 + vec2(noisePoint(pt * vec2(0.025, 0.3)), noisePoint(pt * vec2(0.3, 0.025))) * 0.18;
+        vec2 yarn = (fract(warp) - 0.5) * 2.0;
+        vec2 dome = sqrt(max(vec2(0.0), vec2(1.0) - yarn * yarn));
+        float over = mod(floor(warp.x) + floor(warp.y), 2.0);
+        float weave = mix(dome.x, dome.y, over);
+        float fibre = noisePoint(pt * vec2(0.35, 3.5)) + noisePoint(pt * vec2(3.5, 0.35)) - 1.0;
+        float cloud = noisePoint(pt / 18.0) - 0.5;
+        vec3 sheet = linen * (1.0 + linenWeave * (0.12 * (weave - 0.78) + 0.04 * fibre + 0.035 * cloud));
+        float d = isomer_text(image, p);
+        vec3 col = sheet;
+        if (d < isomer_text_spread - 0.5) {
+            float e = 0.75;
+            vec2 g = vec2(isomer_text(image, p + vec2(e, 0.0)) - isomer_text(image, p - vec2(e, 0.0)),
+                          isomer_text(image, p + vec2(0.0, e)) - isomer_text(image, p - vec2(0.0, e))) / (2.0 * e);
+            float angle = stitchAngle * 0.017453292 + 0.035 * (noisePoint(p * 0.012) - 0.5);
+            vec2 along = directionPoly(angle);
+            vec2 across = vec2(-along.y, along.x);
+            float lane = dot(p, across) * stitchDensity + 0.06 * noisePoint(p * 0.12);
+            float strand = floor(lane);
+            float crossSection = (fract(lane) - 0.5) * 2.0;
+            float cylinder = sqrt(max(0.0, 1.0 - crossSection * crossSection));
+            float seam = smoothstep(0.78, 1.0, abs(crossSection));
+            float fine = noisePoint(vec2(dot(p, along) * 1.7, lane * 4.0));
+            float fuzz = threadFuzz * (noisePoint(p * 2.1) - 0.4) * 0.55;
+            float cover = clamp(0.5 - (d - fuzz) * fit * 3.0, 0.0, 1.0);
+
+            // Quantise the sewing schedule into individual stitches, keeping the glyph's distance edge.
+            float progress = clamp((p.x - b.x) / span.x, 0.0, 1.0);
+            float stepIndex = floor(progress * 110.0);
+            float arrive = (0.08 + 2.6 * stepIndex / 110.0 + 0.025 * hashPoint(vec2(strand, 11.0))) / stitchSpeed;
+            float sewn = smoothstep(0.0, 0.055, t - arrive);
+            float edgeFirst = smoothstep(-7.5, 0.5, d);
+            float pulled = smoothstep(0.0, 0.12, t - arrive + edgeFirst * 0.035);
+            cover *= sewn * pulled;
+
+            // Each thread is a lit cylinder; its longitudinal microfibres interrupt the satin highlight.
+            vec2 lamp = directionPoly(lightAngle * 0.017453292);
+            vec3 normalThread = normalize(vec3(across * crossSection * 0.85, 0.4 + cylinder));
+            vec3 light = normalize(vec3(lamp * 0.8, 0.95));
+            vec3 halfway = normalize(light + vec3(0.0, 0.0, 1.0)); // isomer: checked light is normalised from a vector with z = 0.95, so light.z is positive and this z is above 1
+            float specular = max(dot(normalThread, halfway), 0.0);
+            specular *= specular; specular *= specular; specular *= specular;
+            float variance = threadVariation * (hashPoint(vec2(strand, 17.0)) - 0.5);
+            vec3 silk = threadColor * (0.62 + 0.34 * cylinder + 0.14 * dot(normalThread, light) + 0.28 * variance);
+            silk *= 1.0 - 0.28 * seam - threadFuzz * 0.14 * (1.0 - fine);
+            silk += mix(threadColor, vec3(1.0, 0.94, 0.8), 0.45) * sheen * 0.43 * specular * (0.8 + 0.2 * fine);
+            float lip = clamp(1.0 - abs(d + 0.6) / 1.5, 0.0, 1.0);
+            silk *= 1.0 + raise * lip * (0.16 * dot(g, lamp) - 0.12);
+            float shadowDistance = isomer_text(image, p + vec2(raise * 1.2, raise * 1.7));
+            float shadow = clamp(0.5 - shadowDistance * fit * 1.7, 0.0, 1.0) * (1.0 - cover);
+            col *= 1.0 - shadow * raise * 0.21 * sewn;
+            col = mix(col, silk, cover);
+        }
+        return vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#DED2BC" }

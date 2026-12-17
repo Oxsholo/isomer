@@ -1,0 +1,205 @@
+name: waxseal
+kind: surface
+settleAt: 3
+description: A weighty die presses oxblood wax into a glossy, irregular seal with a crisp raised rosette. One stamp, then still, transparent over the host.
+surface: { transparent: true }
+knobs:
+  accent:       { type: color, default: "#9D293F", group: Colour, core: true }
+  # Diameter in points. The compiler reserves size for the viewport geometry.
+  sealSize:     { type: float, default: 156.0, min: 80.0, max: 240.0, group: Shape, core: true }
+  # Mass stays 1. Heavier wax divides the spring stiffness, so the same press takes longer.
+  weight:       { type: float, default: 1.4, min: 0.5, max: 3.0, group: Motion, core: true }
+  dampingRatio: { type: float, default: 0.58, min: 0.35, max: 1.2, group: Motion, core: true }
+  gloss:        { type: float, default: 0.8, min: 0.0, max: 1.5, group: Light, core: false }
+  # Families 0, 1, 2: six, eight, ten petals. floor plus a margin avoids an exact comparison tie.
+  emboss:       { type: float, default: 0.0, min: 0.0, max: 2.98, group: Shape, core: false }
+  # Fill light in the room. 0 lets the sides away from the lamp fall to deep shadow; high lifts the whole seal.
+  ambient:      { type: float, default: 0.1, min: 0.0, max: 0.4, group: Light, core: false }
+  # The warm glow of light passing through the wax round its rolled rim. 0 is opaque wax.
+  translucency: { type: float, default: 0.14, min: 0.0, max: 0.45, group: Light, core: false }
+  # How high the rolled rim stands round the stamped face. 0 is a flat pool; high is a thick raised lip.
+  rimHeight:    { type: float, default: 0.095, min: 0.0, max: 0.2, group: Shape, core: false }
+  # How far the wax squeezed out past the pour in the tongue at the lower left. 0 is a near-round seal.
+  spill:        { type: float, default: 0.085, min: 0.0, max: 0.2, group: Shape, core: false }
+  # Depth of the small still folds in the poured edge of the wax. 0 is a smooth pour.
+  wrinkles:     { type: float, default: 0.0025, min: 0.0, max: 0.007, group: Texture, core: false }
+inputs: [time, size]
+fixture:
+  times: [0, 0.12, 0.25, 0.45, 1.2, 3]
+  variants:
+    - { name: orange-wax, knobs: { accent: "#FF7A3D" } }
+    - { name: heavier-press, knobs: { weight: 2.8 } }
+    - { name: long-spill, knobs: { spill: 0.2, rimHeight: 0.2 } }
+    - { name: lit-wax, knobs: { ambient: 0.4, translucency: 0.45 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  helpers: [spring]
+  source: |
+    // Wax Seal, an Isomer original. All lengths are points; all normals are analytic.
+    // A closed-form unit-step spring moves the die and displaces the wax. No retargeting or loop.
+    // Height helpers return (height, dHeight/dX, dHeight/dY) in the seal's local coordinates.
+    vec3 waxseal_ridge(float r, vec2 radial, vec2 angular, float theta, float petals, float phase,
+                       float radius, float depth, float width, float amplitude) {
+      float angle = petals * theta + phase;
+      float curve = radius + depth * cos(angle);
+      float d = r - curve;
+      vec2 gradient = radial + depth * petals * sin(angle) * angular;
+      float h = amplitude * exp(-d * d / max(width * width, 1e-30));
+      return vec3(h, (-2.0 * d * h / max(width * width, 1e-30)) * gradient);
+    }
+    float waxseal_box(vec2 p, vec2 halfSize, float radius) {
+      vec2 q = abs(p) - halfSize + vec2(radius);
+      return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - radius;
+    }
+    vec4 waxseal(vec2 uv, vec2 sizePts, float t, vec3 accent, float sealSize, float weight,
+                 float dampingRatio, float gloss, float emboss, float ambient, float translucency,
+                 float rimHeight, float spill, float wrinkles) {
+      float massWeight = clamp(weight, 0.5, 3.0);
+      float pace = sqrt(massWeight / 1.4);
+      float clock = max(t, 0.0);
+      float lock = smoothstep(0.9 * pace, 1.2 * pace, clock);
+      float press = mix(isomer_spring(clock, 360.0 / massWeight, clamp(dampingRatio, 0.35, 1.2)), 1.0, lock);
+      float load = clamp((press - 1.0) * 6.0, 0.0, 1.0);
+      float contact = smoothstep(0.72, 0.94, press);
+      float flow = mix(isomer_spring(max(clock - 0.11 * pace, 0.0), 200.0 / massWeight, 0.8), 1.0, lock);
+      float impression = smoothstep(0.13 * pace, 0.28 * pace, clock);
+      float retract = clamp(isomer_spring(max(clock - 0.31 * pace, 0.0), 230.0 / massWeight, 0.88), 0.0, 1.0);
+      float dieAlpha = 1.0 - smoothstep(0.38 * pace, 0.62 * pace, clock);
+
+      float radiusPts = max(sealSize, 1.0) * 0.5;
+      vec2 pt = (uv * sizePts - sizePts * vec2(0.5, 0.34)) / radiusPts;
+      // The wax gives a little under the die: a tiny squash, then it settles back as the spring does.
+      float spread = 0.88 + 0.16 * flow + 0.09 * load;
+      float projection = 0.87 - 0.09 * load;
+      vec2 p = pt / vec2(spread, spread * projection); // isomer: checked spread is 0.88 + 0.16 flow + 0.09 load with flow a spring value from 0 and load in 0..1, so at least 0.88; projection is 0.87 - 0.09 load, at least 0.78
+      float r = max(length(p), 0.0001);
+      vec2 radial = p / r;
+      vec2 angular = vec2(-p.y, p.x) / (r * r);
+      // Integer angular frequencies close the curves at the atan seam.
+      float theta = 0.0;
+      if (r > 0.0002) theta = atan(p.y, p.x); // isomer: checked atan runs only where r > 0.0002, so p is not (0, 0)
+      // Two small overflows where the die squeezed wax past the pour: periodic bumps in cos(theta), so the
+      // atan seam never shows. A bigger tongue at the lower left, a small one at the right.
+      float spillA = exp((cos(theta + 2.25) - 1.0) * 38.0);
+      float spillB = exp((cos(theta - 0.3) - 1.0) * 70.0);
+      float edge = 1.0 + 0.025 * cos(3.0 * theta + 0.4) + 0.016 * sin(5.0 * theta)
+                       + 0.012 * cos(9.0 * theta + 1.3) + spill * spillA + 0.045 * spillB;
+      float edgePrime = -0.075 * sin(3.0 * theta + 0.4) + 0.08 * cos(5.0 * theta)
+                            - 0.108 * sin(9.0 * theta + 1.3)
+                            - spill * 38.0 * sin(theta + 2.25) * spillA - 0.045 * 70.0 * sin(theta - 0.3) * spillB;
+      float rho = r / edge;
+      vec2 rhoGradient = radial / edge - r * edgePrime * angular / (edge * edge);
+      float aa = 0.8 / radiusPts;
+      float waxAlpha = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, rho);
+
+      // A rounded meniscus, a raised rolled rim and a slightly concave stamped face. The edge drops
+      // steepest right where the wax meets the paper, so it catches a line of light on the near side.
+      float bevelU = clamp((rho - 0.84) / 0.16, 0.0, 1.0);
+      float bevel = 1.0 - bevelU * bevelU * bevelU;
+      float bevelPrime = -3.0 * bevelU * bevelU / 0.16;
+      float rimD = rho - 0.90;
+      float rimH = rimHeight * exp(-rimD * rimD / 0.0036);
+      float rimPrime = -2.0 * rimD * rimH / 0.0036;
+      float height = 0.07 * (1.0 - rho * rho) + 0.075 * bevel + rimH;
+      vec2 gradient = (-0.14 * rho + 0.075 * bevelPrime + rimPrime) * rhoGradient;
+      // Before the press this is a poured mound; its meniscus forms as the wax flows out.
+      float formed = smoothstep(0.0, 0.8, flow);
+      height = mix(0.25 * (1.0 - rho * rho), height, formed);
+      gradient = mix(-0.5 * rho * rhoGradient, gradient, formed);
+
+      float faceU = clamp((r - 0.72) / 0.07, 0.0, 1.0);
+      float face = 1.0 - faceU * faceU * (3.0 - 2.0 * faceU);
+      height -= 0.065 * impression * face;
+      gradient += (0.065 * impression * 6.0 * faceU * (1.0 - faceU) / 0.07) * radial;
+
+      // Closed rosettes, raised from the recessed face. Family comparisons have a half-unit margin.
+      float family = floor(clamp(emboss, 0.0, 2.98) + 0.01);
+      float petals = 6.0;
+      if (family > 0.5) petals = 8.0;
+      if (family > 1.5) petals = 10.0;
+      // The die met the wax a hair early at the top, so the relief is crisper there than at the base:
+      // narrower, taller ridges up top, softer and lower ones below. (The slow change is left out of the
+      // normal; the ridges' own slope dominates it many times over.)
+      float crisp = smoothstep(-0.6, 0.6, p.y);
+      float sharpW = mix(1.3, 0.82, crisp);
+      float sharpA = mix(0.78, 1.12, crisp);
+      vec3 carving = waxseal_ridge(r, radial, angular, theta, petals, 0.0, 0.43, 0.16, 0.013 * sharpW, 0.025 * sharpA);
+      carving += waxseal_ridge(r, radial, angular, theta, petals, 3.14159265, 0.43, 0.16, 0.013 * sharpW, 0.025 * sharpA);
+      carving += waxseal_ridge(r, radial, angular, theta, 0.0, 0.0, 0.70, 0.0, 0.009 * sharpW, 0.020 * sharpA);
+      carving += waxseal_ridge(r, radial, angular, theta, 0.0, 0.0, 0.145, 0.0, 0.012 * sharpW, 0.024 * sharpA);
+      // The centre is a soft wax bead, rather than an atan singularity.
+      float bead = 0.026 * exp(-r * r / 0.004);
+      height += impression * (carving.x + bead);
+      gradient += impression * (carving.yz - (2.0 * bead / 0.004) * p);
+      // Small still folds in the poured rim. Their derivatives are explicit too.
+      float foldA = 19.0 * p.x + 11.0 * p.y;
+      float foldB = 7.0 * p.x - 17.0 * p.y;
+      float folds = wrinkles * sin(foldA) * sin(foldB);
+      vec2 foldGradient = wrinkles * (cos(foldA) * sin(foldB) * vec2(19.0, 11.0)
+                          + sin(foldA) * cos(foldB) * vec2(7.0, -17.0));
+      float foldU = clamp((rho - 0.68) / 0.2, 0.0, 1.0);
+      float foldMask = foldU * foldU * (3.0 - 2.0 * foldU);
+      height += folds * foldMask;
+      gradient += foldGradient * foldMask + folds * (6.0 * foldU * (1.0 - foldU) / 0.2) * rhoGradient;
+      float thickness = (1.0 - 0.48 * load) * mix(1.6, 1.0, contact);
+      vec3 normal = normalize(vec3(-gradient / vec2(spread, spread * projection) * thickness, 1.0)); // isomer: checked spread is 0.88 + 0.16 flow + 0.09 load with flow a spring value from 0 and load in 0..1, so at least 0.88; projection is 0.87 - 0.09 load, at least 0.78
+      vec3 light = normalize(vec3(-0.5, 0.65, 0.6));
+      vec3 halfLight = normalize(light + vec3(0.0, 0.0, 1.0)); // isomer: checked light is normalised from (-0.5, 0.65, 0.6), so its z is positive and this z is above 1
+      float diffuse = max(dot(normal, light), 0.0);
+      // Glossy wax, lit by one small bright window up and to the left: wherever the relief turns just
+      // enough to mirror it into the eye, a crisp near-white highlight; around it a broad soft sheen.
+      // Both follow the raised relief through the normal; mirrored is the eye ray reflected off the wax.
+      vec3 mirrored = vec3(2.0 * normal.z * normal.xy, 2.0 * normal.z * normal.z - 1.0);
+      float facing = dot(mirrored, normalize(vec3(-0.42, 0.55, 0.72)));
+      float window = smoothstep(0.968, 0.99, facing);
+      float soft = smoothstep(0.72, 0.99, facing);
+      float nh = max(dot(normal, halfLight), 0.0);
+      float nh2 = nh * nh;
+      float nh8 = nh2 * nh2 * nh2 * nh2;
+      // Gloss also mirrors the dim room where the edge rolls over to the paper, which draws the meniscus
+      // all the way round, not just on the lit side.
+      float graze = (1.0 - clamp(normal.z, 0.0, 1.0)) * smoothstep(0.9, 0.98, rho);
+      float specular = max(gloss, 0.0) * (0.85 * window + 0.17 * soft * soft + 0.05 * nh8 * nh8 + 0.2 * graze * graze);
+      float cavity = (1.0 - impression * face * 0.24) * (0.86 + clamp(height, 0.0, 0.3) * 0.8);
+      vec3 linear = accent * accent * (ambient + 0.95 * diffuse) * cavity;
+      linear += vec3(1.0, 0.86, 0.76) * specular;
+      // A warm translucent edge, contained inside the wax silhouette, and the meniscus: where the wax
+      // thins to meet the paper, light passes through it, so the last sliver runs lighter and warmer,
+      // closed by a fine dark contact line.
+      linear += accent * accent * translucency * exp(-rimD * rimD / 0.008);
+      float thinU = clamp((rho - 0.955) / 0.045, 0.0, 1.0);
+      linear += accent * 0.22 * thinU * thinU * formed;
+      linear *= 1.0 - 0.45 * smoothstep(0.985, 1.0, rho) * formed;
+      vec3 wax = sqrt(clamp(linear, vec3(0.0), vec3(1.0)));
+      // A soft contact shadow on the host, down and right of the seal, away from the light.
+      float rhoShade = rho - dot(rhoGradient, vec2(-0.025, 0.035));
+      float shadowAlpha = 0.42 * (1.0 - smoothstep(0.96, 1.13, rhoShade)) * formed;
+      float outAlpha = waxAlpha + shadowAlpha * (1.0 - waxAlpha);
+      vec4 result = vec4(wax * waxAlpha, outAlpha);
+
+      // A graphite die is suspended above the wax at zero, then springs down and withdraws.
+      // It hides only the centre at peak load: the outward extrusion remains visible.
+      vec2 dieP = pt - vec2(-0.035 * (1.0 - contact), 1.55 * (1.0 - press) + 1.6 * retract);
+      vec2 handleP = dieP - vec2(0.0, 0.73);
+      float handleD = waxseal_box(handleP, vec2(0.16, 0.34), 0.12);
+      float handleAlpha = (1.0 - smoothstep(-aa, aa, handleD)) * dieAlpha;
+      float handleShine = exp(-(handleP.x + 0.045) * (handleP.x + 0.045) / 0.003);
+      vec3 handle = vec3(0.035, 0.036, 0.038) + vec3(0.055) * handleShine;
+      result = vec4(handle * handleAlpha + result.rgb * (1.0 - handleAlpha), handleAlpha + result.a * (1.0 - handleAlpha));
+      // The die head flattens a touch at peak load, then springs back with the press.
+      vec2 dieQ = dieP / vec2(0.82 * (1.0 + 0.03 * load), 0.59 * (1.0 - 0.05 * load));
+      float dieR = length(dieQ);
+      float headAlpha = (1.0 - smoothstep(1.0 - aa, 1.0 + aa, dieR)) * dieAlpha;
+      vec3 dieNormal = normalize(vec3(dieQ * 0.5, 0.85));
+      float metalLight = max(dot(dieNormal, halfLight), 0.0);
+      float ring = exp(-(dieR - 0.88) * (dieR - 0.88) / 0.001);
+      float metalBand = exp(-(dieQ.x + 0.4 + 0.22 * dieQ.y) * (dieQ.x + 0.4 + 0.22 * dieQ.y) / 0.08);
+      vec3 dieColor = vec3(0.09, 0.095, 0.10) + vec3(0.22) * metalBand + vec3(0.24) * ring * metalLight;
+      dieColor *= 1.0 - 0.5 * smoothstep(0.80, 0.98, dieR);
+      result = vec4(dieColor * headAlpha + result.rgb * (1.0 - headAlpha), headAlpha + result.a * (1.0 - headAlpha));
+      return result;
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }

@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.08, 0.16, 0.25, 0.3, 0.4, 0.6, 1],
+  "knobs": {},
+  "variants": [
+    { "name": "stiffer-up", "knobs": { "upStiffness": 440 } },
+    { "name": "quick-tap", "knobs": { "pressDuration": 0.08 } }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "diameter": {
+    "group": "Shape",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": true
+  },
+  "ticks": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "glare": {
+    "group": "Light",
+    "core": false
+  },
+  "needleWidth": {
+    "group": "Shape",
+    "core": false
+  },
+  "damping": {
+    "group": "Motion",
+    "core": false
+  }
+}

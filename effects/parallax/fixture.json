@@ -1,0 +1,11 @@
+{
+  "times": [0, 3, 6],
+  "knobs": {},
+  "variants": [
+    { "name": "cold-light", "knobs": { "accent": "#3DB2FF" } },
+    { "name": "depth-doubled", "knobs": { "depth": 1 } },
+    { "name": "tilted", "knobs": { "tiltX": 0.7, "tiltY": -0.45 } },
+    { "name": "big-bokeh-bright", "knobs": { "bokehSize": 16, "exposure": 3 } },
+    { "name": "dim-no-burn", "knobs": { "exposure": 0.7, "burnLevel": 2, "farLights": 0 } }
+  ]
+}

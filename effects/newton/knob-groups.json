@@ -1,0 +1,26 @@
+{
+  "glass": {
+    "group": "Colour",
+    "core": true
+  },
+  "contactRadius": {
+    "group": "Shape",
+    "core": true
+  },
+  "ringScale": {
+    "group": "Shape",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": true
+  },
+  "dampingRatio": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

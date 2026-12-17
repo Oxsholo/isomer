@@ -1,0 +1,10 @@
+{
+  "times": [0, 2, 4, 9],
+  "knobs": {},
+  "variants": [
+    { "name": "lamp-replaced", "knobs": { "lamp": "#8FC2FF" } },
+    { "name": "narrow-cone", "knobs": { "coneWidth": 0.3 } },
+    { "name": "heavy-fall", "knobs": { "density": 1.8 } },
+    { "name": "pointer-left", "knobs": { "px": 0.05 } }
+  ]
+}

@@ -1,0 +1,271 @@
+name: marble
+kind: surface
+description: A polished marble card. Black Nero Marquina with warm gold veins by default, or white Carrara with soft grey veins; one light slides across the polish as the phone tilts, a broad sheen with a crisp window glint, and the deeper veins show softly through the stone. Transparent outside the card.
+surface: { transparent: true }
+poster: { t: 2 }
+knobs:
+  # Core: shown open in the knob panels.
+  # The veins, the one accent. Warm gold on Nero by default; a cool grey on a white stone is Carrara.
+  vein:        { type: color, default: "#D9AE62", group: Colour, core: true }
+  # The stone. Near black is Nero Marquina; a warm white such as "#ECE9E3" is Carrara, the light treatment.
+  stone:       { type: color, default: "#0D0C0C", group: Colour, core: true }
+  # How polished the face is. 0 is a honed, satin stone with a dull broad sheen; 1 is a mirror polish.
+  polish:      { type: float, default: 0.75, min: 0.0, max: 1.0, group: Light, core: true }
+  # The size of the vein pattern, as a multiple of the default. Larger is a closer look at the slab.
+  veinScale:   { type: float, default: 1.0, min: 0.5, max: 2.2, group: Shape, core: true }
+  # The rest fold under their group.
+  # The crisp reflection of a window in the polish. 0 leaves only the broad sheen.
+  glint:       { type: float, default: 0.6, min: 0.0, max: 1.0, group: Light }
+  # How many fine veins thread the stone between the main ones.
+  veinDensity: { type: float, default: 0.5, min: 0.0, max: 1.0, group: Shape }
+  # How much the main veins split into branches near themselves.
+  branching:   { type: float, default: 0.5, min: 0.0, max: 1.0, group: Shape }
+  # How far the stone swirls. 0 is long, calm veins; 1 folds them back on themselves.
+  swirl:       { type: float, default: 0.5, min: 0.0, max: 1.0, group: Shape }
+  # Rounded corners of the card, in points.
+  cornerRadius: { type: float, default: 22.0, min: 0.0, max: 48.0, group: Shape }
+  # How much of the stone's depth shows: deeper veins seen softly through the translucent surface.
+  depth:       { type: float, default: 0.4, min: 0.0, max: 1.0, group: Texture }
+  # The stone's cloudy body: soft drifts of the vein colour through it, as in Carrara.
+  cloud:       { type: float, default: 0.2, min: 0.0, max: 1.0, group: Texture }
+  # Calcite crystals in the stone that sparkle where the light falls, still.
+  grain:       { type: float, default: 0.4, min: 0.0, max: 1.0, group: Texture }
+  # How far the light travels for the same tilt or pointer move. 0 holds it still; 2 swings it twice as far.
+  tiltDepth:   { type: float, default: 1.0, min: 0.0, max: 2.0, group: Interaction }
+# tiltX, tiltY: -1..1 over thirty degrees, y up; the same sense as a pointer right of or above the centre.
+inputs: [time, size, { name: tiltX, default: 0.0 }, { name: tiltY, default: 0.0 }]
+live:
+  inputs: { tiltX: tilt.x, tiltY: tilt.y }
+fixture:
+  times: [0, 2, 5]
+  variants:
+    - { name: vein-replaced, knobs: { vein: "#E8E6E0" } }
+    - { name: carrara, knobs: { stone: "#ECE9E3", vein: "#7F848C" } }
+    - { name: larger-veins, knobs: { veinScale: 1.5 } }
+    - { name: tilted, knobs: { tiltX: 0.7, tiltY: -0.4 } }
+shader:
+  lang: glsl
+  geometry: sizePts   # the vec2 called size is in points on both sides
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Marble (Isomer original). Body shared by the web and Metal versions; see marble.metal for the port.
+    // Kind: surface. The view is the card: a rounded box filling it, transparent outside the corners.
+    // Inputs: time, size (points), tiltX and tiltY (-1..1, knob-shaped in test mode).
+    // Rules: highp only, integer hashes only, no derivatives or textures, uv is 0..1 with y up on both sides,
+    // returns premultiplied colour. No hardware trig: the idle sway is a polynomial loop (rule 17).
+    //
+    // The veins are level sets of a domain-warped value-noise field. Every noise carries its own gradient, the
+    // warp's Jacobian is applied by hand, so each vein's distance in points is (field - level) / |gradient|:
+    // a vein keeps a true width in points, a sharp core and a feathered edge, with no derivative instructions.
+    // Fine veins are many level sets of a second field; branches are those fine veins shown near the main ones;
+    // the deep veins are a lower level of the main field drawn wide and dim, as if seen through the stone.
+    // The polish is a flat mirror: a broad soft sheen and a crisp two-pane window, both sliding against the tilt.
+    float marble_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // Value noise with its gradient: vec3(value 0..1, d/dx, d/dy). Only integer lattice corners enter the hash.
+    vec3 marble_noised(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        vec2 du = 6.0 * f * (1.0 - f);
+        float a = marble_hash(i);
+        float b = marble_hash(i + vec2(1.0, 0.0));
+        float c = marble_hash(i + vec2(0.0, 1.0));
+        float d = marble_hash(i + vec2(1.0, 1.0));
+        float k = a - b - c + d;
+        return vec3(a + (b - a) * u.x + (c - a) * u.y + k * u.x * u.y,
+                    du.x * ((b - a) + k * u.y),
+                    du.y * ((c - a) + k * u.x));
+    }
+    // A turn of about 37 degrees, the same between every octave.
+    vec2 marble_turn(vec2 v) {
+        return vec2(0.8 * v.x - 0.6 * v.y, 0.6 * v.x + 0.8 * v.y);
+    }
+    // Fractal noise with its gradient, `oct` octaves (at most 4), each turned and doubled. The gradient of each
+    // octave is carried back to p through the transpose of the octave's transform, kept as two columns.
+    vec3 marble_fbm(vec2 p, int oct) {
+        vec3 s = vec3(0.0);
+        float a = 0.5;
+        vec2 c0 = vec2(1.0, 0.0);
+        vec2 c1 = vec2(0.0, 1.0);
+        vec2 q = p;
+        for (int i = 0; i < 4; i++) {
+            if (i < oct) {
+                vec3 n = marble_noised(q);
+                s.x += a * n.x;
+                s.yz += a * vec2(dot(c0, n.yz), dot(c1, n.yz));
+                q = marble_turn(q) * 2.0 + vec2(5.2, 1.3);
+                c0 = marble_turn(c0) * 2.0;
+                c1 = marble_turn(c1) * 2.0;
+                a *= 0.5;
+            }
+        }
+        return s / 0.9375;
+    }
+    // Ridged turbulence with its gradient: the sum of |2n - 1| over octaves. The fold is a smooth absolute value
+    // (a tenth of a percent wide), so the creases that kink each vein like a fracture have no branch in them.
+    vec3 marble_ridged(vec2 p, int oct) {
+        vec3 s = vec3(0.0);
+        float a = 0.5;
+        vec2 c0 = vec2(1.0, 0.0);
+        vec2 c1 = vec2(0.0, 1.0);
+        vec2 q = p;
+        for (int i = 0; i < 4; i++) {
+            if (i < oct) {
+                vec3 n = marble_noised(q);
+                float m = 2.0 * n.x - 1.0;
+                float r = sqrt(m * m + 0.0004);
+                s.x += a * r;
+                s.yz += a * 2.0 * (m / r) * vec2(dot(c0, n.yz), dot(c1, n.yz));
+                q = marble_turn(q) * 2.0 + vec2(5.2, 1.3);
+                c0 = marble_turn(c0) * 2.0;
+                c1 = marble_turn(c1) * 2.0;
+                a *= 0.36;
+            }
+        }
+        return s;
+    }
+    // A smooth loop between 0 and 1 and back, period 1: a smoothstep of a triangle wave. Polynomial only.
+    float marble_loop(float x) {
+        float tri = abs(2.0 * (x - floor(x)) - 1.0);
+        return tri * tri * (3.0 - 2.0 * tri);
+    }
+    // A rounded box's signed distance, in points: centre-relative point, half size, corner radius.
+    float marble_box(vec2 c, vec2 h, float r) {
+        vec2 q = abs(c) - (h - vec2(r));
+        return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - r;
+    }
+
+    vec4 marble(vec2 uv, vec2 size, float t, float tiltX, float tiltY, vec3 vein, vec3 stone, float polish, float veinScale, float glint, float veinDensity, float branching, float swirl, float cornerRadius, float depth, float cloud, float grain, float tiltDepth) {
+        vec2 pt = uv * size;
+        vec2 h = size * 0.5;
+        vec2 c = pt - h;
+        float span = max(size.x, size.y);
+        // The card: a rounded box filling the view, antialiased just outside its edge.
+        float rad = clamp(cornerRadius, 0.0, min(h.x, h.y));
+        float sd = marble_box(c, h, rad);
+        float a = clamp(1.0 - sd / 0.75, 0.0, 1.0);
+
+        // The slab in noise units: about 150 points to a unit at the default scale, fixed to the card's centre.
+        float S = 150.0 * clamp(veinScale, 0.3, 3.0);
+        vec2 p = c / S + vec2(3.7, 1.9);
+        float W = mix(0.25, 1.5, clamp(swirl, 0.0, 1.0));
+
+        // Main veins: the level lines of a phase that runs across the bedding, pushed about by ridged turbulence,
+        // so they run long and roughly parallel with the kinks of a fracture, and never close into rings. Each
+        // line has its own strength from a hash of its index (the index only changes midway between lines, where
+        // nothing is drawn), and swells, thins and breaks along its length.
+        vec3 tb = marble_ridged(p, 4);
+        // A slow, smooth push on top, so the veins bunch together in places and spread apart in others.
+        vec3 lo = marble_noised(p * 0.45 + vec2(2.0, 6.0));
+        vec2 dirA = vec2(0.83, 0.56);
+        float phA = dot(p, dirA) * 1.25 + W * 0.9 * tb.x + 1.1 * lo.x;
+        vec2 gA = dirA * 1.25 + W * 0.9 * tb.yz + 1.1 * 0.45 * lo.yz;
+        float lA = max(length(gA), 0.45);
+        float kA = floor(phA);
+        float d1 = abs(phA - kA - 0.5) / lA * S;
+        float own = marble_hash(vec2(kA, 7.0));
+        float thick = marble_noised(p * vec2(2.2, 0.9) + vec2(11.0, 4.0)).x;
+        float wv = (0.3 + 3.6 * thick * thick) * smoothstep(0.25, 0.75, own);
+        float core = (1.0 - smoothstep(0.5 * wv, 0.5 * wv + 0.7, d1)) * smoothstep(0.08, 0.3, wv);
+        float feather = exp(-d1 / (1.5 + 1.8 * wv)) * smoothstep(0.08, 0.6, wv); // isomer: checked wv is (0.3 + 3.6 thick^2) times a smoothstep, never negative, so the divisor is at least 1.5
+
+        // The fine net: thinner veins crossing the main ones at about sixty degrees, on turbulence of their own,
+        // in patches. Branches: veins running off the main ones at a shallow angle, shown only near them.
+        vec3 tb2 = marble_ridged(p * 1.7 + vec2(9.0, 2.0), 3);
+        vec2 dirB = vec2(-0.42, 0.91);
+        float fb = 2.5 + 5.0 * clamp(veinDensity, 0.0, 1.0);
+        float phB = dot(p, dirB) * fb + W * 1.1 * tb2.x;
+        vec2 gB = dirB * fb + W * 1.1 * tb2.yz * 1.7;
+        float kB = floor(phB);
+        float d2 = abs(phB - kB - 0.5) / max(length(gB), 0.45) * S;
+        // Each fine vein shows only in stretches: its own patch noise along it, and some never at all.
+        float patchy = smoothstep(0.45, 0.8, marble_noised(p * vec2(1.1, 2.6) + vec2(kB * 3.7, 13.0)).x);
+        float visB = clamp(veinDensity, 0.0, 1.0) * patchy * smoothstep(0.45, 0.85, marble_hash(vec2(kB, 3.0)));
+        float fineB = (1.0 - smoothstep(0.25, 0.85, d2)) * visB;
+        vec2 dirC = vec2(0.56, 0.83);
+        float phC = dot(p, dirC) * 3.1 + W * 0.9 * tb.x + 0.37;
+        vec2 gC = dirC * 3.1 + W * 0.9 * tb.yz;
+        float d3 = abs(phC - floor(phC) - 0.5) / max(length(gC), 0.45) * S;
+        float br = clamp(branching, 0.0, 1.0);
+        // Only distance to the line decides this: the line's own strength switches midway between lines, which
+        // this reach still touches.
+        float near = exp(-d1 / (14.0 + 30.0 * br));
+        float fineC = (1.0 - smoothstep(0.3 + 0.2 * near, 0.95 + 0.3 * near, d3)) * br * near;
+        float fine = max(fineB, fineC);
+
+        // The deep veins: lines midway between the main ones, wide and dim under the polish, and a soft blurred
+        // copy of each main vein below it.
+        float dep = clamp(depth, 0.0, 1.0);
+        float dm = abs(phA - kA) / lA * S;
+        float dmid = min(dm, abs(phA - kA - 1.0) / lA * S);
+        float sig = 5.0 + 14.0 * dep;
+        // The midway lines take their strength from the nearest whole phase, which only switches under a main vein.
+        float deep = (exp(-0.5 * dmid * dmid / (sig * sig)) * smoothstep(0.3, 0.8, marble_hash(vec2(floor(phA + 0.5), 19.0))) * 0.6
+                    + exp(-d1 / (4.0 + 12.0 * dep)) * smoothstep(0.08, 0.6, wv) * 0.5) * dep;
+
+        // The stone's body: soft clouds drifting through it, a little toward the vein colour.
+        vec3 stoneL = stone * stone;
+        vec3 veinL = vein * vein;
+        float cl = marble_fbm(p * 0.6 + vec2(13.0, 3.0), 2).x;
+        float clouds = smoothstep(0.3, 0.8, cl) * clamp(cloud, 0.0, 1.0);
+        vec3 body = mix(stoneL, mix(stoneL, veinL, 0.22), clouds);
+        body = mix(body, veinL, 0.14 * deep);
+        body = mix(body, veinL * 0.8, 0.07 * feather);
+        body = mix(body, veinL, max(core, 0.7 * fine));
+
+        // The light: a lamp above the card. It sits up and to the left at rest; tilt carries it the other way,
+        // as a reflection does, and a hand never holds still, so it sways a little on a slow polynomial loop.
+        float td = clamp(tiltDepth, 0.0, 2.0);
+        vec2 tilt = clamp(vec2(tiltX, tiltY), vec2(-1.0), vec2(1.0)) * td;
+        vec2 sway = vec2(marble_loop(t * 0.071) - 0.5, marble_loop(t * 0.053 + 0.3) - 0.5) * 0.06 * (0.3 + td);
+        vec2 lc = (vec2(-0.22, 0.2) - vec2(0.55, 0.4) * tilt + sway) * span;   // the light's centre, in points
+        float pol = clamp(polish, 0.0, 1.0);
+        vec2 dl = (c - lc) / span;
+        // A broad soft sheen; wider and duller on a honed stone.
+        float broad = exp(-dot(dl, dl) / mix(0.45, 0.07, pol)) * mix(0.06, 0.2, pol);
+        // The window: two tall panes and a mullion, crisp on a mirror polish, soft on a honed one.
+        vec2 wc = c - (lc + vec2(0.07, 0.02) * span);
+        vec2 wr = vec2(0.94 * wc.x - 0.34 * wc.y, 0.34 * wc.x + 0.94 * wc.y);   // the window leans 20 degrees
+        float soft = mix(14.0, 0.8, pol);
+        float pane = 1.0 - smoothstep(-soft, soft, marble_box(wr, vec2(0.062, 0.11) * span, 0.007 * span));
+        float mull = 1.0 - smoothstep(0.0, soft + 0.6, abs(wr.x) - 0.005 * span);
+        float bar = 1.0 - smoothstep(0.0, soft + 0.6, abs(wr.y + 0.02 * span) - 0.004 * span);
+        float win = pane * (1.0 - 0.9 * max(mull, bar)) * (0.6 + 0.4 * clamp(wr.y / (0.11 * span) + 0.5, 0.0, 1.0));
+        float glintAmt = clamp(glint, 0.0, 1.0) * mix(0.25, 1.0, pol);
+        // Calcite: a few crystals catch the lamp where the sheen falls. Cells of two thirds of a point, whose edges
+        // no pixel centre lands on at 1x, 2x or 3x.
+        vec2 cell = floor(pt * 1.5);
+        float hc = marble_hash(cell + vec2(31.0, 17.0));
+        float gr = clamp(grain, 0.0, 1.0);
+        float sparkle = smoothstep(mix(0.997, 0.975, gr), 1.0, hc) * gr * (0.015 + 3.0 * broad + 0.8 * win);
+        float speck = (marble_hash(cell) - 0.5) * gr;
+
+        vec3 lamp = vec3(1.0, 0.97, 0.92);
+        // The stone's crystal: a fine, still salt-and-pepper in the body, strongest on a pale stone.
+        vec3 col = body * (0.92 + 0.5 * broad / mix(0.06, 0.2, pol)) * (1.0 + 0.3 * speck) + veinL * 0.006 * max(speck, 0.0);
+        // The reflections ride on top of the stone: the polish is clear, so a dark stone mirrors best.
+        float mirror = mix(1.0, 0.3, smoothstep(0.1, 0.6, dot(stoneL, vec3(0.2126, 0.7152, 0.0722))));
+        col += lamp * (broad * 0.5 + win * glintAmt * 0.32) * mirror + lamp * sparkle * 0.5;
+        // The polished edge: a fine bevel, lit along the side that faces the lamp.
+        vec2 sgn = clamp(c * 4.0, vec2(-1.0), vec2(1.0));
+        vec2 qn = max(abs(c) - (h - vec2(rad)), vec2(0.0)) * sgn;
+        vec2 dir = qn / max(length(qn), 0.0001);
+        vec2 ldV = -lc + vec2(0.0001, 0.0); // zero when lc is (0.0001, 0): guarded below
+        vec2 ld = dot(ldV, ldV) > 0.0 ? normalize(ldV) : vec2(1.0, 0.0); // isomer: checked the normalize runs only when its vector has a positive length, the test on this line
+        float rim = clamp(1.0 + sd / 1.4, 0.0, 1.0);
+        col = mix(col, lamp * (0.05 + 0.5 * max(dot(dir, ld), 0.0)) * (0.4 + 0.6 * pol), rim * 0.6);
+
+        col = sqrt(clamp(col, vec3(0.0), vec3(1.0)));
+        return vec4(col * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }   # hand-written page demo, never shipped

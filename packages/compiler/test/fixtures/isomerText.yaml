@@ -1,0 +1,25 @@
+# Shader text (G4) through the image input (G8): "Isomer" in Mona Sans, a flat fill from the baked distance atlas.
+# Built by test/image-text.test.mjs into a temporary root; never written into effects/.
+name: isomerText
+kind: background
+knobs:
+  fill: { type: color, default: "#F2F2F7" }
+inputs: [time, size, image]
+text: { string: Isomer, font: Mona Sans, sizePts: 96, weight: 700 }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    vec4 isomerText(vec2 uv, vec2 size, float t, sampler2D image, vec3 fill) {
+        // centre the ink box; one screen pixel at 3x is a third of a point
+        vec2 centre = 0.5 * (isomer_text_bounds.xy + isomer_text_bounds.zw);
+        vec2 p = (uv - 0.5) * size + centre;
+        float a = clamp(0.5 - isomer_text(image, p) * 3.0, 0.0, 1.0);
+        return vec4(fill * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas }
+fixture:
+  times: [0]
+  variants: [{ name: fill-hue30, knobs: { fill: "#F7F2F2" } }]

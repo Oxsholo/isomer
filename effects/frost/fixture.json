@@ -1,0 +1,11 @@
+{
+  "times": [0, 2, 6, 11, 14],
+  "knobs": {},
+  "variants": [
+    { "name": "sparse", "knobs": { "coverage": 0.4 } },
+    { "name": "unbranched", "knobs": { "branchiness": 0 } },
+    { "name": "slow-growth", "knobs": { "growth": 20 } },
+    { "name": "icy-white", "knobs": { "frostWhite": 0.9, "glassTone": 0.18 } },
+    { "name": "torn-front", "knobs": { "ragged": 150, "boughLength": 160, "pioneers": 0.7 } }
+  ]
+}

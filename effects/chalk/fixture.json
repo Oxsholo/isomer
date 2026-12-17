@@ -1,0 +1,12 @@
+{
+  "times": [0, 0.9, 1.7, 2.8, 5.5],
+  "knobs": {},
+  "variants": [
+    { "name": "accent-replaced", "knobs": { "accent": "#F3D98A" } },
+    { "name": "broken-solid", "knobs": { "broken": 0 } },
+    { "name": "dust-off", "knobs": { "dust": 0 } },
+    { "name": "write-slowed", "knobs": { "write": 4 } },
+    { "name": "bold-steady-hand", "knobs": { "chalkWidth": 2.2, "shake": 0 } },
+    { "name": "pale-slate-ghosts", "knobs": { "slateTone": 2, "ghosts": 0.35, "chalkCover": 0.6 } }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "times": [0, 0.5, 1, 2, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "dark-card", "knobs": { "ink": "#EAE2D2" } },
+    { "name": "large-dots", "knobs": { "dotSize": 12 } },
+    { "name": "turn-screen", "knobs": { "angle": -25 } },
+    { "name": "pointer-light", "knobs": { "px": 0.82, "py": 0.28 } },
+    { "name": "soft-bleed", "knobs": { "crispness": 0.35, "tone": 0.95 } },
+    { "name": "faded-spotlight", "knobs": { "showThrough": 0.35, "focus": 2 } }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "times": [0, 0.18, 0.82, 1.6, 3.2, 5],
+  "knobs": {},
+  "variants": [
+    { "name": "paused", "knobs": { "state": 0 } },
+    { "name": "broad-signal", "knobs": { "reach": 80, "dotSize": 28 } },
+    { "name": "cool-signal", "knobs": { "dotColor": "#699BD8", "ringColor": "#699BD8" } }
+  ]
+}

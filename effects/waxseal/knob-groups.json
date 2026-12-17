@@ -1,0 +1,46 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "sealSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": true
+  },
+  "dampingRatio": {
+    "group": "Motion",
+    "core": true
+  },
+  "gloss": {
+    "group": "Light",
+    "core": false
+  },
+  "emboss": {
+    "group": "Shape",
+    "core": false
+  },
+  "ambient": {
+    "group": "Light",
+    "core": false
+  },
+  "translucency": {
+    "group": "Light",
+    "core": false
+  },
+  "rimHeight": {
+    "group": "Shape",
+    "core": false
+  },
+  "spill": {
+    "group": "Shape",
+    "core": false
+  },
+  "wrinkles": {
+    "group": "Texture",
+    "core": false
+  }
+}

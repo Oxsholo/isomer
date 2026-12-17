@@ -1,0 +1,12 @@
+{
+  "times": [0, 0.5, 1, 2, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "cool-glass", "knobs": { "accent": "#76BCCB" } },
+    { "name": "wide-light", "knobs": { "width": 1.3 } },
+    { "name": "fanned-light", "knobs": { "spread": 1.4 } },
+    { "name": "shifted-source", "knobs": { "px": 0.85, "py": 0.25 } },
+    { "name": "rainbow-slant", "knobs": { "spectrum": 2.6, "slant": -0.85 } },
+    { "name": "lit-plaster", "knobs": { "wallTone": 5, "reflection": 0.4 } }
+  ]
+}

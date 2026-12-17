@@ -1,0 +1,22 @@
+{
+  "c0": {
+    "group": "Colour",
+    "core": true
+  },
+  "c1": {
+    "group": "Colour",
+    "core": true
+  },
+  "hue": {
+    "group": "Shape",
+    "core": true
+  },
+  "scale": {
+    "group": "Shape",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": false
+  }
+}

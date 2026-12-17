@@ -1,0 +1,322 @@
+name: lightleak
+kind: background
+description: The warm light leak of an analog camera drifting across an unexposed frame. Two or three large soft blooms creep in from one edge of the film, each with a white-hot heart at the border that falls through amber and red to a crimson-magenta fringe, fibrous with faint streaks. A rounded film frame sits inside a dark rebate that the leak burns through brighter. Dust flecks come and go on a schedule, an occasional hair crosses the frame, and heavy fine grain sparkles at 24 frames a second. A pale film colour with a pale leak gives an overexposed cream frame.
+poster: { t: 4 }
+knobs:
+  # Colour
+  # The leak itself, the one accent: the colour of the bloom between its white-hot heart and its red fringe. A deep amber
+  # by default; a pale peach such as "#F2C9A6" on a cream film is the light treatment.
+  leak:       { type: color, default: "#FF8A24", group: Colour, core: true }
+  # The colour the outer fall-off of every bloom turns toward, the red and magenta that a light leak ends in. Crimson
+  # by default; set it to the leak colour for a clean one-colour glow.
+  edgeTint:   { type: color, default: "#C2123F", group: Colour }
+  # The unexposed film. Near black with a faint warm cast by default; a pale cream such as "#F1E6CF" is an
+  # overexposed frame.
+  film:       { type: color, default: "#080605", group: Colour }
+  # Light
+  # How much light the leak lets in. 0 is a clean frame; the default is a strong leak that still leaves the far side
+  # of the frame unexposed; 1.6 is a blown-out frame.
+  strength:   { type: float, default: 1.0, min: 0.0, max: 1.6, group: Light, core: true }
+  # How far the blooms reach into the frame, as a multiple of the default.
+  bloomSize:  { type: float, default: 1.0, min: 0.5, max: 1.6, group: Light }
+  # How white the heart of each bloom burns. 0 keeps the leak colour all the way to the edge; 1 blows the heart out to
+  # pale cream.
+  hotCore:    { type: float, default: 0.6, min: 0.0, max: 1.0, group: Light }
+  # Shape
+  # Where the leak enters, as a turn round the frame: 0 is the right edge, 0.25 the top, 0.5 the left, 0.75 the
+  # bottom; the values between run round the corners.
+  edge:       { type: float, default: 0.5, min: 0.0, max: 1.0, group: Shape, core: true }
+  # How many blooms there are, from one to three. In between, the third fades in.
+  count:      { type: float, default: 2.4, min: 1.0, max: 3.0, group: Shape }
+  # How strongly the streaks run through each bloom: fibres of light pointing in from the edge. 0 is a smooth glow.
+  streaks:    { type: float, default: 0.5, min: 0.0, max: 1.0, group: Shape }
+  # Motion
+  # How fast the blooms creep. Zero holds them where they are; dust, hair and grain keep going.
+  drift:      { type: float, default: 0.5, min: 0.0, max: 1.0, group: Motion }
+  # Texture
+  # Heavy fine film grain, redrawn 24 times a second on physical pixels. 0 is a clean scan.
+  grain:      { type: float, default: 0.6, min: 0.0, max: 1.0, group: Texture, core: true }
+  # Dust flecks, and the odd hair, on the film. 0 is a clean frame.
+  dust:       { type: float, default: 0.5, min: 0.0, max: 1.0, group: Texture }
+  # The film frame: how dark the rounded corners and the borders of the frame are, and how clearly the rebate outside
+  # the frame shows. 0 is a full-bleed picture.
+  frame:      { type: float, default: 0.6, min: 0.0, max: 1.0, group: Texture }
+inputs: [time, size]
+fixture:
+  times: [0, 1.5, 4, 6, 10]
+  variants:
+    - { name: green-leak, knobs: { leak: "#3FD07A" } }
+    - { name: from-the-right, knobs: { edge: 0.0 } }
+    - { name: strong-leak, knobs: { strength: 1.6 } }
+    - { name: grain-off, knobs: { grain: 0 } }
+    - { name: one-bloom, knobs: { count: 1 } }
+    - { name: no-frame, knobs: { frame: 0 } }
+shader:
+  lang: glsl
+  geometry: pixel
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Lightleak (Isomer original). Body shared by the web and Metal versions; see lightleak.metal for the port.
+    // Kind: background. Inputs: time, the physical pixel. Rules: highp only, integer hashes only, no derivatives or
+    // textures, uv is 0..1 with y up on both sides, returns premultiplied colour. No hardware trig on anything that
+    // places an edge (rule 17): the entry direction and every drift are built from short polynomials and smooth
+    // ramps, never sin or cos.
+    //
+    // The picture. A film frame (a rounded box inset in the view) sits inside a rebate of unexposed film. Light
+    // seeps in at one point on the border of the view, in up to three blooms spread along that edge. Each bloom is
+    // an ellipse whose centre sits just outside the view, so only its inner half shows, bent by low noise so it
+    // is never a clean oval. A bloom is three things at once: a wide faint halo (the red end), a body (the leak
+    // colour) and a narrow heart at the border. The film answers each colour channel with its own curve,
+    // 1 - exp(-light), so red saturates first and green and blue follow: that is what turns a core from red to
+    // orange to yellow to white. The rebate burns brighter than the frame, because there is no lens, only film, in
+    // the way. Streaks of light point in from the edge. Dust and a hair come and go on a schedule: closed forms in
+    // t and an integer hash, never an accumulated state. Grain is last, in display colour.
+
+    float lightleak_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    vec2 lightleak_hash2(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return vec2(float(q.x) * (1.0 / 4294967296.0), float(q.y) * (1.0 / 4294967296.0));
+    }
+    // The same hash with a frame number mixed in, for grain that changes 24 times a second.
+    float lightleak_hashf(vec2 p, uint f) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q.x += f * 747796405u; q.y += f * 2891336453u;
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float lightleak_noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(lightleak_hash(i), lightleak_hash(i + vec2(1.0, 0.0)), u.x),
+                   mix(lightleak_hash(i + vec2(0.0, 1.0)), lightleak_hash(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    // A signed distance to a rounded box centred on the origin, half sizes hb, corner radius rad.
+    float lightleak_box(vec2 p, vec2 hb, float rad) {
+        vec2 q = abs(p) - (hb - vec2(rad));
+        return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - rad;
+    }
+    // sin and cos of x within about 50 degrees of zero, as a short polynomial (rule 17).
+    vec2 lightleak_sincos(float x) {
+        float x2 = x * x;
+        float s = x * (1.0 - x2 * (0.16666667 - x2 * (0.008333334 - x2 * (0.0001984127 - x2 * 0.0000027557))));
+        float c = 1.0 - x2 * (0.5 - x2 * (0.041666668 - x2 * (0.001388889 - x2 * 0.0000248016)));
+        return vec2(s, c);
+    }
+    // The unit vector turn * 360 degrees round from +x, to polynomial accuracy: reduced to the nearest quarter
+    // turn, evaluated within 45 degrees of it, then turned back by whole quarters.
+    vec2 lightleak_dir(float turn) {
+        float a = turn * 4.0;
+        float k = floor(a + 0.5);
+        vec2 sc = lightleak_sincos((a - k) * 1.5707963);
+        int kk = int(k - 4.0 * floor(k * 0.25) + 0.5);
+        if (kk == 1) { return vec2(-sc.x, sc.y); }
+        if (kk == 2) { return vec2(-sc.y, -sc.x); }
+        if (kk == 3) { return vec2(sc.x, -sc.y); }
+        return vec2(sc.y, sc.x);
+    }
+    // A smooth round trip between 0 and 1 with period one, flat at both turns: the drift of every bloom.
+    float lightleak_sway(float x) {
+        float w = abs(fract(x) * 2.0 - 1.0);
+        return w * w * (3.0 - 2.0 * w);
+    }
+
+    vec4 lightleak(vec2 uv, vec2 pixel, float t, vec3 leak, vec3 edgeTint, vec3 film, float strength, float bloomSize, float hotCore, float edge, float count, float streaks, float drift, float grain, float dust, float frame) {
+        vec2 r = pixel / max(uv, vec2(0.000001));
+        float tt = max(t, 0.0);
+        // Frame units: heights. x runs -aspect/2 .. aspect/2, y up from the middle.
+        vec2 q = (pixel - 0.5 * r) / r.y;
+        float aspect = r.x / r.y;
+        vec2 hv = vec2(0.5 * aspect, 0.5);
+        float str = clamp(strength, 0.0, 2.0);
+        float sz = clamp(bloomSize, 0.3, 2.0);
+        float hot = clamp(hotCore, 0.0, 1.0);
+        float dr = clamp(drift, 0.0, 1.0);
+        float strk = clamp(streaks, 0.0, 1.0);
+        float frm = clamp(frame, 0.0, 1.0);
+        float cnt = clamp(count, 1.0, 3.0);
+        float dd = clamp(dust, 0.0, 1.0);
+
+        // The entry point: where a ray from the middle at the chosen turn meets the border of the view, and the
+        // outward normal there. The two sides are blended over a few percent so a ray through a corner never
+        // flips the picture.
+        vec2 dir = lightleak_dir(edge);
+        vec2 ad = max(abs(dir), vec2(0.0001));
+        vec2 wv = hv / ad;
+        float hit = min(wv.x, wv.y);
+        float wx = clamp((wv.y - wv.x) / (0.12 * hit) + 0.5, 0.0, 1.0); // isomer: checked hit is the smaller of hv / max(abs(dir), 0.0001), and hv is (0.5 aspect, 0.5) with aspect the view width over height, so both parts are positive
+        vec2 sgn = vec2(dir.x < 0.0 ? -1.0 : 1.0, dir.y < 0.0 ? -1.0 : 1.0);
+        vec2 nrm = normalize(vec2(sgn.x * wx, sgn.y * (1.0 - wx))); // isomer: checked sgn is plus or minus 1 in each part and wx is in 0..1, so the parts are wx and 1 - wx in size, which cannot both be 0
+        vec2 tng = vec2(-nrm.y, nrm.x);
+        vec2 anchor = dir * hit;
+        // Position in the leak's own frame: s along the border, h the depth into the view from the border.
+        vec2 rel = q - anchor;
+        float s = dot(rel, tng);
+        float h = -dot(rel, nrm);
+        // Half the length of the border the blooms are spread along, and the depth of the view across it.
+        float run = mix(hv.y, hv.x, abs(nrm.y));
+        float dep = min(2.0 * dot(abs(nrm), hv), 2.2 * run);
+        // Blooms are never narrower than they are deep: on a short edge (the top of a phone) they borrow from the depth.
+        float spanBasis = max(run, 0.8 * dep);
+
+        // The drift: each bloom slides along the border on its own slow round trip and breathes in and out of the
+        // view on another. At the default speed a trip takes 15 to 25 seconds, and the two never run in step.
+        float ph = tt * 0.09 * dr;
+        // A low warp bends every bloom out of an oval; it moves with the drift too.
+        vec2 warpP = vec2(s, h) * 2.4 + vec2(ph * 1.7, -ph * 1.1);
+        vec2 warp = vec2(lightleak_noise(warpP + vec2(7.0, 3.0)), lightleak_noise(warpP + vec2(21.0, 17.0))) - 0.5;
+
+        vec3 leakLin = leak * leak;
+        vec3 tintLin = edgeTint * edgeTint;
+        float wide = 0.0;
+        float ray = 0.0;
+        float lsum = 0.0;
+        float body = 0.0;
+        float heart = 0.0;
+        for (int i = 0; i < 3; i++) {
+            float fi = float(i);
+            // Where along the border each bloom sits (a fraction of the half length), how far out of the view its
+            // centre lies, how far it reaches across (a fraction of the depth) and along, and its gain. The first is
+            // the large one.
+            float pos0 = i == 0 ? -0.12 : (i == 1 ? 0.5 : -0.62);
+            float amp = i == 0 ? 0.22 : (i == 1 ? 0.2 : 0.14);
+            float out0 = i == 0 ? 0.06 : (i == 1 ? 0.08 : 0.1);
+            float reach = i == 0 ? 0.6 : (i == 1 ? 0.42 : 0.32);
+            float along = i == 0 ? 0.34 : (i == 1 ? 0.26 : 0.2);
+            float gain = i == 0 ? 1.0 : (i == 1 ? 0.8 : 0.62);
+            float present = i == 2 ? clamp(cnt - 2.0, 0.0, 1.0) : (i == 1 ? clamp(cnt - 1.0, 0.0, 1.0) : 1.0);
+            float slide = lightleak_sway(ph * (0.9 + 0.37 * fi) + 0.21 * fi + 0.1) - 0.5;
+            float creep = lightleak_sway(ph * (1.3 + 0.29 * fi) + 0.43 * fi + 0.3);
+            float cs = (pos0 + 2.0 * amp * slide) * run;
+            float ch = -out0 + 0.16 * creep * gain;
+            // Distance in the bloom's own ellipse, bent by the warp.
+            float u = (s - cs) / (along * sz * spanBasis) + warp.x * 0.7; // isomer: checked along is 0.2 to 0.34, sz at least 0.3, and spanBasis at least run, a mix of the two positive half sizes of hv
+            float v = (h - ch) / (reach * sz * dep) + warp.y * 0.5; // isomer: checked reach is 0.32 to 0.6, sz at least 0.3, and dep is the smaller of 2 dot(abs(nrm), hv) and 2.2 run, both positive for a unit nrm and positive hv
+            float d2 = u * u + v * v;
+            float lobe = present * gain * (0.7 + 0.3 * creep);
+            float dd2 = sqrt(d2);
+            wide += lobe * exp(-dd2 * 1.8);
+            body += lobe * exp(-d2 * 2.4);
+            ray += lobe * (u / max(v + 0.6, 0.2));
+            lsum += lobe;
+            heart += lobe * exp(-(u * u * 3.5 + v * v * 16.0));
+        }
+        // Streaks of light pointing in from the border: noise stretched along the depth, strongest near the edge.
+        float fib = lightleak_noise(vec2(ray / max(lsum, 0.01) * 5.0 + ph * 2.0, 1.0)) * 0.55
+                  + lightleak_noise(vec2(ray / max(lsum, 0.01) * 13.0 - ph * 3.0, 6.0)) * 0.3
+                  + lightleak_noise(vec2(ray / max(lsum, 0.01) * 29.0, 3.0)) * 0.15;
+        float streakMod = 1.0 + strk * 0.9 * (fib - 0.5);
+        wide *= streakMod;
+        body *= streakMod;
+        heart *= mix(1.0, streakMod, 0.6);
+        // A thin line of light along the border itself, where light seeps along the edge of the film.
+        float seam = exp(-max(h, 0.0) * 55.0) * smoothstep(0.0, 0.3, body + 0.5 * heart);
+        vec3 expo = tintLin * (wide * 0.5)
+                  + leakLin * (body * 1.6 + seam * 0.6)
+                  + mix(leakLin, vec3(1.0, 0.95, 0.82), 0.15 + 0.8 * hot) * (heart * (0.55 + 1.6 * hot));
+        expo *= str;
+
+        // The frame: a rounded box inset in the view, and the rebate outside it, which the leak burns through
+        // brighter. A thin dark line marks the border of the frame.
+        float inset = 0.04 * (0.25 + 0.75 * frm);
+        float sd = lightleak_box(q, hv - vec2(inset), 0.05);
+        float rebate = smoothstep(-0.0015, 0.0015, sd);
+        float seamLine = exp(-sd * sd / 0.000009) * frm;
+        expo *= 1.0 + 1.0 * frm * rebate;
+        expo *= 1.0 - 0.6 * seamLine;
+        // Just inside the frame the light is a little less, as if the mask had a lip.
+        expo *= 1.0 - 0.25 * frm * (1.0 - rebate) * exp(min(sd, 0.0) * 70.0);
+
+        // The film's own colour: darker toward the rounded corners of the frame, darker still in the rebate.
+        vec3 filmLin = film * film;
+        float vig = 1.0 - 0.45 * frm * smoothstep(0.55, 1.35, length(q / hv)); // isomer: checked hv is (0.5 aspect, 0.5) with aspect the view width over height, so both parts are positive
+        vec3 base = filmLin * mix(vig, 1.0 - 0.6 * frm, rebate);
+        // Light on film: each channel answers 1 - exp(-light), so red saturates first and green and blue follow.
+        // On dark film this is the light itself. On bright film the leak tints what is there toward its own colour
+        // and blows out to the film's colour where every channel is full.
+        vec3 resp = vec3(1.0) - exp(-expo);
+        float m = max(resp.r, max(resp.g, resp.b));
+        vec3 hue = resp / max(m, 0.0001);
+        // Dim light on film is deep colour, not brown: the weaker the exposure, the more its hue is sharpened.
+        hue = pow(max(hue, vec3(0.0)), vec3(1.0 + 1.1 * (1.0 - m)));
+        resp = hue * m;
+        vec3 col = base * (vec3(1.0) - m * (vec3(1.0) - hue)) + resp * (vec3(1.0) - base);
+
+        // Dust on the film. Each cell holds at most one fleck per spell; a spell lasts a few seconds and its fleck
+        // fades in and out, so a spell boundary never shows. Light flecks catch the light, dark flecks are in the way.
+        vec2 dcell = q / 0.085;
+        vec2 cid = floor(dcell);
+        vec2 hh = lightleak_hash2(cid * 3.0 + vec2(5.0, 11.0));
+        float period = 3.0 + 3.0 * hh.x;
+        float shifted = (tt + hh.y * period) / period;
+        float spell = floor(shifted);
+        float within = shifted - spell;
+        vec2 rnd = lightleak_hash2(cid * 3.0 + vec2(spell * 7.0 + 101.0, spell * 3.0 + 13.0));
+        vec2 rnd2 = lightleak_hash2(cid * 3.0 + vec2(spell * 5.0 + 211.0, spell * 11.0 + 71.0));
+        float exists = rnd.x < 0.42 * dd ? 1.0 : 0.0;
+        float env = smoothstep(0.0, 0.12, within) * (1.0 - smoothstep(0.6, 0.9, within));
+        // The fleck keeps clear of its cell's edges, so only this cell is read.
+        vec2 fe = (dcell - cid - (vec2(0.2) + 0.6 * rnd2)) * 0.085;
+        float frad = (0.001 + 0.0032 * rnd.y * rnd.y * rnd.y) * (0.7 + 0.8 * dd);
+        float f1 = 1.0 - smoothstep(frad * 0.55, frad, length(fe * vec2(1.0, 1.0 + 0.5 * (rnd2.x - 0.5))));
+        float f2 = 1.0 - smoothstep(frad * 0.3, frad * 0.6, length(fe - (rnd - vec2(0.5)) * frad * 1.3));
+        float fleck = max(f1, f2 * 0.8) * exists * env;
+        float lumNow = dot(col, vec3(0.3333));
+        col = col * (1.0 - 0.55 * fleck * (rnd2.y < 0.38 ? 1.0 : 0.0))
+            + vec3(0.5, 0.46, 0.4) * fleck * (rnd2.y < 0.38 ? 0.0 : 1.0) * (0.55 + 0.45 * (1.0 - lumNow));
+
+        // A single hair, now and then: a long thin curve with a curl at one end, in view for part of a nine second
+        // spell. Gone entirely when there is no dust.
+        float hspell = floor(tt / 9.0);
+        float hwithin = tt / 9.0 - hspell;
+        vec2 hr = lightleak_hash2(vec2(hspell * 3.0 + 31.0, 8.0));
+        vec2 hr2 = lightleak_hash2(vec2(hspell * 5.0 + 47.0, 19.0));
+        vec2 hr3 = lightleak_hash2(vec2(hspell * 7.0 + 59.0, 23.0));
+        float hexists = (hr.x < 0.12 + 0.55 * dd ? 1.0 : 0.0) * smoothstep(0.0, 0.2, dd);
+        float henv = smoothstep(0.08, 0.2, hwithin) * (1.0 - smoothstep(0.55, 0.7, hwithin));
+        vec2 hp = q - (hr2 - 0.5) * hv * 1.4;
+        vec2 hdirV = hr3 - vec2(0.5) + vec2(0.0001); // zero at one hash value: guarded below
+        vec2 hdir = dot(hdirV, hdirV) > 0.0 ? normalize(hdirV) : vec2(1.0, 0.0); // isomer: checked the normalize runs only when its vector has a positive length, the test on this line
+        float hu = dot(hp, hdir);
+        float hn = dot(hp, vec2(-hdir.y, hdir.x));
+        float hl = 0.05 + 0.08 * hr.y;
+        float curl = max(hu - 0.5 * hl, 0.0);
+        float hy = hn - (hr3.x - 0.5) * 7.0 * hu * hu - 2.2 * curl * curl;
+        float hair = (1.0 - smoothstep(0.0004, 0.0013, abs(hy))) * (1.0 - smoothstep(0.8 * hl, hl, abs(hu))) * hexists * henv;
+        float cover = clamp(dot(col, vec3(0.3333)) * 2.0, 0.0, 1.0);
+        col = col * (1.0 - 0.5 * hair * cover) + vec3(0.28, 0.26, 0.23) * hair * (1.0 - cover);
+
+        // To display colour (roughly sRGB).
+        col = sqrt(clamp(col, vec3(0.0), vec3(1.0)));
+
+        // Film grain at 24 frames a second on physical pixels: coarse silver clumps and fine grain, strongest in the
+        // mid tones, with a little colour noise.
+        uint fr = uint(floor(tt * 24.0));
+        float coarse = lightleak_hashf(floor(pixel * 0.5), fr) - 0.5;
+        float fine = lightleak_hashf(floor(pixel), fr + 977u) - 0.5;
+        vec3 chroma = vec3(lightleak_hashf(floor(pixel), fr + 1583u), lightleak_hashf(floor(pixel), fr + 2371u), lightleak_hashf(floor(pixel), fr + 3187u)) - vec3(0.5);
+        float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        float amount = clamp(grain, 0.0, 1.0) * (0.045 + 0.2 * lum * (1.1 - lum));
+        col += (vec3(coarse * 0.6 + fine * 0.8) + chroma * 0.35) * amount;
+        return vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }

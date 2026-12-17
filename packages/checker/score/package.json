@@ -1,0 +1,8 @@
+{
+  "name": "@isomerui/checker-score",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "bin": { "isomer-score": "./score.mjs" },
+  "dependencies": { "pngjs": "7.0.0", "pixelmatch": "7.1.0" }
+}

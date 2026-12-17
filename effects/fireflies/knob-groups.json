@@ -1,0 +1,46 @@
+{
+  "firefly": {
+    "group": "Colour",
+    "core": true
+  },
+  "sky": {
+    "group": "Colour",
+    "core": true
+  },
+  "count": {
+    "group": "Shape",
+    "core": true
+  },
+  "glow": {
+    "group": "Light",
+    "core": true
+  },
+  "brightness": {
+    "group": "Light",
+    "core": false
+  },
+  "grassHeight": {
+    "group": "Shape",
+    "core": false
+  },
+  "depth": {
+    "group": "Shape",
+    "core": false
+  },
+  "drift": {
+    "group": "Motion",
+    "core": false
+  },
+  "blinkRate": {
+    "group": "Motion",
+    "core": false
+  },
+  "sway": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

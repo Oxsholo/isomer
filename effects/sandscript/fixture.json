@@ -1,0 +1,9 @@
+{
+  "times": [0, 0.8, 1.8, 2.8, 4, 5, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "grey-sand", "knobs": { "sand": "#8E8A82", "damp": "#3A3A3C" } },
+    { "name": "tide-in", "knobs": { "wash": 1 } },
+    { "name": "sun-from-below", "knobs": { "sunAngle": 300, "grooveDepth": 3.4 } }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "times": [0, 3, 5, 10],
+  "knobs": {},
+  "variants": [
+    { "name": "light-cool", "knobs": { "light": "#BDD3F2" } },
+    { "name": "lamp-moved", "knobs": { "px": 0.8, "py": 0.25 } },
+    { "name": "folds-wrong", "knobs": { "foldSize": 2 } },
+    { "name": "low-lamp-deep-folds", "knobs": { "lampHeight": 0.6, "foldDepth": 2 } },
+    { "name": "pressed-white-shine", "knobs": { "bend": 0.2, "highlightWhite": 1 } }
+  ]
+}

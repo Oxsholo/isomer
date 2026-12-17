@@ -1,0 +1,26 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "base": {
+    "group": "Colour",
+    "core": true
+  },
+  "cellSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "focus": {
+    "group": "Shape",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": false
+  },
+  "depth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

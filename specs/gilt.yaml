@@ -1,0 +1,146 @@
+name: gilt
+kind: surface
+description: Gold-leaf sign lettering, the kind painted on shop windows. The leaf is a patchwork of small squares, each laid at a slightly different angle, so the light picks them out one by one as the phone tilts or the pointer moves, inside a thin dark outline. Transparent around the letters.
+surface: { transparent: true }
+knobs:
+  # The leaf in full light. 23 carat is the default; "#E8D9A8" is white gold, "#D9895A" copper.
+  gold:     { type: color, default: "#E9B65A", group: Colour, core: true }
+  # Edge of one square of leaf, in points at the text's 72 pt design size; it scales with the lettering
+  # and is snapped to whole view points, so no pixel centre sits on a seam.
+  leafSize: { type: float, default: 5.0, min: 2.0, max: 16.0, group: Shape, core: true }
+  # How sharp each square's glint is. 0 is a soft sheen across the word, 1 a hard flash square by square.
+  glint:    { type: float, default: 0.65, min: 0.0, max: 1.0, group: Light, core: true }
+  # Half the width of the dark painted outline round the letters, in points at the design size. 0 leaves the leaf bare.
+  outline:  { type: float, default: 0.7, min: 0.0, max: 4.0, group: Shape, core: true }
+  # 0 is a cool, pale leaf with white glints; 1 a deep, red-warm leaf whose glints stay gold.
+  warmth:   { type: float, default: 0.5, min: 0.0, max: 1.0, group: Colour, core: false }
+  # How wide the bright window the leaf reflects is. Narrow lights a few squares at a time; wide lights whole bands of the word.
+  windowWidth: { type: float, default: 0.09, min: 0.02, max: 0.28, group: Light, core: false }
+  # The soft glow round the light, across the leaf. 0 leaves only the window and the glints; high bathes the word in light.
+  softGlow:    { type: float, default: 0.4, min: 0.0, max: 1.2, group: Light, core: false }
+  # How bright each square's glint flashes.
+  sparkle:     { type: float, default: 1.3, min: 0.3, max: 2.5, group: Light, core: false }
+  # How far the light drifts on its own, like a hand that never holds still. 0 keeps it fixed; high makes the glints wander.
+  sway:        { type: float, default: 0.035, min: 0.0, max: 0.12, group: Motion, core: false }
+  # How unevenly the squares of leaf are laid. 0 is a flat, even sheet that shines in broad patches; high is crinkled
+  # leaf that sparkles square by square.
+  scatter:     { type: float, default: 0.09, min: 0.0, max: 0.25, group: Texture, core: false }
+inputs: [time, size, image, { name: tiltX, default: 0.0 }, { name: tiltY, default: 0.0 }]
+text: { string: "Gilt & Co.", font: Mona Sans, sizePts: 72, weight: 800 }
+live:
+  inputs: { tiltX: tilt.x, tiltY: tilt.y }
+fixture:
+  times: [0, 2, 4]
+  variants:
+    - { name: leaf-doubled, knobs: { leafSize: 10.0 } }
+    - { name: tilted, knobs: { tiltX: 0.6, tiltY: -0.35 } }
+    - { name: even-leaf, knobs: { scatter: 0.0 } }
+    - { name: wide-window, knobs: { windowWidth: 0.28, softGlow: 1.2 } }
+shader:
+  lang: glsl
+  geometry: sizePts   # the vec2 called size is in points on both sides
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Gilt (Isomer original). Body shared by the web and Metal versions; see gilt.metal for the port.
+    // Kind: surface, transparent. The baked line is fitted into the view and centred; everything round it is clear.
+    // Inputs: time, size (points), the text atlas, tiltX and tiltY (-1..1, knob-shaped in test mode). Tilt moves
+    // the light: right and up push it right and up, the same sense as a pointer right of or above the centre.
+    // Rules: highp only, integer hashes only, no derivatives, the atlas read through isomer_text only,
+    // uv is 0..1 with y up on both sides, returns premultiplied colour.
+
+    // pcg2d, two values per lattice point.
+    vec2 gilt_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return vec2(float(q.x) * (1.0 / 4294967296.0), float(q.y) * (1.0 / 4294967296.0));
+    }
+    vec4 gilt(vec2 uv, vec2 size, float t, sampler2D image, float tiltX, float tiltY, vec3 gold, float leafSize, float glint, float outline, float warmth,
+              float windowWidth, float softGlow, float sparkle, float sway, float scatter) {
+        vec2 pt = uv * size;
+
+        // Fit the ink box, plus the outline and two points of air, into the view; centre it. f is view points
+        // per design point, and the outline and the leaf scale with the letters, so the sign looks the same at
+        // any size.
+        vec4 b = isomer_text_bounds;
+        vec2 ink = max(b.zw - b.xy, vec2(1.0));
+        float ol = clamp(outline, 0.0, 4.0);
+        float f = max(min((size.x - 4.0) / (ink.x + 2.0 * ol), (size.y - 4.0) / (ink.y + 2.0 * ol)), 0.01);
+        float o = ol * f;
+        vec2 p = (pt - 0.5 * size) / f + 0.5 * (b.xy + b.zw);
+        // Signed distance to the letters in view points, negative inside.
+        float d = isomer_text(image, p) * f;
+        // Clear beyond the outline's feather; the full path below gives exactly 0 there too.
+        if (d > o + 1.0) {
+            return vec4(0.0);
+        }
+        // A fixed half-point feather on every edge, from the distance itself (no derivatives).
+        float a = clamp(0.5 - (d - o) * 2.0, 0.0, 1.0);    // paint: the outline's outer edge
+        float g = clamp(0.5 - (d + o) * 2.0, 0.0, 1.0);    // leaf: the outline's inner edge
+
+        // The leaf: squares on a lattice of whole view points (the size is snapped after scaling), each row laid
+        // with its own whole-point offset like real leaf. Seams sit on whole points, which no pixel centre lands
+        // on at 1x, 2x or 3x.
+        float cell = max(floor(clamp(leafSize, 2.0, 16.0) * f + 0.5), 2.0);
+        float row = floor(pt.y / cell);
+        float shift = floor(gilt_hash(vec2(row, 4099.0)).x * cell);
+        float col = floor((pt.x + shift) / cell);
+        vec2 id = vec2(col, row);
+        vec2 local = vec2(pt.x + shift, pt.y) / cell - id;    // 0..1 across this square
+        vec2 h = gilt_hash(id);
+        vec2 h2 = gilt_hash(id + vec2(0.0, 8191.0));
+        // Each square leans its own way, up to about three degrees, and is pressed into a shallow dish or dome,
+        // so its glint arrives from one side rather than all at once. Slopes, not angles: n = (s, 1).
+        vec2 s = (h - 0.5) * scatter + (local - 0.5) * (h2.x - 0.5) * 0.05;
+
+        // The light: tilt (or the pointer) moves it over the sign; a hand never holds still, so it sways a
+        // little, one cycle about 14 seconds. Sign space is in half-widths of the fitted ink.
+        vec2 tilt = clamp(vec2(tiltX, tiltY), vec2(-1.0), vec2(1.0));
+        tilt += sway * vec2(sin(t * 0.45), sin(t * 0.31 + 1.7));
+        vec2 q = (pt - 0.5 * size) / (0.5 * ink.x * f);
+        vec3 lp = vec3(vec2(-0.25, 0.3) + tilt * vec2(2.3, 1.0), 3.0);
+        vec3 l = normalize(lp - vec3(q, 0.0)); // isomer: checked lp has z = 3.0, so lp - (q, 0) is never the zero vector
+        vec3 v = normalize(vec3(-q, 4.0));
+        vec3 hv = l + v;
+        // The half vector as a slope: a square reflects whatever lies along its own slope from it.
+        vec2 hs = hv.xy / hv.z; // isomer: checked hv.z is l.z + v.z, both positive: l and v are normalised from vectors with z = 3.0 and z = 4.0
+        vec2 e = hs - s;
+        // What the leaf sees. A dark shop behind the viewer, a soft glow round the light, and a tall window
+        // beside it whose hard edges break into squares, because each square sees the edge at its own angle.
+        vec2 es = hs - 0.5 * s;
+        float glow = exp(-dot(es, es) / 0.12);
+        vec2 wb = abs(e - vec2(0.0, 0.03)) - vec2(windowWidth, 0.25);
+        float window = clamp(0.5 - max(wb.x, wb.y) / 0.03, 0.0, 1.0);
+        // A horizon: the bright street above, the dark floor below. Each square places it at its own angle.
+        float sky = clamp(0.5 - (e.y - 0.05) / 0.035, 0.0, 1.0);
+        // The light itself: a hard glint in each square that faces it.
+        float w = mix(0.06, 0.016, clamp(glint, 0.0, 1.0));
+        float spec = exp(-dot(e, e) / (w * w));
+
+        // Colour, linear. Gold is the leaf in full light; each square is a shade lighter or darker.
+        vec3 lin = gold * gold;
+        float wm = clamp(warmth, 0.0, 1.0);
+        vec3 tint = mix(vec3(0.95, 1.0, 1.07), vec3(1.05, 0.95, 0.82), wm);
+        float shade = 0.95 + 0.1 * h2.y;
+        vec3 leafLin = lin * tint;
+        vec3 body = leafLin * (0.03 + 0.16 * sky + softGlow * glow + 0.55 * window) * shade;
+        vec3 flash = mix(vec3(1.0, 0.95, 0.85), leafLin / max(max(leafLin.r, leafLin.g), 0.001), 0.35 + 0.5 * wm);
+        vec3 leaf = body + flash * spec * (sparkle + 0.5 * h2.y);
+        // Faint seams where the squares overlap: the doubled leaf is a touch darker.
+        vec2 m = min(local, 1.0 - local) * cell;
+        float seam = 1.0 - clamp(min(m.x, m.y) / 0.35, 0.0, 1.0);
+        leaf *= 1.0 - 0.18 * seam * (1.0 - spec);
+        // The outline: black lettering enamel with a faint warm gloss from the same room.
+        vec3 paint = vec3(0.006, 0.005, 0.004) + leafLin * 0.012 * glow;
+
+        // To display colour (roughly sRGB), then blend paint and leaf by coverage, premultiplied.
+        vec3 lc = sqrt(clamp(leaf, vec3(0.0), vec3(1.0)));
+        vec3 pc = sqrt(clamp(paint, vec3(0.0), vec3(1.0)));
+        return vec4(lc * g + pc * (a - g), a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }   # hand-written page demo, never shipped

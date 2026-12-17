@@ -1,0 +1,12 @@
+{
+  "times": [0, 2, 6, 11],
+  "knobs": {},
+  "variants": [
+    { "name": "accent-replaced", "knobs": { "accent": "#8EC9FF" } },
+    { "name": "drift-straight", "knobs": { "drift": 0.1 } },
+    { "name": "thickness-doubled", "knobs": { "thickness": 2.2 } },
+    { "name": "breath-from-left", "knobs": { "px": 0.05 } },
+    { "name": "wide-small-curls", "knobs": { "spread": 7, "curlDetail": 2.2, "churn": 0.3 } },
+    { "name": "flat-bright-veil", "knobs": { "selfShadow": 0, "smokeBright": 2.2, "clumping": 0 } }
+  ]
+}

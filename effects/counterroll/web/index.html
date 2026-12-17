@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0;background:#000;height:100%;overflow:hidden}
+#row{position:absolute;left:50%;top:50%}
+.win{position:absolute;width:36px;height:48px;border-radius:8px;overflow:hidden}
+.strip{position:absolute;left:0;top:0;width:36px}
+.cell{width:36px;height:48px;border-radius:8px}</style></head>
+<body><div id="row"></div>
+<script type="module">
+import { mount } from './counterroll.js';
+const render = mount(document.getElementById('row'));
+const q = new URLSearchParams(location.search);
+const knobs = q.get('knobs') ? JSON.parse(q.get('knobs')) : {};
+window.__isomer = { render: (t, k = knobs) => { render(t, k); return true; }, dpr: window.devicePixelRatio || 1 };
+if (q.has('t')) { render(parseFloat(q.get('t')), knobs); document.title = 'ready'; }
+else { const loop = parseFloat(q.get("loop")) > 0 ? parseFloat(q.get("loop")) : 2.5; const t0 = performance.now(); (function frame() { render(((performance.now() - t0) / 1000) % loop, knobs); requestAnimationFrame(frame); })(); }
+</script></body></html>

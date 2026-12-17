@@ -1,0 +1,54 @@
+{
+  "tint": {
+    "group": "Colour",
+    "core": true
+  },
+  "coatColor": {
+    "group": "Colour",
+    "core": false
+  },
+  "sheen": {
+    "group": "Light",
+    "core": true
+  },
+  "coatGloss": {
+    "group": "Light",
+    "core": true
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "weave": {
+    "group": "Shape",
+    "core": true
+  },
+  "towWidth": {
+    "group": "Shape",
+    "core": false
+  },
+  "weaveAngle": {
+    "group": "Shape",
+    "core": false
+  },
+  "waviness": {
+    "group": "Shape",
+    "core": false
+  },
+  "relief": {
+    "group": "Shape",
+    "core": false
+  },
+  "striation": {
+    "group": "Texture",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "tiltDepth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

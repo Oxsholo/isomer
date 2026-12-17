@@ -1,0 +1,50 @@
+{
+  "flash": {
+    "group": "Colour",
+    "core": true
+  },
+  "cloud": {
+    "group": "Colour",
+    "core": false
+  },
+  "sky": {
+    "group": "Colour",
+    "core": false
+  },
+  "brightness": {
+    "group": "Light",
+    "core": true
+  },
+  "glowSpread": {
+    "group": "Light",
+    "core": false
+  },
+  "cloudScale": {
+    "group": "Shape",
+    "core": false
+  },
+  "billows": {
+    "group": "Shape",
+    "core": true
+  },
+  "boltChance": {
+    "group": "Shape",
+    "core": false
+  },
+  "flashRate": {
+    "group": "Motion",
+    "core": true
+  },
+  "drift": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "parallax": {
+    "group": "Interaction",
+    "core": false
+  }
+}

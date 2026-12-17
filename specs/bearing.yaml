@@ -1,0 +1,156 @@
+name: bearing
+kind: surface
+settleAt: 3
+description: A toggle whose thumb is a polished steel ball rolling in a milled groove. The reflection stays put while fine marks on the ball turn with the distance travelled; it overshoots, rolls back and rests. One accent lights the groove when on, and everything outside the control is transparent.
+surface: { transparent: true }
+knobs:
+  accent:       { type: color, default: "#FF7A3D", group: Colour, core: true }
+  # The milled floor of the groove when it is off.
+  trackColour:  { type: color, default: "#1A1A1D", group: Colour, core: true }
+  # Groove length in points; its height is 0.6 of this. Shrinks to fit a smaller view.
+  width:        { type: float, default: 60.0, min: 36.0, max: 160.0, group: Shape, core: true }
+  # Mass stays 1. A heavier ball divides the spring stiffness (320 / weight), so it travels slower and carries further.
+  weight:       { type: float, default: 1.25, min: 0.5, max: 3.0, group: Motion, core: true }
+  dampingRatio: { type: float, default: 0.5, min: 0.3, max: 1.2, group: Motion, core: false }
+  # 1 is a mirror: a small crisp highlight. Lower spreads it into satin steel.
+  polish:       { type: float, default: 0.85, min: 0.0, max: 1.0, group: Light, core: false }
+  # Tints the steel ball toward the accent, like anodised metal. 0 is bare steel.
+  ballTint:     { type: float, default: 0.0, min: 0.0, max: 1.0, group: Colour, core: false }
+  # How strongly the accent glows down the middle of the groove when the toggle is on.
+  trackGlow:    { type: float, default: 0.62, min: 0.0, max: 1.5, group: Light, core: false }
+  # How deep the shadow is that the groove's upper-left walls cast on the floor. 0 is a flat, evenly lit groove.
+  wallShadow:   { type: float, default: 0.72, min: 0.0, max: 0.95, group: Light, core: false }
+# on: the target state, 0 or 1. t is the time since the toggle, so the ball starts at the other end.
+inputs: [time, size, { name: on, default: 1.0 }]
+fixture:
+  times: [0, 0.08, 0.18, 0.3, 0.6, 1.5]
+  variants:
+    - { name: blue-accent, knobs: { accent: "#3D8BFF" } }
+    - { name: off, knobs: { on: 0.0 } }
+    - { name: anodised-ball, knobs: { ballTint: 1.0 } }
+    - { name: bright-groove, knobs: { trackGlow: 1.5, wallShadow: 0.0 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  helpers: [spring]
+  source: |
+    // Bearing, an Isomer original. All lengths are points; every normal is analytic.
+    // The ball's position is the shared closed-form spring, mapped through a soft end stop. Its reflection
+    // depends on the surface normal alone, so it never turns; only the engraved marks roll, by travel over radius.
+    // Light comes from the upper left: the groove's top and left walls shade the floor, the ball shades down-right.
+    float bearing_capsule(vec2 p, float halfLength, float radius) {
+      vec2 q = vec2(max(abs(p.x) - (halfLength - radius), 0.0), p.y);
+      return length(q) - radius;
+    }
+    // One short engraved line along a meridian at body longitude phi, from latitude lo to hi (as heights, -1..1).
+    float bearing_mark(vec3 m, float phi, float lo, float hi, float radius) {
+      float across = abs(m.x * cos(phi) - m.z * sin(phi)) * radius;
+      float front = m.x * sin(phi) + m.z * cos(phi);
+      float line = 1.0 - smoothstep(0.1, 0.5, across);
+      float ends = smoothstep(lo, lo + 0.05, m.y) * (1.0 - smoothstep(hi - 0.05, hi, m.y));
+      return line * ends * smoothstep(0.0, 0.2, front);
+    }
+    // The room the steel reflects, looked up by the reflected direction. floorLight is the groove floor's light.
+    vec3 bearing_room(vec3 rd, vec3 floorLight, float polish) {
+      // A studio: a bright wall at the horizon fading up to a dimmer ceiling, a darker floor below a crisp
+      // horizon, and the dark groove behind the ball. The horizon is what makes it read as metal, not plastic.
+      // The phone is held tilted back and a little to the light, so world up leans out of the screen and to the
+      // left, and the horizon curves round the ball on a slant.
+      float up = dot(rd, normalize(vec3(-0.3, 0.72, 0.62)));
+      float front = smoothstep(-0.8, 0.35, rd.z);
+      float edge = mix(0.22, 0.04, polish);
+      float sky = smoothstep(-edge, 0.3 * edge, up);
+      vec3 col = vec3(0.012) + vec3(0.075) * front;
+      col += vec3(0.42, 0.44, 0.47) * sky * front * (1.0 - 0.62 * smoothstep(0.0, 0.95, up));
+      // One bright spot top left: a round softbox. Polish sharpens its edge and tightens its glow.
+      vec3 key = normalize(vec3(-0.45, 0.58, 0.68));
+      float off = 1.0 - dot(rd, key);
+      float soft = mix(0.16, 0.035, polish);
+      float inner = (0.2 - soft) * (0.2 - soft) * 0.5;
+      float outer = (0.2 + soft) * (0.2 + soft) * 0.5;
+      float core = 1.0 - smoothstep(inner, outer, off);
+      float halo = exp(-off * mix(5.0, 14.0, polish));
+      col += vec3(1.0, 0.985, 0.96) * (core * mix(1.3, 3.2, polish) + halo * mix(0.42, 0.24, polish));
+      // A soft reflected floor light along the bottom, and the groove all round the rim.
+      vec3 bounce = normalize(vec3(0.12, -0.92, -0.2));
+      col += floorLight * 1.6 * exp((dot(rd, bounce) - 1.0) * 2.6);
+      col += floorLight * 0.5 * smoothstep(0.0, 0.9, -rd.z);
+      return col;
+    }
+    vec4 bearing(vec2 uv, vec2 sizePts, float t, float on, vec3 accent, vec3 trackColour, float width,
+                 float weight, float dampingRatio, float polish, float ballTint, float trackGlow, float wallShadow) {
+      // The groove: a capsule centred in the view, shrunk to fit if the view is smaller than width.
+      float w = max(min(clamp(width, 36.0, 160.0), min(sizePts.x - 2.0, (sizePts.y - 2.0) / 0.6)), 4.0);
+      float a = 0.5 * w;
+      float b = 0.3 * w;
+      float gap = 0.065 * w;
+      float r = b - gap;
+      float rest = a - b;
+      float room = max(gap - 0.3, 0.2);
+      vec2 p = uv * sizePts - 0.5 * sizePts;
+      float gloss = clamp(polish, 0.0, 1.0);
+
+      // Travel. pos is 0 at the left (off) and 1 at the right (on); it overshoots past either end.
+      float target = clamp(on, 0.0, 1.0);
+      float s = isomer_spring(max(t, 0.0), 320.0 / clamp(weight, 0.5, 3.0), clamp(dampingRatio, 0.3, 1.2));
+      float pos = mix(1.0 - target, target, s);
+      float x = rest * (2.0 * pos - 1.0);
+      // Past a rest point the ball runs into the end gap; a soft stop keeps it inside the groove.
+      float over = max(abs(x) - rest, 0.0);
+      float bx = sign(x) * (min(abs(x), rest) + over / sqrt(1.0 + (over / room) * (over / room)));
+      vec2 bc = vec2(bx, 0.0);
+
+      // The light floods in from the left as the ball rolls on, and drains as it rolls off.
+      float along = clamp((p.x + a) / (2.0 * a), 0.0, 1.0);
+      float lit = smoothstep(0.0, 1.0, clamp(pos * 1.4 - 0.4 * along, 0.0, 1.0));
+      vec3 accentLin = accent * accent;
+      vec3 trackLin = trackColour * trackColour;
+
+      // Floor: the track colour, shaded by the top-left walls, darkest in the corners.
+      float sd = bearing_capsule(p, a, b);
+      float depth = max(-sd, 0.0);
+      float shade = smoothstep(-0.2 * b, 0.1 * b, bearing_capsule(p + vec2(-0.12 * b, 0.24 * b), a, b));
+      float ao = 1.0 - 0.5 * exp(-depth / (0.14 * b));
+      float ballShade = smoothstep(0.5 * r, 1.15 * r, length(p - bc - vec2(0.12, -0.2) * r));
+      float contact = 1.0 - 0.65 * exp(-max(length(p - bc) - r, 0.0) / max(0.1 * r, 1e-30));
+      float occlusion = ao * (1.0 - wallShadow * shade) * (0.42 + 0.58 * ballShade) * contact;
+      vec3 floorCol = trackLin * (0.9 + 0.5 * clamp(0.5 - 0.5 * p.y / b, 0.0, 1.0)) * occlusion;
+      // The accent glows from the floor, brightest down the centre line.
+      float centre = p.y / b;
+      vec3 glow = accentLin * lit * (0.14 + trackGlow * exp(-centre * centre * 3.2));
+      floorCol += glow * (0.35 + 0.65 * occlusion);
+      // The milled wall: a thin band inside the edge, dark where it faces away from the light, lit where it faces it.
+      vec2 qg = vec2(max(abs(p.x) - (a - b), 0.0) * sign(p.x), p.y);
+      vec2 inward = -qg / max(length(qg), 0.0001);
+      float facing = max(dot(inward, vec2(-0.5, 0.866)), 0.0);
+      float wall = 1.0 - smoothstep(0.35, 0.065 * b + 0.35, depth);
+      vec3 wallCol = trackLin * (0.45 + 1.1 * facing) + vec3(0.075) * facing * facing * facing
+                   + accentLin * lit * 0.22;
+      floorCol = mix(floorCol, wallCol, wall);
+
+      // The ball: a mirror sphere. Its normal gives the reflected direction, so the room it shows stays put.
+      vec2 bq = (p - bc) / max(r, 1e-30);
+      float bd = length(bq);
+      float ballA = clamp(0.5 - (bd - 1.0) * r / 0.6, 0.0, 1.0);
+      vec3 n = vec3(bq / max(bd, 1.0), sqrt(max(1.0 - bd * bd, 0.0)));
+      vec3 rd = vec3(2.0 * n.z * n.x, 2.0 * n.z * n.y, 2.0 * n.z * n.z - 1.0);
+      vec3 floorLight = trackLin * 0.8 + accentLin * lit * 0.9;
+      vec3 steel = mix(vec3(0.60, 0.62, 0.655), accentLin, ballTint) * bearing_room(rd, floorLight, gloss);
+      // Engraved marks, fixed to the ball: undo the roll (about the vertical axis, by distance over radius).
+      float roll = bx / max(r, 1e-30);
+      float cr = cos(roll);
+      float sr = sin(roll);
+      vec3 m = vec3(n.x * cr - n.z * sr, n.y, n.x * sr + n.z * cr);
+      // Longitudes put one mark near the middle of the face at each rest point, and a short one between.
+      float marks = bearing_mark(m, 1.2, 0.18, 0.58, r) + bearing_mark(m, 5.57, 0.12, 0.5, r)
+                  + bearing_mark(m, 0.0, -0.55, -0.25, r);
+      steel *= 1.0 - 0.5 * clamp(marks, 0.0, 1.0) * smoothstep(0.08, 0.4, n.z);
+
+      vec3 col = mix(floorCol, steel, ballA);
+      col = sqrt(clamp(col, vec3(0.0), vec3(1.0)));
+      float alpha = clamp(0.5 - sd / 0.6, 0.0, 1.0);
+      return vec4(col * alpha, alpha);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }   # hand-written settings list, never shipped

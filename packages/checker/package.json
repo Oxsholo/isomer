@@ -1,0 +1,9 @@
+{
+  "name": "@isomerui/checker",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "isomer check: capture web and iOS frames, score parity, publish parity.json and PARITY.md",
+  "bin": { "isomer-check": "./cli.mjs" },
+  "scripts": { "test": "node --test" }
+}

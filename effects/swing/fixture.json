@@ -1,0 +1,12 @@
+{
+  "parity": "geometry",
+  "parityNote": "Native text: compare geometry and colour. Glyph rasterisation differs across platforms; no text mask or frame-identical claim.",
+  "web": "Chromium headless + SwiftShader; parity: geometry and colour only. Native glyph rasterisation differs; no frame-identical claim.",
+  "times": [0, 0.18, 0.42, 0.85, 1.7, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "heavier", "knobs": { "weight": 1.8 } },
+    { "name": "damped", "knobs": { "damping": 0.4 } },
+    { "name": "reverse", "knobs": { "kick": -360 } }
+  ]
+}

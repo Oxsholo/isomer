@@ -1,0 +1,42 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "crazing": {
+    "group": "Shape",
+    "core": true
+  },
+  "gloss": {
+    "group": "Light",
+    "core": true
+  },
+  "pooling": {
+    "group": "Texture",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "roomLight": {
+    "group": "Light",
+    "core": false
+  },
+  "lightHeight": {
+    "group": "Light",
+    "core": false
+  },
+  "crackDepth": {
+    "group": "Shape",
+    "core": false
+  },
+  "stain": {
+    "group": "Texture",
+    "core": false
+  },
+  "sway": {
+    "group": "Motion",
+    "core": false
+  }
+}

@@ -1,0 +1,25 @@
+// An editorial header on uncoated stock. The screen is printed; the moving light changes dot area.
+const CSS=`
+@font-face{font-family:'Mona Sans';src:url('../../_shared/fonts/MonaSans-latin.woff2') format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:block}
+body{background:#f3ecdd!important}.ht-stage{--paper:243,236,221;--ink:#292723;position:fixed;inset:0;box-sizing:border-box;padding:30px 32px;color:var(--ink);font-family:'Mona Sans',sans-serif;word-spacing:.05em;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(var(--paper),.98),rgba(var(--paper),.97) 12%,rgba(var(--paper),.96) 40%,rgba(var(--paper),.90) 53%,rgba(var(--paper),.18) 70%,transparent 80%)}.ht-masthead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid currentColor;padding-bottom:19px;gap:18px}.ht-brand{font-size:22px;font-weight:580;letter-spacing:-.04em}.ht-issue{font-size:11px;opacity:.7}.ht-article{max-width:720px;margin:67px 0 0}.ht-kicker{font-size:12px;margin:0 0 20px}.ht-title{font-size:clamp(43px,7vw,74px);line-height:.99;letter-spacing:-.045em;font-weight:570;font-stretch:113%;margin:0;max-width:660px}.ht-deck{font-size:15px;line-height:1.65;max-width:340px;margin:23px 0 0;opacity:.8}.ht-byline{font-size:11px;margin:30px 0 0;opacity:.72}.ht-footer{margin:auto 0 0;padding-top:32px;display:flex;justify-content:space-between;gap:18px;font-size:11px}.ht-footer span{background:rgb(var(--paper));padding:7px 10px}.ht-dark{--paper:7,7,7;--ink:#eae2d2}.ht-stage:focus-visible{outline:2px solid var(--ink);outline-offset:-7px}
+@media(min-width:700px){.ht-stage{padding:32px 48px;background:linear-gradient(90deg,rgba(var(--paper),.98),rgba(var(--paper),.95) 45%,rgba(var(--paper),.88) 65%,rgba(var(--paper),.2) 80%,transparent),linear-gradient(180deg,rgba(var(--paper),.95),transparent 23%)}.ht-article{max-width:650px;margin-top:64px}.ht-title{max-width:620px}}@media(max-height:620px){.ht-stage{padding:23px 26px}.ht-masthead{padding-bottom:14px}.ht-article{margin-top:34px}.ht-title{font-size:41px}.ht-deck{margin-top:17px;font-size:13px;max-width:290px}.ht-byline{margin-top:19px}.ht-footer{padding-top:20px}}
+`;
+const SCREEN=`<header class="ht-masthead"><span class="ht-brand">Fieldnotes</span><span class="ht-issue">Issue 08 · Autumn 2026</span></header><article class="ht-article"><p class="ht-kicker">On living a little slower</p><h1 class="ht-title">The art of<br>paying attention.</h1><p class="ht-deck">There is a whole world in the things we pass by. An invitation to look again.</p><p class="ht-byline">Words by Elena Hart · 8 minute read</p></article><footer class="ht-footer"><span>Essays for the everyday</span><span>01</span></footer>`;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function follow(pos,vel,target,dt){const w=Math.sqrt(1200),decay=Math.exp(-w*dt);for(const a of ['x','y']){const d=pos[a]-target[a],b=vel[a]+w*d;pos[a]=target[a]+(d+b*dt)*decay;vel[a]=(vel[a]-w*b*dt)*decay;}}
+export default async function demo({canvas,render,knobs,t}){
+  const style=document.createElement('style');style.textContent=CSS;document.head.append(style);
+  const stage=document.createElement('main');stage.className='ht-stage';stage.tabIndex=0;stage.setAttribute('aria-label','Fieldnotes article. Move the pointer or use arrow keys to move the light on the printed page.');stage.innerHTML=SCREEN;document.body.append(stage);
+  const hex=(knobs.ink??'#292723').replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255);stage.classList.toggle('ht-dark',r*.2126+g*.7152+b*.0722>.65);
+  const fit=()=>{const dpr=devicePixelRatio||1;canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const target={x:knobs.px??.33,y:knobs.py??.62},pos={...target},vel={x:0,y:0};
+  const start=performance.now();let last=start,raf=0,firstInput=false;
+  const move=(x,y)=>{firstInput=true;target.x=clamp(x);target.y=clamp(y);};
+  stage.addEventListener('pointermove',e=>move(e.clientX/innerWidth,1-e.clientY/innerHeight));
+  stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);move(e.clientX/innerWidth,1-e.clientY/innerHeight);});
+  stage.addEventListener('keydown',e=>{const keys={ArrowLeft:[-.08,0],ArrowRight:[.08,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]};if(keys[e.key]){e.preventDefault();const [x,y]=keys[e.key];move(target.x+x,target.y+y);}});
+  const frame=now=>{const elapsed=(now-start)/1000;if(!firstInput){target.x=(knobs.px??.33)+Math.sin(elapsed*.16)*.14;target.y=(knobs.py??.62)+Math.sin(elapsed*.12)*.10;}follow(pos,vel,target,Math.min(.05,(now-last)/1000));last=now;render(elapsed,{...knobs,px:pos.x,py:pos.y});raf=requestAnimationFrame(frame);};
+  const apply=()=>{cancelAnimationFrame(raf);fit();if(t!==null||reduce.matches){render(t??4,knobs);}else{last=performance.now();frame(last);}};
+  reduce.addEventListener('change',apply);addEventListener('resize',apply);addEventListener('pagehide',()=>cancelAnimationFrame(raf));apply();await document.fonts.ready;document.title='ready';
+}

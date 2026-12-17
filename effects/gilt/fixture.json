@@ -1,0 +1,10 @@
+{
+  "times": [0, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "leaf-doubled", "knobs": { "leafSize": 10 } },
+    { "name": "tilted", "knobs": { "tiltX": 0.6, "tiltY": -0.35 } },
+    { "name": "even-leaf", "knobs": { "scatter": 0 } },
+    { "name": "wide-window", "knobs": { "windowWidth": 0.28, "softGlow": 1.2 } }
+  ]
+}

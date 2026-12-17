@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.5, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "light-moved", "knobs": { "px": 0.82, "py": 0.3 } },
+    { "name": "light-replaced", "knobs": { "lightColor": "#9FD2FF" } }
+  ]
+}

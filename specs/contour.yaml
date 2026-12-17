@@ -1,0 +1,149 @@
+name: contour
+kind: background
+description: A topographic map that breathes. Fine, continuous contours follow softly shaded hills on warm paper, with heavier index lines and a few surveyed spot heights. The terrain evolves slowly, as if the land were being surveyed again.
+poster: { t: 6 }
+redraw: { clockWhile: driftSpeed }
+knobs:
+  paper:        { type: color, default: "#F2ECDD", group: Colour, core: true }
+  line:         { type: color, default: "#69684F", group: Colour, core: true }
+  tint:         { type: float, default: 0.22, min: 0, max: 0.8, group: Colour, core: false }
+  hillShade:    { type: float, default: 0.35, min: 0, max: 0.9, group: Light, core: false }
+  lightAngle:   { type: float, default: -45, min: -150, max: 150, group: Light, core: false }
+  interval:     { type: float, default: 25, min: 15, max: 65, group: Shape, core: true }
+  terrainScale: { type: float, default: 1, min: 0.65, max: 1.6, group: Shape, core: true }
+  indexEvery:   { type: float, default: 5, min: 3, max: 10, group: Shape, core: false }
+  lineWeight:   { type: float, default: 0.8, min: 0.5, max: 1.2, group: Shape, core: false }
+  driftSpeed:   { type: float, default: 0.35, min: 0, max: 0.8, group: Motion, core: false }
+  grain:        { type: float, default: 0.25, min: 0, max: 0.8, group: Texture, core: false }
+inputs: [time, size, image]
+# Spot heights use the same Mona Sans glyph atlas on both platforms, never native text.
+text: { string: "0123456789", font: Mona Sans, sizePts: 24, weight: 500 }
+fixture:
+  times: [0, 2, 6, 12]
+  variants:
+    - { name: night-map, knobs: { paper: "#152C40", line: "#E8F0EF", tint: 0.08 } }
+    - { name: hill-shade-off, knobs: { hillShade: 0 } }
+    - { name: wide-interval, knobs: { interval: 60 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // Contour (Isomer original). Only integer hashes and polynomial interpolation set the height field.
+    // Geometry is in points, y up. Central differences measure dh per point, never GPU derivatives.
+    float contour_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float contour_noise(vec2 p) {
+        vec2 i = floor(p), f = p - i;
+        // Quintic interpolation keeps the first two derivatives continuous at lattice boundaries.
+        vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+        float a = contour_hash(i), b = contour_hash(i + vec2(1.0, 0.0));
+        float c = contour_hash(i + vec2(0.0, 1.0)), d = contour_hash(i + vec2(1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    }
+    float contour_height(vec2 p, float clock) {
+        // Three broad octaves, each in a different frame. The smaller ones soften the lattice alignment
+        // without adding the busy crinkles of a fractal map. Their slow relative drift changes the land.
+        vec2 a = p + vec2(7.31, 4.87) + clock * vec2(0.008, -0.006);
+        vec2 b = vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y);
+        vec2 c = vec2(0.6 * p.x + 0.8 * p.y, -0.8 * p.x + 0.6 * p.y);
+        float h = 0.70 * contour_noise(a);
+        h += 0.24 * contour_noise(b * 1.91 + vec2(19.4, 8.2) + clock * vec2(-0.006, 0.009));
+        h += 0.06 * contour_noise(c * 3.73 + vec2(5.8, 23.6) + clock * vec2(0.011, 0.003));
+        return 420.0 + 1240.0 * h;
+    }
+    vec2 contour_sincos(float angle) {
+        // Range is +/-150 degrees. Reflect into +/-90 before evaluating the same polynomial on both GPUs.
+        float x = angle * 0.01745329252;
+        float a = x > 1.570796327 ? 3.141592654 - x : (x < -1.570796327 ? -3.141592654 - x : x);
+        float a2 = a * a;
+        float s = a * (1.0 - a2 * (0.16666667 - a2 * (0.008333334 - a2 * (0.0001984127 - a2 * 0.0000027557))));
+        float c = 1.0 - a2 * (0.5 - a2 * (0.041666668 - a2 * (0.001388889 - a2 * 0.0000248016)));
+        return vec2(s, abs(x) > 1.570796327 ? -c : c);
+    }
+    // Read one digit's cell from the shared text atlas, without letting its neighbours into this label.
+    float contour_digit(sampler2D image, vec2 p, int digit) {
+        vec4 b = isomer_text_box[digit];
+        vec4 r = isomer_text_rect[digit];
+        vec2 q = p / (11.0 / 24.0) + vec2(0.5 * (b.x + b.z), 0.0);
+        if (q.x <= b.x || q.x >= b.z || q.y <= b.y || q.y >= b.w) return 0.0;
+        vec2 at = vec2(r.x + (q.x - b.x) * isomer_text_scale, r.y + (b.w - q.y) * isomer_text_scale);
+        float d = (0.5 - isomer_image(image, at).r) * 2.0 * isomer_text_spread * (11.0 / 24.0);
+        return 1.0 - smoothstep(-0.3, 0.3, d);
+    }
+    float contour_spot(sampler2D image, vec2 pt, vec2 anchor, vec2 size, float frequency, float clock) {
+        vec2 local = pt - anchor * size;
+        // Survey points are dots, not claimed summits. The height belongs to that point in this frame.
+        float mark = 1.0 - smoothstep(1.05, 1.65, length(local));
+        if (local.x < 5.0 || local.x > 35.0 || local.y < -5.0 || local.y > 9.0) return mark;
+        float h = contour_height((anchor - vec2(0.5)) * size * frequency, clock);
+        float metres = floor(h / 10.0 + 0.5) * 10.0;
+        float place = metres > 999.5 ? 1000.0 : 100.0;
+        for (int i = 0; i < 4; i++) {
+            if (place < 0.5) break;
+            float digit = floor(metres / place + 0.0001); // isomer: checked the loop breaks before this line once place is below 0.5, so place is at least 0.5
+            metres -= digit * place;
+            mark = max(mark, contour_digit(image, local - vec2(9.0 + float(i) * 6.7, -3.5), int(clamp(digit, 0.0, 9.0))));
+            place *= 0.1;
+        }
+        return mark;
+    }
+    vec4 contour(vec2 uv, vec2 size, float t, sampler2D image, vec3 paper, vec3 line, float tint, float hillShade, float lightAngle, float interval, float terrainScale, float indexEvery, float lineWeight, float driftSpeed, float grain) {
+        vec2 pt = uv * size;
+        float frequency = 2.35 / (max(min(size.x, size.y), 1.0) * clamp(terrainScale, 0.65, 1.6));
+        vec2 p = (uv - vec2(0.5)) * size * frequency;
+        float clock = t * clamp(driftSpeed, 0.0, 0.8);
+        float h = contour_height(p, clock);
+        // A one-point central difference: gradient units are metres per screen point on BOTH platforms.
+        // No grain, quantisation, hardware trig or level snapping ever enters these samples.
+        float e = frequency;
+        vec2 grad = vec2(contour_height(p + vec2(e, 0.0), clock) - contour_height(p - vec2(e, 0.0), clock),
+                         contour_height(p + vec2(0.0, e), clock) - contour_height(p - vec2(0.0, e), clock)) * 0.5;
+        float slope = max(length(grad), 0.0001);
+        float stepH = clamp(interval, 15.0, 65.0);
+        float level = floor(h / stepH + 0.5);
+        // Distance to the nearest isoline in points. Dividing by the height gradient is what keeps a line
+        // the SAME width on shallow and steep ground; a fixed band in height would swell in the valleys.
+        float every = floor(clamp(indexEvery, 3.0, 10.0) + 0.5);
+        float remainder = level - every * floor(level / every);
+        float index = 1.0 - step(0.5, remainder);
+        float width = clamp(lineWeight, 0.5, 1.2) * (1.0 + index);
+        // Integrate a symmetric smooth pixel footprint across the line. The two edges overlap correctly
+        // below one point, so even the thinnest setting stays continuous on a 1x display. Its integrated
+        // coverage is still exactly width, including on higher-density displays.
+        float aa = 0.55;
+        float signedDistance = (h - level * stepH) / slope;
+        float ink = smoothstep(-width * 0.5 - aa, -width * 0.5 + aa, signedDistance)
+                  - smoothstep(width * 0.5 - aa, width * 0.5 + aa, signedDistance);
+
+        // One low light from the upper left. Keep the relief in the paper, with no deep shadows.
+        vec2 direction = contour_sincos(clamp(lightAngle, -150.0, 150.0));
+        vec3 normal = normalize(vec3(-grad * 0.12, 1.0));
+        vec3 lamp = vec3(direction * 0.8660254, 0.5);
+        float relief = dot(normal, lamp) - 0.5;
+        float elevation = smoothstep(650.0, 1350.0, h);
+        vec3 low = paper * vec3(0.86, 0.94, 0.83);
+        vec3 high = paper * vec3(1.02, 0.95, 0.84);
+        vec3 stock = mix(paper, mix(low, high, elevation), clamp(tint, 0.0, 0.8));
+        stock *= 1.0 + relief * clamp(hillShade, 0.0, 0.9) * 0.30;
+        // Still paper tooth, not animated speckle. It shades the stock only; it can never break an ink line.
+        float tooth = contour_noise(pt * vec2(1.25, 0.85)) - 0.5;
+        float fibre = contour_noise(pt * vec2(0.08, 0.65) + vec2(51.0, 7.0)) - 0.5;
+        stock *= 1.0 + clamp(grain, 0.0, 0.8) * (tooth * 0.045 + fibre * 0.025);
+        vec3 inkColour = mix(line, stock, mix(0.23, 0.07, index));
+        vec3 col = mix(stock, inkColour, ink);
+        float spots = contour_spot(image, pt, vec2(0.18, 0.62), size, frequency, clock);
+        spots = max(spots, contour_spot(image, pt, vec2(0.69, 0.43), size, frequency, clock));
+        spots = max(spots, contour_spot(image, pt, vec2(0.38, 0.20), size, frequency, clock));
+        col = mix(col, line, spots);
+        return vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#F2ECDD" }

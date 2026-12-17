@@ -1,0 +1,9 @@
+{
+  "times": [0, 2, 5],
+  "knobs": { "tiltX": 0.25, "tiltY": 0.12 },
+  "variants": [
+    { "name": "gold-on-navy", "knobs": { "base": "#142239", "flakeColor": "#E9C477" } },
+    { "name": "density-low", "knobs": { "density": 0.55 } },
+    { "name": "glint-off", "knobs": { "glint": 0 } }
+  ]
+}

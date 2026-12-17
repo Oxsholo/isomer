@@ -1,0 +1,38 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "warmup": {
+    "group": "Motion",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": true
+  },
+  "bloom": {
+    "group": "Light",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "wireHeat": {
+    "group": "Colour",
+    "core": false
+  },
+  "trackShade": {
+    "group": "Colour",
+    "core": false
+  },
+  "glassSheen": {
+    "group": "Light",
+    "core": false
+  },
+  "damping": {
+    "group": "Motion",
+    "core": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "chipSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "density": {
+    "group": "Shape",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "chipShade": {
+    "group": "Colour",
+    "core": false
+  },
+  "binderTone": {
+    "group": "Colour",
+    "core": false
+  },
+  "ambient": {
+    "group": "Light",
+    "core": false
+  },
+  "largeChips": {
+    "group": "Shape",
+    "core": false
+  },
+  "drift": {
+    "group": "Motion",
+    "core": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "times": [0, 2, 4.5, 8, 10.6, 15.1],
+  "knobs": {},
+  "variants": [
+    { "name": "light-grey", "knobs": { "block": "#DADDE2", "sheenColor": "#FFFFFF", "sheenStrength": 0.8 } },
+    { "name": "single-row", "knobs": { "rows": 1 } },
+    { "name": "round-avatars", "knobs": { "cornerRadius": 26, "avatarSize": 60 } },
+    { "name": "warm-satin", "knobs": { "block": "#302D29", "sheenColor": "#A69B86" } },
+    { "name": "pointer", "knobs": { "px": 0.1, "py": 0.8 } }
+  ]
+}

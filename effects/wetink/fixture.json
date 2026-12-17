@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.4, 0.9, 1.5, 3, 6],
+  "knobs": {},
+  "variants": [
+    { "name": "feather-tripled", "knobs": { "feather": 3.3 } },
+    { "name": "dry-doubled", "knobs": { "dry": 4 } },
+    { "name": "pale-dried", "knobs": { "driedTone": 0.4, "edgeRing": 2.5 } },
+    { "name": "rough-paper", "knobs": { "paperTooth": 0.1, "mottling": 0.9 } }
+  ]
+}

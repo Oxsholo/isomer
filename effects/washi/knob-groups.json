@@ -1,0 +1,42 @@
+{
+  "paper": {
+    "group": "Colour",
+    "core": true
+  },
+  "backlight": {
+    "group": "Colour",
+    "core": false
+  },
+  "transmission": {
+    "group": "Light",
+    "core": true
+  },
+  "backlightStrength": {
+    "group": "Light",
+    "core": false
+  },
+  "fibreDensity": {
+    "group": "Shape",
+    "core": true
+  },
+  "fibreLength": {
+    "group": "Shape",
+    "core": false
+  },
+  "deckle": {
+    "group": "Shape",
+    "core": false
+  },
+  "thickness": {
+    "group": "Texture",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "lightFollow": {
+    "group": "Interaction",
+    "core": false
+  }
+}

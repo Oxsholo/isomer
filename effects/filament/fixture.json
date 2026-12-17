@@ -1,0 +1,11 @@
+{
+  "times": [0, 0.1, 0.25, 0.5, 1.2],
+  "knobs": {},
+  "variants": [
+    { "name": "slow-warmup", "knobs": { "warmup": 1.2 } },
+    { "name": "cold-glow", "knobs": { "accent": "#7FB6FF" } },
+    { "name": "off", "knobs": { "on": 0 } },
+    { "name": "grey-track", "knobs": { "trackShade": 4, "glassSheen": 2.5 } },
+    { "name": "bouncy-white", "knobs": { "damping": 0.35, "wireHeat": 2800 } }
+  ]
+}

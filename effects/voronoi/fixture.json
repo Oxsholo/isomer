@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.5, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "edge-color-replaced", "knobs": { "edgeColor": "#FF805C" } },
+    { "name": "scale-increased", "knobs": { "scale": 10 } }
+  ]
+}

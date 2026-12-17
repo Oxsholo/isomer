@@ -1,0 +1,50 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": true
+  },
+  "grooveDepth": {
+    "group": "Light",
+    "core": true
+  },
+  "groove": {
+    "group": "Colour",
+    "core": false
+  },
+  "plateMargin": {
+    "group": "Shape",
+    "core": false
+  },
+  "screws": {
+    "group": "Shape",
+    "core": false
+  },
+  "cornerRadius": {
+    "group": "Shape",
+    "core": false
+  },
+  "brush": {
+    "group": "Texture",
+    "core": false
+  },
+  "wear": {
+    "group": "Texture",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "tiltDepth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

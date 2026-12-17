@@ -1,0 +1,46 @@
+{
+  "ink": {
+    "group": "Colour",
+    "core": true
+  },
+  "paper": {
+    "group": "Colour",
+    "core": true
+  },
+  "write": {
+    "group": "Motion",
+    "core": true
+  },
+  "dry": {
+    "group": "Motion",
+    "core": true
+  },
+  "feather": {
+    "group": "Shape",
+    "core": false
+  },
+  "pooling": {
+    "group": "Shape",
+    "core": false
+  },
+  "driedTone": {
+    "group": "Colour",
+    "core": false
+  },
+  "wetShine": {
+    "group": "Light",
+    "core": false
+  },
+  "edgeRing": {
+    "group": "Texture",
+    "core": false
+  },
+  "mottling": {
+    "group": "Texture",
+    "core": false
+  },
+  "paperTooth": {
+    "group": "Texture",
+    "core": false
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "times": [0, 2, 6],
+  "knobs": {},
+  "variants": [
+    { "name": "nap-relaxed", "knobs": { "moveT": 3 } },
+    { "name": "nap-rested", "knobs": { "moveT": 12 } },
+    { "name": "midnight", "knobs": { "accent": "#172B52" } },
+    { "name": "matte", "knobs": { "sheen": 0 } },
+    { "name": "coarse-pile", "knobs": { "pile": 3 } }
+  ]
+}

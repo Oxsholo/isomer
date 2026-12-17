@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.5, 1, 2, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "pale-water", "knobs": { "accent": "#334C5A" } },
+    { "name": "downpour", "knobs": { "rate": 4, "spread": 1.5 } },
+    { "name": "pointer-drop", "knobs": { "px": 0.72, "py": 0.36, "moveT": 0.7 } },
+    { "name": "old-drop", "knobs": { "moveT": 18 } }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "ink": {
+    "group": "Colour",
+    "core": true
+  },
+  "lightColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "pattern": {
+    "group": "Shape",
+    "core": true
+  },
+  "lineDensity": {
+    "group": "Shape",
+    "core": true
+  },
+  "reliefDepth": {
+    "group": "Interaction",
+    "core": false
+  },
+  "cornerRadius": {
+    "group": "Shape",
+    "core": false
+  }
+}

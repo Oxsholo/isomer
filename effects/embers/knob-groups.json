@@ -1,0 +1,38 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "count": {
+    "group": "Shape",
+    "core": true
+  },
+  "lift": {
+    "group": "Motion",
+    "core": true
+  },
+  "life": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "heat": {
+    "group": "Colour",
+    "core": false
+  },
+  "halo": {
+    "group": "Light",
+    "core": false
+  },
+  "spread": {
+    "group": "Shape",
+    "core": false
+  },
+  "eddies": {
+    "group": "Motion",
+    "core": false
+  }
+}

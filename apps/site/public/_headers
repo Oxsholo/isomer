@@ -1,0 +1,5 @@
+# Cloudflare Pages response headers (Vercel uses vercel.json instead and ignores this file).
+# The registry must be fetchable cross-origin so `npx shadcn add https://isomer.sh/r/<name>.json` works.
+/r/*
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *

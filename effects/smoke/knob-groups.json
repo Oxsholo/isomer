@@ -1,0 +1,46 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "drift": {
+    "group": "Shape",
+    "core": true
+  },
+  "thickness": {
+    "group": "Shape",
+    "core": true
+  },
+  "rise": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "smokeBright": {
+    "group": "Light",
+    "core": false
+  },
+  "selfShadow": {
+    "group": "Light",
+    "core": false
+  },
+  "spread": {
+    "group": "Shape",
+    "core": false
+  },
+  "curlDetail": {
+    "group": "Shape",
+    "core": false
+  },
+  "churn": {
+    "group": "Motion",
+    "core": false
+  },
+  "clumping": {
+    "group": "Texture",
+    "core": false
+  }
+}

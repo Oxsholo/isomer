@@ -1,0 +1,1 @@
+{ "paper": "#F2ECDD", "line": "#69684F", "tint": 0.22, "hillShade": 0.35, "lightAngle": -45.0, "interval": 25.0, "terrainScale": 1.0, "indexEvery": 5.0, "lineWeight": 0.8, "driftSpeed": 0.35, "grain": 0.25 }

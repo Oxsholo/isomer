@@ -1,0 +1,42 @@
+{
+  "oxideThickness": {
+    "group": "Colour",
+    "core": true
+  },
+  "angleSensitivity": {
+    "group": "Interaction",
+    "core": true
+  },
+  "brushAmount": {
+    "group": "Texture",
+    "core": true
+  },
+  "cornerRadius": {
+    "group": "Shape",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": false
+  },
+  "fade": {
+    "group": "Colour",
+    "core": false
+  },
+  "keyPosition": {
+    "group": "Light",
+    "core": false
+  },
+  "bandFocus": {
+    "group": "Light",
+    "core": false
+  },
+  "sway": {
+    "group": "Motion",
+    "core": false
+  },
+  "brushStreaks": {
+    "group": "Texture",
+    "core": false
+  }
+}

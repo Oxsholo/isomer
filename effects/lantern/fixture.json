@@ -1,0 +1,12 @@
+{
+  "times": [0, 0.5, 1, 3.4, 7],
+  "knobs": {},
+  "variants": [
+    { "name": "blue-flame", "knobs": { "accent": "#659DFF" } },
+    { "name": "dark-paper", "knobs": { "paper": "#473E34" } },
+    { "name": "wide-folds", "knobs": { "ribs": 3 } },
+    { "name": "still-candle", "knobs": { "flicker": 0 } },
+    { "name": "high-flame", "knobs": { "flameHeight": 0.25, "falloff": 2.2 } },
+    { "name": "deep-folds", "knobs": { "foldDepth": 0.35, "ambient": 0.25 } }
+  ]
+}

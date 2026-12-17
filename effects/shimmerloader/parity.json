@@ -1,0 +1,491 @@
+{
+  "effect": "shimmerloader",
+  "date": "2026-10-14",
+  "device": "iPhone 17 Pro simulator, iOS 26.3.1",
+  "web": "Chromium headless + SwiftShader",
+  "frames": [
+    {
+      "t": 0,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 16,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0,
+        "cy": 0,
+        "w": 0,
+        "h": 0,
+        "scaleRatio": 1,
+        "posErr": 0,
+        "sizeErr": 0,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.2,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 34,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0.167,
+        "cy": 68,
+        "w": 0.333,
+        "h": 0,
+        "scaleRatio": 1,
+        "posErr": 68,
+        "sizeErr": 0.333,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.5,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 16,
+      "regionDEmax": 0.051,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0.167,
+        "cy": 0,
+        "w": 0.333,
+        "h": 0,
+        "scaleRatio": 0.999,
+        "posErr": 0.167,
+        "sizeErr": 0.333,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.7,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 16,
+      "regionDEmax": 0.012,
+      "headline": 99.9,
+      "motion": {
+        "cx": 189.5,
+        "cy": 34,
+        "w": 0.667,
+        "h": 0,
+        "scaleRatio": 0.999,
+        "posErr": 189.5,
+        "sizeErr": 0.667,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 22,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0.167,
+        "cy": 0,
+        "w": 0.667,
+        "h": 0,
+        "scaleRatio": 0.999,
+        "posErr": 0.167,
+        "sizeErr": 0.667,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1.3,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 23,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0.333,
+        "cy": 68,
+        "w": 0.667,
+        "h": 0,
+        "scaleRatio": 1,
+        "posErr": 68,
+        "sizeErr": 0.667,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1.4,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 16,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0,
+        "cy": 0,
+        "w": 0,
+        "h": 0,
+        "scaleRatio": 1,
+        "posErr": 0,
+        "sizeErr": 0,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1.7,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 31,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0.167,
+        "cy": 34,
+        "w": 0.333,
+        "h": 0,
+        "scaleRatio": 0.999,
+        "posErr": 34,
+        "sizeErr": 0.333,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0,
+      "variant": "fast",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 16,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0,
+        "cy": 0,
+        "w": 0,
+        "h": 0,
+        "scaleRatio": 1,
+        "posErr": 0,
+        "sizeErr": 0,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.2,
+      "variant": "fast",
+      "pixelRatio": 0.01277,
+      "chanP99": 26,
+      "chanMax": 52,
+      "regionDEmax": 2.847,
+      "headline": 16.5,
+      "motion": {
+        "cx": 22.333,
+        "cy": 0,
+        "w": 44.667,
+        "h": 0,
+        "scaleRatio": 0.899,
+        "posErr": 22.333,
+        "sizeErr": 44.667,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.5,
+      "variant": "fast",
+      "pixelRatio": 0.03511,
+      "chanP99": 57,
+      "chanMax": 72,
+      "regionDEmax": 6.511,
+      "headline": 0,
+      "motion": {
+        "cx": 134.333,
+        "cy": 0,
+        "w": 111.333,
+        "h": 0,
+        "scaleRatio": 0.973,
+        "posErr": 134.333,
+        "sizeErr": 111.333,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.7,
+      "variant": "fast",
+      "pixelRatio": 0.02366,
+      "chanP99": 46,
+      "chanMax": 72,
+      "regionDEmax": 3.48,
+      "headline": 0,
+      "motion": {
+        "cx": 112,
+        "cy": 0,
+        "w": 155,
+        "h": 0,
+        "scaleRatio": 1.681,
+        "posErr": 112,
+        "sizeErr": 155,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1,
+      "variant": "fast",
+      "pixelRatio": 0.03245,
+      "chanP99": 57,
+      "chanMax": 72,
+      "regionDEmax": 4.599,
+      "headline": 0,
+      "motion": {
+        "cx": 93.5,
+        "cy": 68,
+        "w": 167,
+        "h": 0,
+        "scaleRatio": 3.058,
+        "posErr": 93.5,
+        "sizeErr": 167,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1.3,
+      "variant": "fast",
+      "pixelRatio": 0.01988,
+      "chanP99": 43,
+      "chanMax": 72,
+      "regionDEmax": 6.528,
+      "headline": 0,
+      "motion": {
+        "cx": 63.167,
+        "cy": 68,
+        "w": 126.333,
+        "h": 0,
+        "scaleRatio": 0.721,
+        "posErr": 68,
+        "sizeErr": 126.333,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1.4,
+      "variant": "fast",
+      "pixelRatio": 0.01502,
+      "chanP99": 43,
+      "chanMax": 72,
+      "regionDEmax": 3.108,
+      "headline": 0,
+      "motion": {
+        "cx": 43.167,
+        "cy": 0,
+        "w": 86.333,
+        "h": 0,
+        "scaleRatio": 0.826,
+        "posErr": 43.167,
+        "sizeErr": 86.333,
+        "unpaired": 1
+      }
+    },
+    {
+      "t": 1.7,
+      "variant": "fast",
+      "pixelRatio": 0.01112,
+      "chanP99": 23,
+      "chanMax": 44,
+      "regionDEmax": 1.743,
+      "headline": 32.9,
+      "motion": {
+        "cx": 18.5,
+        "cy": 34,
+        "w": 37,
+        "h": 0,
+        "scaleRatio": 1.087,
+        "posErr": 34,
+        "sizeErr": 37,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0,
+      "variant": "steeper",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 16,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0,
+        "cy": 0,
+        "w": 0,
+        "h": 0,
+        "scaleRatio": 1,
+        "posErr": 0,
+        "sizeErr": 0,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.2,
+      "variant": "steeper",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 35,
+      "regionDEmax": 0.205,
+      "headline": 98.4,
+      "motion": {
+        "cx": 3.5,
+        "cy": 68,
+        "w": 8.333,
+        "h": 0,
+        "scaleRatio": 1.002,
+        "posErr": 68,
+        "sizeErr": 8.333,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.5,
+      "variant": "steeper",
+      "pixelRatio": 0.00021,
+      "chanP99": 7,
+      "chanMax": 17,
+      "regionDEmax": 0.446,
+      "headline": 86.2,
+      "motion": {
+        "cx": 61.667,
+        "cy": 0,
+        "w": 5.333,
+        "h": 0,
+        "scaleRatio": 0.984,
+        "posErr": 61.667,
+        "sizeErr": 5.333,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 0.7,
+      "variant": "steeper",
+      "pixelRatio": 0,
+      "chanP99": 6,
+      "chanMax": 16,
+      "regionDEmax": 0.533,
+      "headline": 87.7,
+      "motion": {
+        "cx": 192,
+        "cy": 0,
+        "w": 5.333,
+        "h": 0,
+        "scaleRatio": 0.952,
+        "posErr": 192,
+        "sizeErr": 5.333,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1,
+      "variant": "steeper",
+      "pixelRatio": 0.00004,
+      "chanP99": 5,
+      "chanMax": 21,
+      "regionDEmax": 0.423,
+      "headline": 90.6,
+      "motion": {
+        "cx": 5.333,
+        "cy": 68,
+        "w": 10,
+        "h": 0,
+        "scaleRatio": 0.992,
+        "posErr": 68,
+        "sizeErr": 10,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1.3,
+      "variant": "steeper",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 24,
+      "regionDEmax": 0.06,
+      "headline": 99.5,
+      "motion": {
+        "cx": 2.833,
+        "cy": 0.333,
+        "w": 5.667,
+        "h": 0.667,
+        "scaleRatio": 1.005,
+        "posErr": 2.833,
+        "sizeErr": 5.667,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1.4,
+      "variant": "steeper",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 16,
+      "regionDEmax": 0.054,
+      "headline": 99.6,
+      "motion": {
+        "cx": 0,
+        "cy": 0,
+        "w": 0,
+        "h": 0,
+        "scaleRatio": 1,
+        "posErr": 0,
+        "sizeErr": 0,
+        "unpaired": 0
+      }
+    },
+    {
+      "t": 1.7,
+      "variant": "steeper",
+      "pixelRatio": 0,
+      "chanP99": 3,
+      "chanMax": 30,
+      "regionDEmax": 0.096,
+      "headline": 97.2,
+      "motion": {
+        "cx": 5,
+        "cy": 34,
+        "w": 5.333,
+        "h": 0,
+        "scaleRatio": 0.998,
+        "posErr": 34,
+        "sizeErr": 5.333,
+        "unpaired": 0
+      }
+    }
+  ],
+  "summary": {
+    "minHeadline": 99.6,
+    "meanHeadline": 99.6,
+    "pass": true,
+    "passLine": 95,
+    "motionSummary": {
+      "maxPositionError": 189.5,
+      "maxSizeError": 0.667,
+      "timeToRest": {
+        "web": null,
+        "ios": null
+      },
+      "scale": 3
+    }
+  },
+  "variants": {
+    "fast": {
+      "minHeadline": 0,
+      "expectedToFail": true,
+      "fails": true
+    },
+    "steeper": {
+      "minHeadline": 86.2,
+      "expectedToFail": true,
+      "fails": true
+    }
+  }
+}

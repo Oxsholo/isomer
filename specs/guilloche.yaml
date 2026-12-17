@@ -1,0 +1,264 @@
+name: guilloche
+kind: surface
+description: An engraved banknote rosette, blind-embossed into black card stock. Under a light from above it is all but invisible; rake the light across it, from the pointer or the tilt of the phone, and every ridge catches a thin highlight and throws a soft shadow.
+surface: { transparent: true }
+knobs:
+  # The card stock. Keep it near black: the relief shows in the light, not in the ink.
+  ink:          { type: color, default: "#121214" }
+  # The lamp. The only colour on the card: highlights, and a faint warmth in the lit paper.
+  lightColor:   { type: color, default: "#FF9A62" }
+  # 0 rosette (a star inside three braided rope bands), 1 wave (nested scalloped rings), 2 basket (two crossing
+  # petal families). Read as the nearest whole number.
+  pattern:      { type: float, default: 0.0, min: 0.0, max: 2.0 }
+  # More curves per family. Wherever lines would fall closer than about 3 points they fade to smooth paper.
+  lineDensity:  { type: float, default: 1.0, min: 0.5, max: 1.6 }
+  # Height of the emboss in points.
+  reliefDepth:  { type: float, default: 0.8, min: 0.0, max: 1.6 }
+  cornerRadius: { type: float, default: 22.0, min: 0.0, max: 60.0 }
+# tiltX, tiltY: where the light comes from, in the card's plane with y up, -1..1. 0, 0 is a lamp almost overhead.
+inputs: [time, size, { name: tiltX, default: 0.0 }, { name: tiltY, default: 0.0 }]
+fixture:
+  times: [0, 0.5, 1, 2, 4]
+  variants:
+    - { name: basket, knobs: { pattern: 2.0 } }
+    - { name: tilted, knobs: { tiltX: -0.8, tiltY: 0.35 } }
+shader:
+  lang: glsl
+  geometry: sizePts   # the vec2 called size is in points on both sides
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Guilloche (Isomer original). Body shared by the web and Metal versions; see guilloche.metal for the port.
+    // Kind: surface. The view is the card: a rounded box filling it, transparent outside the corners.
+    // Inputs: time, size (points), tiltX and tiltY (where the light comes from, -1..1, y up; knob-shaped in test mode).
+    // Rules: highp only, integer hashes only, no derivatives or textures,
+    // uv is 0..1 with y up on both sides, returns premultiplied colour.
+    // The emboss is a height field of closed-form polar curves. The light reads its slope, which is written out by
+    // hand: every helper returns its height with the derivatives along rho and theta, and main turns those into
+    // x and y with the chain rule. The paper grain is the pcg2d hash, still.
+    float guilloche_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // smoothstep and its derivative: vec2(value, d value / dx).
+    vec2 guilloche_step(float e0, float e1, float x) {
+        float k = 1.0 / max(e1 - e0, 1e-6); // the floor matters only past b R of 2.5 million, far beyond any view
+        float s = clamp((x - e0) * k, 0.0, 1.0);
+        return vec2(s * s * (3.0 - 2.0 * s), 6.0 * s * (1.0 - s) * k);
+    }
+    // Value noise with its gradient: vec3(value 0..1, d/dx, d/dy). The paper's tooth.
+    vec3 guilloche_noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        vec2 du = 6.0 * f * (1.0 - f);
+        float a = guilloche_hash(i);
+        float b = guilloche_hash(i + vec2(1.0, 0.0));
+        float c = guilloche_hash(i + vec2(0.0, 1.0));
+        float d = guilloche_hash(i + vec2(1.0, 1.0));
+        float k = a - b - c + d;
+        return vec3(a + (b - a) * u.x + (c - a) * u.y + k * u.x * u.y,
+                    du.x * ((b - a) + k * u.y),
+                    du.y * ((c - a) + k * u.x));
+    }
+    // Raised lines at the whole numbers of v: the fundamental plus a little second harmonic, so crests are
+    // narrower than troughs. g is the line frequency in lines per point. Each harmonic fades out before its own
+    // period gets shorter than 2.8 points (full strength above 4.2): that caps the density per point, so where
+    // curves bunch together the paper goes smooth instead of breaking into moire. Returns vec2(height, d/dv),
+    // mean zero. The phase is reduced to -0.5..0.5 first, so cos and sin never see a large argument.
+    vec2 guilloche_ridge(float v, float g) {
+        float ph = 6.2831853 * (v - floor(v + 0.5));
+        float c1 = cos(ph);
+        float s1 = sin(ph);
+        float a1 = 1.0 - smoothstep(0.24, 0.36, g);
+        float a2 = 1.0 - smoothstep(0.24, 0.36, 2.0 * g);
+        float h = 0.5 * a1 * c1 + 0.2 * a2 * (2.0 * c1 * c1 - 1.0);
+        float dh = -6.2831853 * (0.5 * a1 * s1 + 0.8 * a2 * s1 * c1);
+        return vec2(h, dh);
+    }
+    // A rope band, the rose engine's signature: K copies of the curve rho = a + e cos(m theta) + b cos(n theta - phi),
+    // phi stepping round by 2 pi / K. A point lies on copy k where phi = n theta -+ acos(c), with
+    // c = (rho - a - e cos(m theta)) / b, so the copies are the whole numbers of two smooth fields
+    // v = (n theta -+ acos(c)) K / (2 pi), which cross. n and K are whole, so v steps by a whole number where
+    // theta wraps. R is the rosette radius in points. Returns vec3(height, d/d rho, d/d theta).
+    vec3 guilloche_rope(float rho, float th, float R, float a, float b, float n, float K, float e, float m) {
+        float w = e * cos(m * th);
+        float wt = -e * m * sin(m * th);
+        float cu = (rho - a - w) / b;
+        float c = clamp(cu, -0.995, 0.995);
+        float s = sqrt(1.0 - c * c);
+        float al = acos(c);
+        // d acos(c) / d rho and d acos(c) / d theta
+        float alr = -1.0 / (s * b);
+        float alt = wt / (s * b);
+        float k = K / 6.2831853;
+        float ir = 1.0 / max(rho, 0.001);
+        float vpr = -k * alr;
+        float vpt = k * (n - alt);
+        float vmr = k * alr;
+        float vmt = k * (n + alt);
+        vec2 pp = guilloche_ridge(k * (n * th - al), length(vec2(vpr, vpt * ir)) / R);
+        vec2 pm = guilloche_ridge(k * (n * th + al), length(vec2(vmr, vmt * ir)) / R);
+        // The band fades out over its last 2.5 points, where the copies crowd against its edge.
+        vec2 env = guilloche_step(max(1.0 - 2.5 / (b * R), 0.3), 1.0, abs(cu));
+        float M = 1.0 - env.x;
+        float Mc = -env.y * sign(cu);
+        float P = pp.x + pm.x;
+        return vec3(M * P,
+                    Mc * P / b + M * (pp.y * vpr + pm.y * vmr),
+                    -Mc * P * wt / b + M * (pp.y * vpt + pm.y * vmt));
+    }
+    // Nested lines at the whole numbers of D F, for a field F that grows outward with derivatives Fr, Ft;
+    // they show between F = lo and F = hi. Returns vec3(height, d/d rho, d/d theta).
+    vec3 guilloche_nest(float F, float Fr, float Ft, float D, float rho, float R, float lo, float hi) {
+        vec2 p = guilloche_ridge(D * F, D * length(vec2(Fr, Ft / max(rho, 0.001))) / R);
+        vec2 wi = guilloche_step(lo, lo + 0.05, F);
+        vec2 wo = guilloche_step(hi - 0.03, hi, F);
+        float M = wi.x * (1.0 - wo.x);
+        float MF = wi.y * (1.0 - wo.x) - wi.x * wo.y;
+        return vec3(M * p.x, (MF * p.x + M * p.y * D) * Fr, (MF * p.x + M * p.y * D) * Ft);
+    }
+    // One raised line along rho = a + e cos(m theta), w points wide. Returns vec3(height, d/d rho, d/d theta).
+    vec3 guilloche_line(float rho, float th, float R, float a, float e, float m, float w) {
+        float sc = R / w;
+        float d = (rho - a - e * cos(m * th)) * sc;
+        float h = exp(-d * d);
+        float hr = -2.0 * d * h * sc;
+        return vec3(h, hr, hr * e * m * sin(m * th));
+    }
+    vec4 guilloche(vec2 uv, vec2 size, float t, float tiltX, float tiltY, vec3 ink, vec3 lightColor, float pattern, float lineDensity, float reliefDepth, float cornerRadius) {
+        vec2 pt = uv * size;
+        vec2 h = size * 0.5;
+        float span = max(size.x, 1.0);
+        // The card: a rounded box filling the view, antialiased just outside its edge so straight edges stay solid.
+        float rad = clamp(cornerRadius, 0.0, min(h.x, h.y));
+        vec2 q = abs(pt - h) - (h - vec2(rad));
+        float sd = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - rad;
+        float a = clamp(1.0 - sd / 0.75, 0.0, 1.0);
+
+        // The rosette sits right of centre on a card and is big enough to run off it: R is the radius of its
+        // main disc in points, and the border rings reach 1.12 R.
+        float cardH = min(size.y, size.x / 1.586);
+        float R = 0.56 * cardH;
+        vec2 C = vec2(size.x - 0.36 * min(size.x, 1.586 * size.y), h.y);
+        vec2 p = pt - C;
+        float r = max(length(p), 0.001);
+        float rho = r / R;
+        // atan(0, 0) is undefined, so within 0.01 points of the centre the angle comes from a fixed vector.
+        // Each pattern fades out before rho reaches 0.05, leaving the centre flat.
+        vec2 pa = r > 0.01 ? p : vec2(1.0, 0.0);
+        float th = atan(pa.y, pa.x); // isomer: checked pa is never (0, 0): within 0.01 of the centre it is the fixed vector (1, 0)
+        float dens = clamp(lineDensity, 0.5, 1.6);
+
+        // The main field, one of three families. pattern is read as its nearest whole number, so the whole-number
+        // values sit 0.5 away from either boundary and no rounding can flip them.
+        float pick = floor(clamp(pattern, 0.0, 2.0) + 0.5);
+        vec3 body;
+        if (pick < 0.5) {
+            // Rosette: a small star at the heart, then three braided bands, each a handful of copies of a wavy
+            // curve woven over each other, with a fine ring between bands.
+            float k3 = floor(3.0 * dens + 0.5);
+            float k4 = floor(4.0 * dens + 0.5);
+            body = guilloche_rope(rho, th, R, 0.17, 0.1, 8.0, k3, 0.0, 0.0)
+                 + guilloche_rope(rho, th, R, 0.4, 0.065, 12.0, k4, 0.0, 0.0)
+                 + guilloche_rope(rho, th, R, 0.62, 0.075, 16.0, k4, 0.012, 8.0)
+                 + guilloche_rope(rho, th, R, 0.84, 0.07, 20.0, k4, 0.0, 0.0)
+                 + 0.8 * (guilloche_line(rho, th, R, 0.295, 0.0, 0.0, 1.2)
+                        + guilloche_line(rho, th, R, 0.505, 0.0, 0.0, 1.2)
+                        + guilloche_line(rho, th, R, 0.735, 0.0, 0.0, 1.2));
+        } else if (pick < 1.5) {
+            // Wave: nested rings, scalloped by two waves that beat against each other.
+            float w9 = cos(9.0 * th);
+            float w4 = cos(4.0 * th + 1.3);
+            float F = rho * (1.0 + 0.05 * w9 + 0.03 * w4);
+            float Ft = rho * (-0.45 * sin(9.0 * th) - 0.12 * sin(4.0 * th + 1.3));
+            body = guilloche_nest(F, 1.0 + 0.05 * w9 + 0.03 * w4, Ft, 20.0 * dens, rho, R, 0.08, 0.96);
+        } else {
+            // Basket: two families of twelve-petal curves, one turned half a petal, woven across each other.
+            float cw = 0.1 * cos(12.0 * th);
+            float sw = 1.2 * sin(12.0 * th);
+            float i1 = 1.0 / (1.0 + cw);
+            float i2 = 1.0 / (1.0 - cw);
+            float D = 14.0 * dens;
+            body = guilloche_nest(rho * i1, i1, rho * sw * i1 * i1, D, rho, R, 0.08, 0.96)
+                 + guilloche_nest(rho * i2, i2, -rho * sw * i2 * i2, D, rho, R, 0.08, 0.96);
+        }
+        // The border every pattern shares: a fine ring, a scalloped rope of 36 lobes, a second ring.
+        vec3 ring = guilloche_line(rho, th, R, 0.985, 0.0, 0.0, 1.3)
+                  + guilloche_line(rho, th, R, 1.115, 0.0, 0.0, 1.3);
+        vec3 rope = guilloche_rope(rho, th, R, 1.05, 0.045, 36.0, floor(5.0 * dens + 0.5), 0.01, 12.0);
+        // The die presses the whole rosette a little proud of the card; its edge is a soft 6 point shoulder.
+        vec2 plate = guilloche_step(0.0, 6.0, (rho - 1.15) * R);
+        vec3 polar = 0.9 * body + 0.7 * ring + 0.9 * rope + vec3(1.0 - plate.x, -plate.y * R, 0.0);
+
+        // Into x and y: grad = H_rho grad(rho) + H_theta grad(theta), in height per point.
+        vec2 grad = polar.y * p / (r * R) + polar.z * vec2(-p.y, p.x) / (r * r);
+
+        // A fine embossed rule inset 10 points from the edge, following the corners.
+        float ins = 10.0;
+        float rf = max(rad - ins, 6.0);
+        vec2 dc = pt - h;
+        vec2 qf = abs(dc) - (h - vec2(ins + rf));
+        vec2 qp = max(qf, vec2(0.0));
+        float lq = length(qp);
+        float sdf = lq + min(max(qf.x, qf.y), 0.0) - rf;
+        vec2 gq = lq > 0.0 ? qp / lq : (qf.x > qf.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0)); // isomer: checked used only when lq > 0, and qp has length lq, so each component of qp / lq is at most 1
+        float fr = sdf / 1.2;
+        float frame = exp(-fr * fr);
+        grad += 0.7 * (-2.0 * fr * frame / 1.2) * gq * sign(dc);
+
+        float depth = max(reliefDepth, 0.0);
+        grad *= depth;
+        // The paper's tooth, which only a raking light finds, and its colour: fibres plus a fine speckle.
+        vec3 tooth = guilloche_noise(pt / 2.2);
+        grad += 0.1 * tooth.yz / 2.2;
+        float speck = guilloche_hash(floor(pt * 3.0)) - 0.5;
+        float fibre = guilloche_noise(pt / 7.0 + vec2(31.0, 17.0)).x - 0.5;
+
+        // The lamp. tiltX, tiltY say where it comes from; at rest it is nearly overhead, a little toward the top,
+        // so the relief only whispers. At full tilt it skims the card about 21 degrees above the paper.
+        // A hand never holds still: a drift of a degree or two, one cycle about 14 seconds.
+        vec2 tilt = clamp(vec2(tiltX, tiltY), vec2(-1.0), vec2(1.0));
+        tilt += 0.03 * vec2(sin(t * 0.45), sin(t * 0.31 + 1.7));
+        vec3 L = normalize(vec3(tilt * 2.6 + vec2(0.0, 0.22), 1.0));
+        vec3 nrm = normalize(vec3(-grad, 1.0));
+        float lam = dot(nrm, L);
+        // rel is how much more (or less) a slope faces the lamp than flat paper does.
+        float rel = lam - L.z;
+        // The highlight is narrow: only the steepest part of a lit flank. The shadow is wide and soft.
+        float hi = smoothstep(0.12, 0.32, rel);
+        hi *= hi;
+        float sh = smoothstep(0.0, 0.3, -rel);
+
+        // Linear light, from the sRGB knobs; back to display colour at the end.
+        vec3 inkL = ink * ink;
+        vec3 lit = lightColor * lightColor;
+        vec2 cc = (pt - h) / span;
+        // A raking lamp is brighter on the side it comes from.
+        float fall = clamp(1.0 + 0.45 * dot(cc, L.xy), 0.55, 1.45);
+        vec3 paper = inkL * (1.0 + 0.22 * speck + 0.3 * fibre);
+        // Matte paper, measured against flat paper under the same lamp: flat card is the ink colour whatever the
+        // angle, a slope facing a low lamp is lifted (and warmed a little by it), a slope turned away goes dark.
+        float dif = max(lam, 0.0) / max(L.z, 0.2) - 1.0;
+        vec3 warm = mix(vec3(1.0), lit, 0.5);
+        vec3 col = paper * fall * (vec3(1.0) + 0.65 * min(dif, 0.0) + 0.65 * max(dif, 0.0) * warm) * (1.0 - 0.6 * sh);
+        // The crest of a highlight runs a little toward white, as a lamp's reflection does.
+        col += (lit * (0.11 * hi + 0.04 * max(rel, 0.0)) + vec3(0.025) * hi * hi) * fall;
+
+        // The die-cut edge catches the lamp on the side it faces.
+        vec2 sgn = clamp((pt - h) * 4.0, vec2(-1.0), vec2(1.0));
+        vec2 en = max(q, vec2(0.0)) * sgn;
+        vec2 dir = en / max(length(en), 0.0001);
+        float rim = clamp(1.0 + sd / 1.1, 0.0, 1.0);
+        col += lit * rim * 0.05 * max(dot(dir, L.xy), 0.0);
+
+        col = sqrt(clamp(col, vec3(0.0), vec3(1.0)));
+        return vec4(col * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }   # hand-written page demo, never shipped

@@ -1,0 +1,11 @@
+{
+  "times": [0, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "fair", "knobs": { "pressure": 0.85 } },
+    { "name": "amber", "knobs": { "accent": "#C98A3A" } },
+    { "name": "bare", "knobs": { "feather": 0 } },
+    { "name": "silted", "knobs": { "bedHeight": 0.18, "hangLength": 0 } },
+    { "name": "lamp-low", "knobs": { "lampHeight": 0.18, "backlight": 1.7, "crystalWhite": 0.3 } }
+  ]
+}

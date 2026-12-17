@@ -1,0 +1,44 @@
+name: fogGlass
+kind: surface
+description: Test fixture for the pointer trail (live.inputs.trail, G2 as a fixed-length history). Not an effect.
+knobs:
+  fog:    { type: color, default: "#C8D4E0" }
+  sea:    { type: color, default: "#0B5E8E" }
+  brush:  { type: float, default: 30, min: 8, max: 80 }    # points: full strength inside half of it
+  regrow: { type: float, default: 3.0, min: 0.5, max: 8 }  # seconds for a wiped spot to fog over again
+inputs: [time, size]
+# The last 32 pointer positions reach the shader as isomer_trail[32] and isomer_trailT[32]. In test mode the
+# fixture below stands in for the pointer: [x, y, t] is a position (0..1 of the view, y up) and the second of the
+# effect clock it was recorded at, so every frame is a pure function of t.
+live:
+  inputs:
+    trail: { samples: 32 }
+fixture:
+  times: [0, 0.4, 1.0, 2.5, 4.0]
+  trail: [[0.15, 0.27, 0.1], [0.2038, 0.3302, 0.16], [0.2577, 0.384, 0.22], [0.3115, 0.4265, 0.28], [0.3654, 0.4553, 0.34],
+          [0.4192, 0.4713, 0.4], [0.4731, 0.4782, 0.46], [0.5269, 0.4818, 0.52], [0.5808, 0.4887, 0.58],
+          [0.6346, 0.5047, 0.64], [0.6885, 0.5335, 0.7], [0.7423, 0.576, 0.76], [0.7962, 0.6298, 0.82], [0.85, 0.69, 0.88]]
+  variants: [{ name: narrow-brush, knobs: { brush: 12 } }]
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // What is behind the glass: a sea with a hard horizon, a bright sun and a lit buoy, so a wipe shows detail.
+    vec3 behind(vec2 uv, vec3 sea) {
+        float depth = 1.0 - uv.y;
+        vec3 col = mix(sea * 0.35, sea * 1.25, uv.y);
+        if (uv.y > 0.55) col = mix(vec3(1.0, 0.72, 0.4), vec3(0.35, 0.55, 0.9), (uv.y - 0.55) * 2.2);
+        float sun = 1.0 - smoothstep(0.0, 0.1, length((uv - vec2(0.72, 0.62)) * vec2(1.0, 0.45)));
+        float buoy = 1.0 - smoothstep(0.02, 0.03, length((uv - vec2(0.3, 0.42)) * vec2(1.0, 0.46)));
+        return col + vec3(1.0, 0.9, 0.6) * sun * 0.8 + vec3(1.0, 0.2, 0.2) * buoy - vec3(depth * 0.04);
+    }
+
+    vec4 fogGlass(vec2 uv, vec2 size, float t, vec3 fog, vec3 sea, float brush, float regrow) {
+        // brush is in points: measure the trail in points, so the stroke is round on a tall view
+        float wipe = isomer_trailFieldScaled(uv, size, brush, regrow);
+        vec3 col = mix(fog * (0.9 + 0.1 * uv.y), behind(uv, sea), wipe);
+        return vec4(col, 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas }

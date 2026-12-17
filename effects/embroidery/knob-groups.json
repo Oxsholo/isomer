@@ -1,0 +1,50 @@
+{
+  "threadColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "linen": {
+    "group": "Colour",
+    "core": false
+  },
+  "sheen": {
+    "group": "Light",
+    "core": true
+  },
+  "raise": {
+    "group": "Light",
+    "core": false
+  },
+  "stitchAngle": {
+    "group": "Shape",
+    "core": false
+  },
+  "stitchDensity": {
+    "group": "Shape",
+    "core": true
+  },
+  "stitchSpeed": {
+    "group": "Motion",
+    "core": true
+  },
+  "linenWeave": {
+    "group": "Texture",
+    "core": false
+  },
+  "threadFuzz": {
+    "group": "Texture",
+    "core": false
+  },
+  "sizeScale": {
+    "group": "Shape",
+    "core": false
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "threadVariation": {
+    "group": "Texture",
+    "core": false
+  }
+}

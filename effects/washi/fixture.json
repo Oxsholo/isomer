@@ -1,0 +1,13 @@
+{
+  "times": [0, 1, 3],
+  "knobs": {},
+  "variants": [
+    { "name": "indigo-paper", "knobs": { "paper": "#829BC4" } },
+    { "name": "cool-lamp", "knobs": { "backlight": "#8ABFFF" } },
+    { "name": "tissue-thin", "knobs": { "transmission": 1.8, "thickness": 0.9 } },
+    { "name": "no-fibres", "knobs": { "fibreDensity": 0 } },
+    { "name": "long-kozo", "knobs": { "fibreLength": 2, "fibreDensity": 1 } },
+    { "name": "cut-edge", "knobs": { "deckle": 0 } },
+    { "name": "pointer-low-left", "knobs": { "px": 0.15, "py": 0.2 } }
+  ]
+}

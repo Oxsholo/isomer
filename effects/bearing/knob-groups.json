@@ -1,0 +1,38 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "trackColour": {
+    "group": "Colour",
+    "core": true
+  },
+  "width": {
+    "group": "Shape",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": true
+  },
+  "dampingRatio": {
+    "group": "Motion",
+    "core": false
+  },
+  "polish": {
+    "group": "Light",
+    "core": false
+  },
+  "ballTint": {
+    "group": "Colour",
+    "core": false
+  },
+  "trackGlow": {
+    "group": "Light",
+    "core": false
+  },
+  "wallShadow": {
+    "group": "Light",
+    "core": false
+  }
+}

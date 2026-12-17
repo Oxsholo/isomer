@@ -1,0 +1,14 @@
+{
+  "times": [0, 0.5, 1, 2, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "blue-hour", "knobs": { "accent": "#6F92B0" } },
+    { "name": "clean-film", "knobs": { "grain": 0 } },
+    { "name": "paper", "knobs": { "accent": "#E9DDC5" } },
+    { "name": "open-frame", "knobs": { "vignette": 0 } },
+    { "name": "fast-drift", "knobs": { "drift": 1 } },
+    { "name": "cold-stock", "knobs": { "warmth": 0 } },
+    { "name": "bright-stock", "knobs": { "lightTone": 0.7, "darkTone": 0.22 } },
+    { "name": "steep-split", "knobs": { "slant": -0.35, "swing": 0.7, "clearCentre": 0.35, "grainSize": 4 } }
+  ]
+}

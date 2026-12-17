@@ -1,0 +1,46 @@
+{
+  "hour": {
+    "group": "Colour",
+    "core": true
+  },
+  "haze": {
+    "group": "Light",
+    "core": true
+  },
+  "sunSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "horizonHeight": {
+    "group": "Shape",
+    "core": true
+  },
+  "exposure": {
+    "group": "Light",
+    "core": false
+  },
+  "drift": {
+    "group": "Motion",
+    "core": false
+  },
+  "afterglow": {
+    "group": "Colour",
+    "core": false
+  },
+  "groundLight": {
+    "group": "Colour",
+    "core": false
+  },
+  "discBrightness": {
+    "group": "Light",
+    "core": false
+  },
+  "glareStrength": {
+    "group": "Light",
+    "core": false
+  },
+  "sunX": {
+    "group": "Shape",
+    "core": false
+  }
+}

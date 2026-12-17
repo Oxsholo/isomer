@@ -1,0 +1,23 @@
+{
+  "times": [0, 0.5, 1, 2, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "cool-metal", "knobs": { "accent": "#91BAD0" } },
+    { "name": "wide-pitch", "knobs": { "pitch": 36 } },
+    { "name": "broad-field", "knobs": { "reach": 300 } },
+    { "name": "no-lift", "knobs": { "lift": 0 } },
+    { "name": "pointer-moved", "knobs": { "px": 0.24, "py": 0.35, "moveT": 0 } },
+    { "name": "pointer-rested", "knobs": { "moveT": 5 } },
+    { "name": "small-dots", "knobs": { "dotSize": 1.25 } },
+    { "name": "large-dots", "knobs": { "dotSize": 3 } },
+    { "name": "round-dots", "knobs": { "stretch": 0 } },
+    { "name": "long-filings", "knobs": { "stretch": 1.3 } },
+    { "name": "no-glow", "knobs": { "glow": 0 } },
+    { "name": "soft-glow", "knobs": { "glow": 1 } },
+    { "name": "slow-wander", "knobs": { "wanderSpeed": 0.1 } },
+    { "name": "fast-wander", "knobs": { "wanderSpeed": 1.8 } },
+    { "name": "quick-relax", "knobs": { "relax": 0.5, "moveT": 1.2 } },
+    { "name": "slow-relax", "knobs": { "relax": 8, "moveT": 1.2 } },
+    { "name": "pale-paper", "knobs": { "accent": "#39434A" } }
+  ]
+}

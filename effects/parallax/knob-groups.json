@@ -1,0 +1,42 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "depth": {
+    "group": "Interaction",
+    "core": true
+  },
+  "drift": {
+    "group": "Motion",
+    "core": true
+  },
+  "bevel": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "burnLevel": {
+    "group": "Colour",
+    "core": false
+  },
+  "exposure": {
+    "group": "Light",
+    "core": false
+  },
+  "horizonGlow": {
+    "group": "Light",
+    "core": false
+  },
+  "farLights": {
+    "group": "Light",
+    "core": false
+  },
+  "bokehSize": {
+    "group": "Shape",
+    "core": false
+  }
+}

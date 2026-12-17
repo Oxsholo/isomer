@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.5, 1, 2, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "amber-water", "knobs": { "accent": "#F0A45F" } },
+    { "name": "long-swells", "knobs": { "swell": 1.5 } },
+    { "name": "dark-water", "knobs": { "glow": 0 } },
+    { "name": "stirred", "knobs": { "px": 0.35, "py": 0.4, "moveT": 0 } }
+  ]
+}

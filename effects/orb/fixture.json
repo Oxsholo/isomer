@@ -1,0 +1,11 @@
+{
+  "times": [0, 1.5, 3, 6],
+  "knobs": {},
+  "variants": [
+    { "name": "accent-replaced", "knobs": { "accent": "#7FB6FF" } },
+    { "name": "light-moved", "knobs": { "px": 0.85, "py": 0.2 } },
+    { "name": "swirl-off", "knobs": { "swirl": 0 } },
+    { "name": "smoke-fine-fast", "knobs": { "smokeScale": 3.4, "smokeSpeed": 3 } },
+    { "name": "white-rim-high-light", "knobs": { "rimWhite": 0.7, "lightHeight": 1.4, "poolGlow": 0.45 } }
+  ]
+}

@@ -1,0 +1,142 @@
+name: mercury
+kind: surface
+description: A progress bar of liquid chrome, with a convex meniscus and a leading drop that separates at speed and merges as it settles. Transparent outside the track.
+surface: { transparent: true }
+poster: { t: 2.5 }
+settleAt: 2.5
+knobs:
+  accent:      { type: color, default: "#FF7A3D", group: Colour, core: true }
+  trackHeight: { type: float, default: 28.0, min: 12, max: 56, group: Shape, core: true }
+  weight:      { type: float, default: 1.4, min: 0.5, max: 3, group: Motion, core: true }
+  split:       { type: float, default: 0.75, min: 0, max: 1, group: Motion, core: true }
+  grain:       { type: float, default: 0.2, min: 0, max: 1, group: Texture, core: false }
+  # The colour of the long window reflected across the chrome. White is neutral daylight; a pale blue is an overcast sky, a warm cream is late sun.
+  windowTint: { type: color, default: "#FFFFFF", group: Colour, core: false }
+  # How light the empty graphite groove is. Low is a near-black channel; high is a pale grey groove for light interfaces.
+  trackTone: { type: float, default: 1.0, min: 0.3, max: 3.5, group: Colour, core: false }
+  # How bright the coloured lamp is in the reflection. 0 is plain grey chrome; 2 floods the meniscus and the lower edge with the accent.
+  lampStrength: { type: float, default: 1.0, min: 0.0, max: 2.0, group: Light, core: false }
+  # Moves the window's white reflection up or down the bar. Low puts the bright band through the middle; high pushes it to the top edge.
+  windowHeight: { type: float, default: 0.0, min: -0.25, max: 0.25, group: Light, core: false }
+inputs: [time, size, { name: progress, default: 0.68 }, { name: fromProgress, default: 0.12 }]
+live:
+  event:
+    trigger: press
+    state: progress
+    from: fromProgress
+    spring: { stiffness: 110 / weight, dampingRatio: 1 }
+fixture:
+  times: [0, 0.08, 0.18, 0.35, 0.8, 2.5]
+  variants:
+    - { name: blue-reflection, knobs: { accent: "#659DFF" } }
+    - { name: tall-track, knobs: { trackHeight: 54.0 } }
+    - { name: empty-track, knobs: { progress: 0.0, fromProgress: 0.0 } }
+    - { name: full-track, knobs: { progress: 1.0, fromProgress: 1.0 } }
+    - { name: cool-window, knobs: { windowTint: "#8FB8FF" } }
+    - { name: low-window, knobs: { windowHeight: -0.22, lampStrength: 0.85 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  helpers: [spring]
+  source: |
+    float mercury_hash(vec2 p) {
+      uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+      q = q * 1664525u + 1013904223u;
+      q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+      q = q ^ (q >> 16u);
+      q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+      q = q ^ (q >> 16u);
+      return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // Distance and its two analytic gradients for a horizontal capsule.
+    vec3 mercury_capsule(vec2 p, float left, float right, float radius) {
+      vec2 q = p - vec2(clamp(p.x, left, right), 0.0);
+      float l = max(length(q), 0.0001);
+      return vec3(l - radius, q / l);
+    }
+    vec3 mercury_union(vec3 a, vec3 b, float k) {
+      float h = clamp(0.5 + 0.5 * (b.x - a.x) / k, 0.0, 1.0);
+      return vec3(mix(b.x, a.x, h) - k * h * (1.0 - h), mix(b.yz, a.yz, h));
+    }
+    vec3 mercury_environment(vec3 r, vec3 accent, vec3 windowTint, float windowHeight) {
+      // A pale sky above a black room. A single long window makes the white reflection
+      // across the convex surface; one orange lamp is reflected in the advancing meniscus.
+      float sky = smoothstep(-0.10, 0.8, r.y);
+      vec3 room = mix(vec3(0.012, 0.014, 0.017), vec3(0.37, 0.39, 0.41), sky);
+      float wy = r.y - windowHeight;
+      float window = smoothstep(0.18, 0.25, wy) * (1.0 - smoothstep(0.59, 0.69, wy));
+      window *= 0.84 + 0.16 * smoothstep(-0.8, 0.5, r.z);
+      vec3 windowLight = vec3(0.68, 0.67, 0.64) * windowTint;
+      room += windowLight * window;
+      float floorBounce = exp(-(r.y + 0.80) * (r.y + 0.80) / 0.025);
+      room += vec3(0.13, 0.13, 0.12) * floorBounce;
+      float lamp = exp(-(r.x - 0.67) * (r.x - 0.67) / 0.065 - (r.y - 0.22) * (r.y - 0.22) / 0.28);
+      room += accent * 0.85 * lamp;
+      // The lamp is a long strip: the lower side of the cylinder reflects it along the
+      // whole fill, making a change of its colour readable at progress-bar scale.
+      float strip = exp(-(r.y + 0.40) * (r.y + 0.40) / 0.045);
+      room += accent * 0.28 * strip * (0.7 + 0.3 * smoothstep(-0.9, 0.6, r.x));
+      return room;
+    }
+    vec4 mercury(vec2 uv, vec2 sizePts, float t, vec3 accent, float trackHeight,
+                 float weight, float split, float grain, vec3 windowTint, float trackTone, float lampStrength, float windowHeight, float progress, float fromProgress) {
+      float width = max(min(324.0, sizePts.x * 0.88), 4.0);
+      float radius = max(min(clamp(trackHeight, 12.0, 56.0) * 0.5, sizePts.y * 0.35), 1.0);
+      float halfWidth = width * 0.5;
+      vec2 p = uv * sizePts - sizePts * 0.5;
+      float clock = min(max(t, 0.0), 2.5);
+      float k = 110.0 / clamp(weight, 0.5, 3.0);
+      float spring = isomer_spring(clock, k, 1.0);
+      // Derivative of the critically damped unit-step spring, not a finite difference.
+      float velocity = (progress - fromProgress) * k * clock * exp(-sqrt(k) * clock);
+      float value = clamp(mix(fromProgress, progress, spring), 0.0, 1.0);
+      float fluidLength = width * value;
+      float mainRadius = min(radius, max(fluidLength * 0.5, 0.01));
+      float left = -halfWidth + mainRadius;
+      float tip = -halfWidth + fluidLength - mainRadius;
+      float eagerness = clamp(split, 0.0, 1.0);
+      float energy = smoothstep(0.12, 1.05, abs(velocity) * eagerness);
+      energy *= smoothstep(0.04, 0.14, value) * (1.0 - smoothstep(0.85, 0.98, value));
+      float signV = velocity < -0.0001 ? -1.0 : 1.0;
+      float dropRadius = radius * (0.34 + 0.12 * energy);
+      float travel = signV * radius * (0.35 + 1.4 * energy);
+      float dropX = clamp(tip + travel, -halfWidth + dropRadius, halfWidth - dropRadius);
+      // The drop is already inside the main bead at low speed, and leaves a pinched neck
+      // before separating at high speed. Smooth union reunites it as speed falls.
+      vec3 mainBead = mercury_capsule(p, left, max(left, tip), mainRadius);
+      vec2 dropP = p - vec2(dropX, radius * 0.06 * energy);
+      float dropL = max(length(dropP), 0.0001);
+      vec3 leadingDrop = vec3(dropL - dropRadius, dropP / dropL);
+      float activeDrop = smoothstep(0.01, 0.10, energy);
+      leadingDrop.x += (1.0 - activeDrop) * width;
+      float unionK = radius * 0.24;
+      vec3 bead = mercury_union(mainBead, leadingDrop, unionK);
+      float dropMix = clamp(0.5 + 0.5 * (mainBead.x - leadingDrop.x) / unionK, 0.0, 1.0);
+      float localRadius = mix(mainRadius, dropRadius, dropMix);
+      float surfaceRadius = clamp(1.0 + bead.x / max(localRadius, 0.01), 0.0, 1.0);
+      vec2 nxy = bead.yz * surfaceRadius;
+      vec3 normal = normalize(vec3(nxy, sqrt(max(1.0 - dot(nxy, nxy), 0.002))));
+      vec3 mirrored = vec3(2.0 * normal.z * normal.xy, 2.0 * normal.z * normal.z - 1.0);
+      vec3 chrome = mercury_environment(mirrored, accent * lampStrength, windowTint, windowHeight);
+      float fresnel = pow(max(1.0 - normal.z, 0.0), 5.0);
+      chrome += vec3(0.10) * fresnel;
+      chrome *= 0.91 + 0.09 * normal.z;
+      chrome += (mercury_hash(floor((p + vec2(400.0)) * 3.0)) - 0.5) * clamp(grain, 0.0, 1.0) * 0.035;
+      chrome = sqrt(clamp(chrome, vec3(0.0), vec3(0.94)));
+      float beadAlpha = (1.0 - smoothstep(-0.45, 0.45, bead.x)) * smoothstep(0.0, 0.003, value);
+      // The graphite track stays within its own capsule, including the contact shadow.
+      vec3 track = mercury_capsule(p, -halfWidth + radius, halfWidth - radius, radius);
+      float trackAlpha = 1.0 - smoothstep(-0.45, 0.45, track.x);
+      float channel = clamp(abs(p.y) / radius, 0.0, 1.0);
+      vec3 trackBase = vec3(0.055, 0.057, 0.061) * trackTone;
+      vec3 trackColour = trackBase * (0.42 + 0.58 * channel);
+      trackColour += vec3(0.032) * exp(-(p.y + radius - 0.7) * (p.y + radius - 0.7) / 0.45);
+      trackColour *= 1.0 - 0.55 * exp(-max(bead.x, 0.0) / 2.0);
+      beadAlpha *= trackAlpha;
+      float alpha = beadAlpha + trackAlpha * (1.0 - beadAlpha);
+      vec3 col = chrome * beadAlpha + trackColour * trackAlpha * (1.0 - beadAlpha);
+      return vec4(col, alpha);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }

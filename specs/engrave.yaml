@@ -1,0 +1,259 @@
+name: engrave
+kind: surface
+description: A headline engraved into a brushed brass plate. Each letter is a V-cut whose two walls catch the light differently, bright fresh-cut metal on the side facing the lamp and shade on the other, darker where the cut runs deepest. The brushed grain runs across the plate, four screws hold it at the corners, and the light rakes across it as the phone tilts. Transparent outside the plate. A pale cool metal is polished steel, the light treatment.
+surface: { transparent: true }
+poster: { t: 2 }
+knobs:
+  # Core: shown open in the knob panels.
+  # The metal, the one accent. Brass by default; a pale cool grey such as "#C4C9CF" is polished steel.
+  accent:       { type: color, default: "#C9A35C", group: Colour, core: true }
+  # Where the lamp stands at rest, in degrees anticlockwise from the right: 135 is the upper left. Tilt swings it.
+  lightAngle:   { type: float, default: 135.0, min: 0.0, max: 360.0, group: Light, core: true }
+  # The brushed sheen of the plate and the gleam of the cut walls.
+  sheen:        { type: float, default: 0.7, min: 0.0, max: 1.0, group: Light, core: true }
+  # How steep and deep the V-cut is. Deeper cuts throw more of each letter into shade.
+  grooveDepth:  { type: float, default: 1.0, min: 0.3, max: 2.0, group: Light, core: true }
+  # The rest fold under their group.
+  # The colour that gathers deepest in the cut: old polish and tarnish. Black reads as a filled engraving.
+  groove:       { type: color, default: "#3A2810", group: Colour }
+  # Space between the line and the plate's edge, as a share of the plate's width.
+  plateMargin:  { type: float, default: 0.14, min: 0.06, max: 0.3, group: Shape }
+  # The four screw heads at the corners, by size. 0 takes them out.
+  screws:       { type: float, default: 0.6, min: 0.0, max: 1.0, group: Shape }
+  # Rounded corners of the plate, in points.
+  cornerRadius: { type: float, default: 10.0, min: 0.0, max: 32.0, group: Shape }
+  # The brushed grain running across the plate. 0 is a plain polished face.
+  brush:        { type: float, default: 0.6, min: 0.0, max: 1.0, group: Texture }
+  # Age: dark tarnish clouds toward the edges and screws, and a brighter rub in the middle where hands touch.
+  wear:         { type: float, default: 0.3, min: 0.0, max: 1.0, group: Texture }
+  # Fine pits and speckle in the metal, still.
+  grain:        { type: float, default: 0.35, min: 0.0, max: 1.0, group: Texture }
+  # How far the lamp travels for the same tilt or pointer move. 0 holds it still; 2 swings it twice as far.
+  tiltDepth:    { type: float, default: 1.0, min: 0.0, max: 2.0, group: Interaction }
+# tiltX, tiltY: -1..1 over thirty degrees, y up; the same sense as a pointer right of or above the centre.
+inputs: [time, size, image, { name: tiltX, default: 0.0 }, { name: tiltY, default: 0.0 }]
+text: { string: "Suite 12", font: Mona Sans, sizePts: 96, weight: 640 }
+live:
+  inputs: { tiltX: tilt.x, tiltY: tilt.y }
+fixture:
+  times: [0, 2, 5]
+  variants:
+    - { name: steel, knobs: { accent: "#C4C9CF" } }
+    - { name: light-from-right, knobs: { lightAngle: 30.0 } }
+    - { name: deeper-cut, knobs: { grooveDepth: 1.8 } }
+    - { name: tilted, knobs: { tiltX: 0.7, tiltY: -0.4 } }
+shader:
+  lang: glsl
+  geometry: sizePts   # the vec2 called size is in points on both sides
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Engrave (Isomer original). Body shared by the web and Metal versions; see engrave.metal for the port.
+    // Kind: surface. The view is the plate: a rounded box filling it, transparent outside the corners; the baked
+    // line is centred on it and fitted inside plateMargin. Inputs: time, size (points), the text atlas, tiltX and
+    // tiltY (-1..1, knob-shaped in test mode). Rules: highp only, integer hashes only, no derivatives, the atlas
+    // read through isomer_text only, uv is 0..1 with y up on both sides, returns premultiplied colour.
+    // No hardware trig on anything that places an edge (rule 17): angles go through a short polynomial.
+    //
+    // The cut is a height field of the distance to the letters: the plate at 0 outside, and inside each letter a
+    // V whose depth is grooveDepth times the distance in from the edge, so the two walls of every stroke meet at
+    // its spine. Their slope is the distance's own gradient, from four atlas taps a texel either side (no dFdx);
+    // left unnormalised it falls to zero at the spine, which rounds the bottom of the V by a point or two. Where a
+    // stroke is wider than the cut is deep, the V flattens into a floor. Walls are fresh-cut metal, smoother and
+    // brighter than the brushed plate; the deepest part of the cut gathers the groove colour.
+    float engrave_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // 2D value noise, 0..1.
+    float engrave_noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        float a = engrave_hash(i);
+        float b = engrave_hash(i + vec2(1.0, 0.0));
+        float c = engrave_hash(i + vec2(0.0, 1.0));
+        float d = engrave_hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    }
+    // One brushing groove: value noise along x only, so each scratch fades in and out along its length.
+    float engrave_groove(float x, float row) {
+        float i = floor(x);
+        float f = x - i;
+        float u = f * f * (3.0 - 2.0 * f);
+        return mix(engrave_hash(vec2(i, row)), engrave_hash(vec2(i + 1.0, row)), u);
+    }
+    // Brushed grain, about -1..1: rows a third of a point tall (edges no pixel centre lands on at 1x, 2x or 3x),
+    // each a scratch that fades along its length, under slower two-point bands.
+    float engrave_brush(vec2 pt) {
+        float row = floor(pt.y * 3.0);
+        float depth = engrave_hash(vec2(row, 7.0));
+        float along = engrave_groove(pt.x / 40.0 + depth * 37.0, row);
+        float fine = (depth - 0.5) * (0.3 + 1.4 * along);
+        float band = floor(pt.y / 2.0);
+        float wide = engrave_groove(pt.x / 180.0 + engrave_hash(vec2(band, 3.0)) * 19.0, band + 4096.0) - 0.5;
+        return clamp(fine * 1.2 + wide * 0.4, -1.0, 1.0);
+    }
+    // sin and cos of an angle within about 100 degrees of zero, as a short polynomial (rule 17).
+    vec2 engrave_sincos(float x) {
+        float x2 = x * x;
+        float s = x * (1.0 - x2 * (0.16666667 - x2 * (0.008333334 - x2 * (0.0001984127 - x2 * 0.0000027557))));
+        float c = 1.0 - x2 * (0.5 - x2 * (0.041666668 - x2 * (0.001388889 - x2 * 0.0000248016)));
+        return vec2(s, c);
+    }
+    // The same for any angle within about 200 degrees of zero: past a right angle, reflect it back first.
+    vec2 engrave_sincosWide(float x) {
+        float hx = x > 1.5707964 ? 3.1415927 - x : (x < -1.5707964 ? -3.1415927 - x : x);
+        vec2 sc = engrave_sincos(hx);
+        return vec2(sc.x, abs(x) > 1.5707964 ? -sc.y : sc.y);
+    }
+    // A smooth loop between 0 and 1 and back, period 1: a smoothstep of a triangle wave. Polynomial only.
+    float engrave_loop(float x) {
+        float tri = abs(2.0 * (x - floor(x)) - 1.0);
+        return tri * tri * (3.0 - 2.0 * tri);
+    }
+    // Brushed, fresh-cut or domed metal under the lamp: vec2(diffuse-ish light, specular). n the surface normal,
+    // L toward the lamp; the viewer looks straight down. shin is the gloss of the lobe.
+    vec2 engrave_lit(vec3 n, vec3 L, float shin) {
+        vec3 H = (L + vec3(0.0, 0.0, 1.0)) * inversesqrt(max(dot(L + vec3(0.0, 0.0, 1.0), L + vec3(0.0, 0.0, 1.0)), 1e-30)); // the floor keeps it defined whatever a caller passes
+        float nh = max(dot(n, H), 0.0);
+        return vec2(max(dot(n, L), 0.0), pow(nh, shin));
+    }
+
+    vec4 engrave(vec2 uv, vec2 size, float t, sampler2D image, vec3 accent, float lightAngle, float sheen, float grooveDepth, vec3 groove, float plateMargin, float screws, float cornerRadius, float brush, float wear, float grain, float tiltDepth, float tiltX, float tiltY) {
+        vec2 pt = uv * size;
+        vec2 h = size * 0.5;
+        vec2 c = pt - h;
+        float shortSide = min(size.x, size.y);
+        // The plate: a rounded box filling the view, antialiased just outside its edge.
+        float rad = clamp(cornerRadius, 0.0, min(h.x, h.y));
+        vec2 qb = abs(c) - (h - vec2(rad));
+        float sd = length(max(qb, vec2(0.0))) + min(max(qb.x, qb.y), 0.0) - rad;
+        float a = clamp(1.0 - sd / 0.75, 0.0, 1.0);
+
+        // The line, centred and fitted inside the margin (never grown past its baked size).
+        vec4 b = isomer_text_bounds;
+        vec2 ink = max(b.zw - b.xy, vec2(1.0));
+        // The margin is a share of the width; above and below it never takes more than a fifth of the height each.
+        float m = clamp(plateMargin, 0.02, 0.4) * size.x;
+        float my = min(m, 0.2 * size.y);
+        float f = clamp(min((size.x - 2.0 * m) / ink.x, (size.y - 2.0 * my) / ink.y), 0.05, 1.0);
+        vec2 p = c / f + 0.5 * (b.xy + b.zw);
+        float d = isomer_text(image, p) * f;     // view points, negative inside the letters
+
+        // The lamp: above the plate, off toward lightAngle; tilt carries it, and a hand never holds still.
+        float td = clamp(tiltDepth, 0.0, 2.0);
+        vec2 tilt = clamp(vec2(tiltX, tiltY), vec2(-1.0), vec2(1.0)) * td;
+        tilt += (vec2(engrave_loop(t * 0.071), engrave_loop(t * 0.053 + 0.3)) - 0.5) * 0.08 * (0.3 + td);
+        float ang = (lightAngle - 180.0) * 0.017453292;
+        vec2 sc = engrave_sincosWide(ang);
+        vec2 dirL = -vec2(sc.y, sc.x);        // (cos, sin) of lightAngle
+        float unit = 0.5 * size.x;
+        vec2 q = c / unit;
+        vec3 lamp = vec3(dirL * 1.2 + tilt * vec2(1.6, 1.1), 0.55);
+        vec3 L = normalize(lamp - vec3(q, 0.0)); // isomer: checked lamp has z = 0.55, so lamp - (q, 0) is never the zero vector
+
+        // The cut. u is how far in from the letter's edge, capped where the V would pass the atlas spread.
+        float gd = clamp(grooveDepth, 0.1, 3.0);
+        float cap = 0.85 * isomer_text_spread * f;
+        float u = clamp(-d, 0.0, cap);
+        vec2 slope = vec2(0.0);
+        float inside = smoothstep(-0.6, 0.6, -d);
+        if (d < 1.0) {
+            float e = 1.6 / f;   // about one atlas texel, so the bilinear facets average out on curved walls
+            vec2 g = vec2(isomer_text(image, p + vec2(e, 0.0)) - isomer_text(image, p - vec2(e, 0.0)),
+                          isomer_text(image, p + vec2(0.0, e)) - isomer_text(image, p - vec2(0.0, e))) * 0.5 / e;
+            float gl = length(g);
+            g = g / max(gl, 1.0);
+            // The wall runs from the edge to the cap; past the cap (a wide stroke) the floor is flat.
+            float wall = inside * (1.0 - smoothstep(cap - 0.6, cap + 0.2, -d));
+            slope = gd * g * wall;
+        }
+        float depthFrac = u / max(cap, 0.001);
+
+        // Brushed plate and smooth cut walls.
+        float br = clamp(brush, 0.0, 1.0);
+        float grainB = engrave_brush(pt);
+        vec3 n = normalize(vec3(-slope, 1.0));
+        // Brushing scatters the plate's reflection along y: perturb the plate normal a touch across the grooves.
+        n = normalize(n + vec3(0.0, 0.05 * br * grainB * (1.0 - inside), 0.0)); // isomer: checked n is normalised from (-slope, 1.0), so n.z is positive, and adding to its y leaves z positive
+
+        // Light. The plate is anisotropic: its reflection of the lamp is a tall streak at the lamp's x. The cut walls
+        // are fresh, smooth metal: a tighter lobe and a stronger response to which way they face.
+        vec3 Hn = normalize(L + vec3(0.0, 0.0, 1.0)); // isomer: checked L is normalised from lamp - (q, 0) with lamp.z = 0.55, so L.z is positive and this z is above 1
+        float sh = clamp(sheen, 0.0, 1.0);
+        float sx = mix(0.06, 0.16, br);
+        float streak = exp(-Hn.x * Hn.x / (sx * sx)) * exp(-Hn.y * Hn.y / 0.5);
+        vec2 lp = engrave_lit(n, L, 18.0);
+        vec2 lw = engrave_lit(n, L, 28.0);
+        // The room: the plate is a little brighter on the side toward the lamp, falling off across it.
+        vec2 tl = q - lamp.xy;
+        float room = 0.05 + 0.14 * exp(-dot(tl, tl) / 2.2);
+        float plateL = room + 0.1 * lp.x + sh * (1.6 * streak * (1.0 + 0.4 * br * grainB) + 0.18 * lp.y);
+        float wallL = 0.025 + 0.8 * lw.x * lw.x * lw.x + sh * 2.4 * lw.y;
+        float lit = mix(plateL, wallL, inside);
+
+        // Tarnish and wear: dark clouds that gather toward the edges and the corners, and a brighter rub across the
+        // middle where hands touch it. The cut keeps more tarnish than the face.
+        float wr = clamp(wear, 0.0, 1.0);
+        float edge = smoothstep(0.35, 1.0, max(abs(c.x) / h.x, abs(c.y) / h.y));
+        float cloudT = engrave_noise(pt / 38.0 + vec2(4.0, 9.0)) * 0.65 + engrave_noise(pt / 11.0 + vec2(1.0, 3.0)) * 0.35;
+        float tarnish = wr * smoothstep(0.35, 0.8, cloudT + 0.35 * edge - 0.15);
+        float rub = wr * (1.0 - smoothstep(0.0, 0.7, length(c / h))) * (1.0 - inside);
+
+        vec3 metalL = accent * accent;
+        vec3 grooveL = groove * groove;
+        vec3 col = metalL * lit * (1.0 + 0.35 * rub);
+        col = mix(col, grooveL * (0.25 + 0.6 * lit), smoothstep(0.35, 1.0, depthFrac) * inside * (0.6 + 0.3 * wr));
+        col = mix(col, col * vec3(0.55, 0.5, 0.45), 0.7 * tarnish);
+        // Ambient occlusion at the foot of each wall, near the spine.
+        col *= 1.0 - 0.35 * inside * depthFrac * clamp(gd, 0.0, 1.5);
+
+        // Screws: a domed slotted head at each corner, sunk in a dark ring.
+        float sz = clamp(screws, 0.0, 1.0) * 11.0;
+        if (sz > 0.05) {
+            float inset = 10.0 + 1.6 * sz + 0.3 * rad;
+            vec2 sc2 = h - vec2(inset);
+            vec2 sp = abs(c) - sc2;            // relative to the nearest corner's screw, mirrored
+            float side = (c.x > 0.0 ? 1.0 : 0.0) + (c.y > 0.0 ? 2.0 : 0.0);
+            vec2 rp = vec2(c.x > 0.0 ? sp.x : -sp.x, c.y > 0.0 ? sp.y : -sp.y);
+            float rr = length(rp);
+            float head = 1.0 - smoothstep(sz - 0.5, sz + 0.3, rr);
+            float ring = smoothstep(sz - 0.2, sz + 0.4, rr) * (1.0 - smoothstep(sz + 0.4, sz + 1.6, rr));
+            float z = sqrt(max(sz * sz - rr * rr, 0.0));
+            vec3 sn = normalize(vec3(rp * 0.8, z + 0.4 * sz));
+            float sa = (engrave_hash(vec2(side, 41.0)) - 0.5) * 3.1;
+            vec2 ss = engrave_sincos(sa);
+            float across = abs(dot(rp, vec2(-ss.x, ss.y)));
+            float slot = (1.0 - smoothstep(0.13 * sz, 0.13 * sz + 0.5, across)) * (1.0 - smoothstep(0.8 * sz, 0.95 * sz, rr));
+            vec2 ls = engrave_lit(sn, L, 40.0);
+            vec3 screwC = metalL * 0.92 * (0.06 + 0.55 * ls.x + sh * 1.4 * ls.y);
+            screwC = mix(screwC, grooveL * 0.25, slot * 0.92);
+            col = mix(col, col * 0.35, ring * 0.8);
+            col = mix(col, screwC, head);
+        }
+
+        // Fine pits, a soft vignette and the plate's bevel, lit on the side toward the lamp.
+        float gr = clamp(grain, 0.0, 1.0);
+        float pit = engrave_noise(pt * 1.7) - 0.5;
+        col *= 1.0 + 0.22 * gr * pit;
+        vec2 vq = c / h;
+        col *= 1.0 - 0.28 * dot(vq, vq) * 0.5;
+        vec2 sgn = clamp(c * 4.0, vec2(-1.0), vec2(1.0));
+        vec2 en = max(qb, vec2(0.0)) * sgn;
+        vec2 dir = en / max(length(en), 0.0001);
+        float rim = clamp(1.0 + sd / 1.6, 0.0, 1.0);
+        vec2 edgeDir = L.xy + vec2(0.0001, 0.0); // zero when L.xy is (-0.0001, 0): guarded where it is used
+        float edgeLit = 0.08 + 0.9 * max(dot(dir, dot(edgeDir, edgeDir) > 0.0 ? normalize(edgeDir) : vec2(0.0)), 0.0); // isomer: checked the normalize runs only when dot(edgeDir, edgeDir) > 0, so edgeDir is not zero
+        col = mix(col, metalL * edgeLit * (0.6 + 0.6 * sh), rim * 0.85);
+
+        col = sqrt(clamp(col, vec3(0.0), vec3(1.0)));
+        return vec4(col * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }   # hand-written page demo, never shipped

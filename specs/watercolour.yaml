@@ -1,0 +1,123 @@
+name: watercolour
+kind: background
+poster: { t: 7 }
+settleAt: 11
+description: A watercolour headline on cold-press paper. Pigment moves inward from the letter edges, pools in a dark tide mark, gathers in the paper tooth and dries into a lighter wash with a faint feathered bleed.
+knobs:
+  pigment:       { type: color, default: "#467B70", group: Colour, core: true }
+  secondPigment: { type: color, default: "#536E8C", group: Colour, core: false }
+  paper:         { type: color, default: "#F3EEE3", group: Colour, core: false }
+  bleed:         { type: float, default: 1.2, min: 0, max: 4.5, group: Shape, core: false }
+  edgeRing:      { type: float, default: 0.65, min: 0, max: 1, group: Shape, core: true }
+  edgeWidth:     { type: float, default: 1.8, min: 0.6, max: 3.2, group: Shape, core: false }
+  flowSpeed:     { type: float, default: 1, min: 0.45, max: 1.8, group: Motion, core: true }
+  dryTime:       { type: float, default: 2.8, min: 1, max: 5, group: Motion, core: false }
+  granulation:   { type: float, default: 0.2, min: 0, max: 1, group: Texture, core: false }
+  paperTooth:    { type: float, default: 0.6, min: 0, max: 1, group: Texture, core: false }
+  pigmentLoad:   { type: float, default: 0.72, min: 0.45, max: 1.05, group: Colour, core: false }
+  bloom:         { type: float, default: 0.5, min: 0, max: 1, group: Texture, core: false }
+  washVariation: { type: float, default: 0.8, min: 0, max: 1, group: Texture, core: true }
+  sizeScale:     { type: float, default: 1, min: 0.8, max: 1.18, group: Shape, core: false }
+inputs: [time, size, image]
+text: { string: "Spring notes", font: Mona Sans, sizePts: 84, weight: 740 }
+live:
+  event: { trigger: press }
+fixture:
+  times: [0, 0.18, 0.35, 0.75, 1.3, 2.6, 4.5, 7, 11]
+  variants:
+    - { name: rose-madder, knobs: { pigment: "#A25458", secondPigment: "#8D5A78" } }
+    - { name: pigment-swap, knobs: { pigment: "#536E8C", secondPigment: "#467B70" } }
+    - { name: edge-ring-off, knobs: { edgeRing: 0 } }
+    - { name: bleed-large, knobs: { bleed: 4.5 } }
+    - { name: smooth-wash, knobs: { granulation: 0, washVariation: 0, bloom: 0 } }
+    - { name: slow-flow, knobs: { flowSpeed: 0.45 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // A stationary paper field carries the pigment, so no texture boils as the wash dries.
+    float hashPoint(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float noisePoint(vec2 p) {
+        vec2 i = floor(p), f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hashPoint(i), hashPoint(i + vec2(1.0, 0.0)), u.x),
+                   mix(hashPoint(i + vec2(0.0, 1.0)), hashPoint(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    vec4 watercolour(vec2 uv, vec2 size, float t, sampler2D image, vec3 pigment, vec3 secondPigment,
+                      vec3 paper, float bleed, float edgeRing, float edgeWidth, float flowSpeed, float dryTime,
+                      float granulation, float paperTooth, float pigmentLoad, float bloom, float washVariation, float sizeScale) {
+        vec2 pt = uv * size;
+        vec4 b = isomer_text_bounds;
+        vec2 span = max(b.zw - b.xy, vec2(1.0));
+        float fit = max(0.05, min(min(size.x * 0.75 / span.x, (size.y - 48.0) / span.y), 1.0) * sizeScale);
+        vec2 p = (pt - size * 0.5) / fit + (b.xy + b.zw) * 0.5;
+        // Irregular cold-press hollows rather than a repeated canvas weave.
+        vec2 paperAxis = vec2(pt.x * 0.8 + pt.y * 0.6, pt.y * 0.8 - pt.x * 0.6);
+        float coarse = noisePoint(paperAxis * 0.68);
+        float fine = noisePoint(pt * 2.15 + vec2(17.0, 5.0));
+        float fibre = noisePoint(paperAxis * vec2(0.16, 1.6));
+        float tooth = 0.62 * coarse + 0.25 * fine + 0.13 * fibre;
+        float cloud = noisePoint(pt / 48.0 + vec2(13.0, 7.0));
+        vec3 paperLin = paper * paper;
+        vec3 sheet = paperLin * (1.0 + paperTooth * (0.1 * (tooth - 0.5) + 0.018 * (cloud - 0.5)));
+        vec3 col = sheet;
+        float d = isomer_text(image, p);
+        if (d < isomer_text_spread - 0.5) {
+            // Pools are half a letter high. Fine noise never drives the body of the wash.
+            float washNoise = noisePoint(p / (span.y * 0.52) + vec2(11.0, 3.0));
+            float broadNoise = noisePoint(p / (span.y * 0.95) + vec2(3.0, 29.0));
+            float pools = 0.78 * washNoise + 0.22 * broadNoise;
+            float wick = noisePoint(p * 0.24 + vec2(9.0, 41.0));
+            float fringe = noisePoint(p * 0.65 + vec2(21.0, 9.0));
+            float u = clamp((p.x - b.x) / span.x, 0.0, 1.0);
+            // The front starts on the distance-field boundary and crosses into each stroke.
+            // Time enters only polynomial arithmetic here, never a hardware transcendental.
+            float arrive = (0.16 + 0.34 * u + 0.16 * pools + max(-d, 0.0) * 0.14) / flowSpeed;
+            float age = t - arrive;
+            float wetFront = smoothstep(0.0, 0.36 / flowSpeed, age);
+            float dried = smoothstep(0.25, dryTime, max(age, 0.0));
+            float edgeArrival = (0.16 + 0.34 * u + 0.16 * pools) / flowSpeed;
+            float edgeAge = max(0.0, t - edgeArrival);
+            float soaked = smoothstep(0.0, 0.8, edgeAge);
+            // Widths use displayed points, so the tide mark survives a small headline.
+            float roughEdge = d * fit + (wick - 0.5) * 0.65;
+            float cover = (1.0 - smoothstep(-0.23, 0.23, roughEdge)) * wetFront;
+            float outer = bleed * (0.4 + 0.85 * wick + 0.35 * fringe) * soaked;
+            float halo = (1.0 - smoothstep(0.0, max(outer, 0.001), max(roughEdge, 0.0)));
+            halo *= smoothstep(-0.18, 0.25, roughEdge) * soaked * 0.65;
+            // Pigment accumulates just inside every boundary as the water evaporates.
+            float ringWidth = edgeWidth * (0.65 + 0.7 * wick);
+            float ring = 1.0 - smoothstep(ringWidth * 0.15, ringWidth, max(-roughEdge, 0.0));
+            ring *= 0.65 + 0.7 * noisePoint(p * 0.085 + vec2(6.0, 17.0));
+            // The same dark paper hollows collect the grains. Even at maximum they add only 14%.
+            float valleys = smoothstep(0.45, 0.74, 1.0 - tooth);
+            float granules = 1.0 + 0.14 * granulation * valleys * paperTooth;
+            // Two local backruns, not an all-over pattern: pale centres with irregular dark rims.
+            vec2 bloomA = (p - vec2(b.x + span.x * 0.058, 36.0)) / vec2(12.0, 9.0);
+            vec2 bloomB = (p - vec2(b.x + span.x * 0.733, 19.0)) / vec2(10.0, 12.0);
+            float bloomD = min(length(bloomA), length(bloomB)) + (wick - 0.5) * 0.36;
+            float backrun = 1.0 - smoothstep(0.45, 0.95, bloomD);
+            float bloomRim = smoothstep(0.65, 0.87, bloomD) * (1.0 - smoothstep(0.95, 1.2, bloomD));
+            float optical = pigmentLoad * ((0.64 + washVariation * 1.45 * (pools - 0.5)) * granules +
+                            0.3 * (1.0 - dried) + edgeRing * 1.35 * ring * (0.08 + 0.92 * dried) +
+                            bloom * dried * (0.24 * bloomRim - 0.28 * backrun));
+            float cooler = clamp(0.12 + 0.76 * u + 0.24 * (broadNoise - 0.5), 0.0, 1.0);
+            vec3 paint = mix(pigment, secondPigment, cooler);
+            vec3 absorb = max(-log(max(paint * paint / max(paperLin, vec3(0.0001)), vec3(0.0001))), vec3(0.0));
+            // Transparent pigment absorbs the paper's light; its tooth remains visible underneath.
+            float density = max(optical, 0.08) * cover + pigmentLoad * 0.28 * halo * (1.0 - cover);
+            col = sheet * exp(-absorb * density);
+        }
+        return vec4(sqrt(clamp(col, vec3(0.0), vec3(1.0))), 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#F3EEE3" }

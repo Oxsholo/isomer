@@ -1,0 +1,3917 @@
+{
+  "_comment": "Site-only notes per catalog effect: presets for the Customize panel, one line per knob for the knobs table, the poster moment when the spec does not name one, and the smallest height its demo.js content was designed for (previews shorter than that scale the demo down instead of cutting it). Anything missing falls back to defaults: no presets beyond Default, an empty note, poster t = 2, 560px. startT: the moment the site's views start from and its stills show, when the spec's poster moment comes after the effect's action has finished (a visitor playing the card would see nothing happen; scripts/sync-effects.mjs). cardKnobs: knobs its catalogue card plays with, over its defaults (Local Sky's drift: its default sky stands still).",
+  "ember": {
+    "posterT": 3.4,
+    "demoMinHeight": 400,
+    "presets": [
+      {
+        "name": "Ember",
+        "knobs": {
+          "accent": "#FF7A3D"
+        }
+      },
+      {
+        "name": "Ice",
+        "knobs": {
+          "accent": "#6FA8FF"
+        }
+      },
+      {
+        "name": "Rose",
+        "knobs": {
+          "accent": "#FF5C7A"
+        }
+      },
+      {
+        "name": "Mono",
+        "knobs": {
+          "accent": "#E9E4DC"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The one colour of the light. Everything else is black.",
+      "intensity": "How bright the light is at the horizon.",
+      "horizon": "Where the horizon sits, as a share of the height from the bottom.",
+      "speed": "How fast the light drifts. Grain always runs at 24 frames a second.",
+      "grain": "Film grain strength. The grain is laid out in physical pixels on both platforms.",
+      "px": "Pointer across, 0 to 1. The horizon leans toward it.",
+      "py": "Pointer up, 0 to 1.",
+      "whiteHot": "How far the brightest light near the horizon burns toward white. 0 keeps the pure accent colour.",
+      "falloff": "How quickly the glow fades going up. Low fills the sky with a tall haze; high keeps it close to the horizon.",
+      "rimLight": "Brightness of the thin bright line along the horizon itself.",
+      "planetSize": "How big the world below is. Small bends the horizon into a tight arc; large flattens it.",
+      "rays": "How many flame streaks rise around the arc. Low gives a few broad plumes, high gives fine streaks."
+    }
+  },
+  "shallows": {
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Pool",
+        "knobs": {
+          "accent": "#8EE8F2",
+          "base": "#03080A"
+        }
+      },
+      {
+        "name": "Lagoon",
+        "knobs": {
+          "accent": "#6CF0C2",
+          "base": "#020907"
+        }
+      },
+      {
+        "name": "Sodium",
+        "knobs": {
+          "accent": "#FFB27A",
+          "base": "#0A0603"
+        }
+      },
+      {
+        "name": "Moon",
+        "knobs": {
+          "accent": "#DCE6F5",
+          "base": "#050608"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The colour of the light on the floor.",
+      "base": "The floor itself, between the lines of light.",
+      "cellSize": "Size of the net, in points. Larger means calmer water.",
+      "focus": "How sharp the lines are. Higher is a brighter, thinner net.",
+      "speed": "How fast the water moves.",
+      "depth": "How far the net slides with tilt, in points.",
+      "tiltX": "Tilt across, -1 to 1. Phone motion or the pointer.",
+      "tiltY": "Tilt up and down, -1 to 1."
+    },
+    "ranges": {
+      "cellSize": [
+        60,
+        320
+      ],
+      "focus": [
+        0,
+        1
+      ],
+      "speed": [
+        0,
+        1
+      ],
+      "depth": [
+        0,
+        120
+      ]
+    }
+  },
+  "komorebi": {
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Morning",
+        "knobs": {
+          "paper": "#F3EBDD",
+          "shadow": "#C6B7A5",
+          "warmth": 0.6
+        }
+      },
+      {
+        "name": "Cool paper",
+        "knobs": {
+          "paper": "#ECEEEC",
+          "shadow": "#B4BCC0",
+          "warmth": 0.2
+        }
+      },
+      {
+        "name": "Late sun",
+        "knobs": {
+          "paper": "#F6E3C8",
+          "shadow": "#C9A882",
+          "warmth": 0.95
+        }
+      },
+      {
+        "name": "Moonlight",
+        "knobs": {
+          "paper": "#3B4048",
+          "shadow": "#1B1E23",
+          "warmth": 0
+        }
+      }
+    ],
+    "knobNotes": {
+      "paper": "The sunlit paper.",
+      "shadow": "The colour of the shade. Keep it cooler than the paper, as skylight fills it.",
+      "warmth": "How warm the sunlight is, 0 to 1.",
+      "leafDensity": "How much of the sun the canopy blocks.",
+      "swaySpeed": "How fast the leaves move. 0 holds every pixel still.",
+      "softness": "How soft the leaf edges are.",
+      "px": "Nudges the sun across, -1 to 1. The pointer drives it.",
+      "py": "Nudges the sun up and down, -1 to 1."
+    }
+  },
+  "lantern": {
+    "demoMinHeight": 620,
+    "posterT": 3.4,
+    "presets": [
+      {
+        "name": "Candlelight",
+        "knobs": {
+          "accent": "#FF7A3D",
+          "paper": "#D6BFA0"
+        }
+      },
+      {
+        "name": "Moon lantern",
+        "knobs": {
+          "accent": "#659DFF",
+          "paper": "#C7CFD5"
+        }
+      },
+      {
+        "name": "Charcoal paper",
+        "knobs": {
+          "paper": "#473E34",
+          "ribs": 5
+        }
+      },
+      {
+        "name": "Quiet evening",
+        "knobs": {
+          "flicker": 0,
+          "ribs": 3
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The candle flame shining through the paper.",
+      "paper": "The paper itself, including its unlit folds.",
+      "flicker": "How far the flame drifts and breathes. Zero holds the light still.",
+      "ribs": "The number of vertical ribs supporting the folded paper.",
+      "grain": "The long pulp fibres and fine grain in the paper.",
+      "paperGlow": "How much the lit paper keeps its own colour instead of the flame's.",
+      "falloff": "How quickly the glow fades away from the flame.",
+      "ambient": "How much room light falls on the paper away from the candle.",
+      "flameHeight": "Where the candle sits inside the lantern, from low to above the middle.",
+      "foldDepth": "How deeply the paper folds between the ribs. Zero is a flat sheet.",
+      "speed": "How fast the flame moves. Zero freezes it."
+    }
+  },
+  "mercury": {
+    "demoMinHeight": 480,
+    "posterT": 2.5,
+    "presets": [
+      {
+        "name": "Chrome",
+        "knobs": {
+          "accent": "#FF7A3D"
+        }
+      },
+      {
+        "name": "Cold reflection",
+        "knobs": {
+          "accent": "#659DFF"
+        }
+      },
+      {
+        "name": "Deep channel",
+        "knobs": {
+          "trackHeight": 48,
+          "split": 1
+        }
+      },
+      {
+        "name": "Unbroken",
+        "knobs": {
+          "split": 0
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The one coloured light reflected in the advancing meniscus.",
+      "trackHeight": "The track and bead height, in points.",
+      "weight": "Higher values soften the progress spring. Mass stays one.",
+      "split": "How readily a leading drop separates while progress changes quickly.",
+      "grain": "Fine static grain in the chrome reflection.",
+      "progress": "The target fill, from zero to one. Changing it restarts the live spring.",
+      "fromProgress": "The fill where the progress spring starts. Live updates carry the current fill.",
+      "windowTint": "Colour of the long window reflected across the chrome. White is neutral daylight.",
+      "trackTone": "How light the empty groove is, from near black to a pale grey for light screens.",
+      "lampStrength": "Brightness of the coloured lamp in the reflection. Zero leaves plain grey chrome.",
+      "windowHeight": "Moves the white window reflection up or down the bar."
+    },
+    "startT": 0
+  },
+  "embers": {
+    "demoMinHeight": 640,
+    "posterT": 0.65,
+    "presets": [
+      {
+        "name": "Candle embers",
+        "knobs": {
+          "accent": "#FF7A3D"
+        }
+      },
+      {
+        "name": "Cold sparks",
+        "knobs": {
+          "accent": "#659DFF"
+        }
+      },
+      {
+        "name": "Updraft",
+        "knobs": {
+          "lift": 2.2,
+          "life": 3.5
+        }
+      },
+      {
+        "name": "Quick favourite",
+        "knobs": {
+          "life": 1.0,
+          "count": 40
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The glowing ember colour. Fresh cores start hotter, then cool into this tint.",
+      "count": "How many different embers rise from the icon. Zero switches the cloud off.",
+      "lift": "The strength of the updraft. Higher carries the cloud further.",
+      "life": "The longest ember life, in seconds. The demo stops half a second later.",
+      "grain": "Fine surface grain on each glowing ember.",
+      "px": "The host icon centre across the view, from zero to one.",
+      "py": "The host icon centre up the view, from zero to one.",
+      "heat": "How white-hot fresh embers burn before they cool into the ember colour. Zero keeps them the pure accent.",
+      "halo": "The soft glow around each ember, from crisp sparks to blooming coals.",
+      "spread": "How wide the cloud fans out as it rises, from a tight column to a wide burst.",
+      "eddies": "How much the air wobbles each ember off its path. Zero gives smooth arcs."
+    }
+  },
+  "glasscast": {
+    "demoMinHeight": 720
+  },
+  "tideline": {
+    "posterT": 5,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Night sand",
+        "knobs": {
+          "accent": "#F2E6D6"
+        }
+      },
+      {
+        "name": "Moon tide",
+        "knobs": {
+          "accent": "#BDD5E8"
+        }
+      },
+      {
+        "name": "Pale sand",
+        "knobs": {
+          "accent": "#334C5A"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The foam colour. A dark ink tint selects pale sand for light surfaces.",
+      "period": "Seconds per wave. The breathing timer follows the same cadence.",
+      "reach": "The highest reach, measured from the bottom as a share of the view.",
+      "dry": "Seconds for an old wet line to fade into the sand.",
+      "grain": "Fine sand texture in view points.",
+      "lightPosition": "Where the low light falls across the beach. Its reflection on the water and wet sand follows it.",
+      "sparkle": "How much the ripples glitter in the path of the light. Zero is a calm, matte wash.",
+      "waveVariety": "How different each wave's reach is. Zero sends every wave to the same line.",
+      "rippleSpeed": "How fast the small ripples on the water move, separate from the wave period. Zero freezes them.",
+      "tideLines": "How dark the lines left by old waves are. Zero leaves only the damp patches.",
+      "sandRidges": "Ripple marks pressed into the sand. One is the faint default; higher carves clear ridges."
+    }
+  },
+  "velvet": {
+    "posterT": 0,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Oxblood",
+        "knobs": {
+          "accent": "#541B32"
+        }
+      },
+      {
+        "name": "Midnight",
+        "knobs": {
+          "accent": "#172B52"
+        }
+      },
+      {
+        "name": "Pale rose",
+        "knobs": {
+          "accent": "#E9C7D1",
+          "sheen": 0.6
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The velvet colour. Pale rose makes a light fabric.",
+      "pile": "Size of the fine pile cells, in points. Larger makes a coarser nap.",
+      "sheen": "How strongly the brushed pile catches the light.",
+      "relax": "Seconds for the flipped pile to fade to about a third of its initial strength.",
+      "grain": "Fine, still grain in the fabric.",
+      "px": "Last brush position across the view, 0 to 1.",
+      "py": "Last brush position up the view, 0 to 1.",
+      "moveT": "Seconds since the pointer last moved. The host supplies this age.",
+      "cardX": "Card left edge in points.",
+      "cardY": "Card top edge in points, measured down from the top.",
+      "cardW": "Card width in points.",
+      "cardH": "Card height in points.",
+      "cornerRadius": "Card corner radius in points."
+    }
+  },
+  "frost": {
+    "posterT": 14,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Cold glass",
+        "knobs": {
+          "accent": "#9FD8FF"
+        }
+      },
+      {
+        "name": "First frost",
+        "knobs": {
+          "coverage": 0.4,
+          "branchiness": 0.45
+        }
+      },
+      {
+        "name": "Pale window",
+        "knobs": {
+          "accent": "#E5E9EC"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The cold light. A pale neutral gives grey glass with darker crystals.",
+      "coverage": "Final share of the window covered, before the irregular crystal edges.",
+      "branchiness": "How far the fern needles branch and the growth front breaks up.",
+      "growth": "Seconds to finish growing. Replay starts again from clear glass.",
+      "grain": "Fine, still grain on the glass. The finished frame stays still.",
+      "frostWhite": "How white the frost reads against the light's colour. Low is strongly tinted.",
+      "glassTone": "How light the bare glass is between the crystals, from a black night window to dusky grey.",
+      "crystalGlow": "How brightly the grown crystals catch the light.",
+      "ragged": "How ragged the edge of the frost is, from a smooth band to deep inlets and islands.",
+      "boughLength": "How far the big stems reach in from the window frame.",
+      "pioneers": "How many stray young crystals sparkle ahead of the frost's edge. Zero is a clean edge.",
+      "mist": "A soft, cloudy mist in the bare glass. Zero is clear glass."
+    },
+    "startT": 4
+  },
+  "stormglass": {
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Glass green",
+        "knobs": {
+          "accent": "#3FA37C",
+          "pressure": 0.3
+        }
+      },
+      {
+        "name": "Storm coming",
+        "knobs": {
+          "pressure": 0.08
+        }
+      },
+      {
+        "name": "Daylight",
+        "knobs": {
+          "accent": "#E8ECEE"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The liquid where the backlight comes through. A pale neutral gives pale liquid with grey-blue crystals.",
+      "pressure": "Air pressure, 0 to 1. Falling pressure grows the crystals; rising pressure settles them.",
+      "feather": "How finely the crystals branch, from bare stems to full feathers.",
+      "drift": "How fast loose crystals ride the convection in the liquid. 0 holds them still.",
+      "grain": "Fine film grain, 24 frames a second.",
+      "crystalWhite": "How white the crystals glow. Low lets them take the liquid's colour.",
+      "backlight": "How strong the lamp behind the tube is.",
+      "lampHeight": "How high the lamp sits behind the glass. Low lights the bed, high lights the hanging crystals.",
+      "exposure": "Overall exposure. Low is a dim, moody glass; high glows.",
+      "bedHeight": "How deep the settled crystal bed is before the storm builds it up.",
+      "hangLength": "How far the crystals hanging from the surface reach down. Zero removes them.",
+      "sway": "How far loose crystals swing side to side as they rise and fall. Zero moves them in straight lines."
+    }
+  },
+  "filament": {
+    "posterT": 0.25,
+    "demoMinHeight": 400,
+    "presets": [
+      {
+        "name": "Tungsten",
+        "knobs": {
+          "accent": "#F2E6D6"
+        }
+      },
+      {
+        "name": "Soft glow",
+        "knobs": {
+          "accent": "#F2E6D6",
+          "warmup": 0.8,
+          "bloom": 0.4
+        }
+      },
+      {
+        "name": "Warm lamp",
+        "knobs": {
+          "accent": "#F4D8AD",
+          "bloom": 0.75
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The full-heat glow tint. Lower temperatures keep their red and orange spectrum.",
+      "warmup": "Seconds to heat up or cool down, independent of the thumb spring.",
+      "weight": "Heavier divides the travel stiffness, keeping damping fixed.",
+      "bloom": "How much the hot wire lights the bulb and the dark track.",
+      "grain": "Fine material texture in view points.",
+      "on": "Target switch state, 0 off or 1 on. A press restarts the clock.",
+      "wireHeat": "How hot the wire runs when fully on, from a dim orange to a bright white.",
+      "trackShade": "How light the switch's track is. Higher turns the near-black track grey.",
+      "glassSheen": "How bright the reflection and glint are on the bulb's glass. Zero is matte.",
+      "damping": "How much the thumb bounces as it lands. One settles with no bounce."
+    }
+  },
+  "level": {
+    "posterT": 0,
+    "demoMinHeight": 440,
+    "presets": [
+      {
+        "name": "Water",
+        "knobs": {
+          "accent": "#5BB8FF",
+          "fill": 0.72
+        }
+      },
+      {
+        "name": "Ink blue",
+        "knobs": {
+          "accent": "#246A91",
+          "fill": 0.72
+        }
+      },
+      {
+        "name": "Heavy water",
+        "knobs": {
+          "accent": "#5BB8FF",
+          "weight": 2.5,
+          "slosh": 0.8
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The liquid colour. The meniscus and glass highlight derive from it.",
+      "fill": "The amount of liquid inside the line, 0 empty to 1 full.",
+      "weight": "Heavier water takes longer to settle after a change of tilt.",
+      "slosh": "How much the surface rocks after the last tilt change.",
+      "grain": "Fine glass and liquid texture in view points.",
+      "tiltX": "Across tilt, -1 to 1 over thirty degrees. The surface counters it.",
+      "tiltY": "Forward tilt, -1 to 1. Moves the glass highlight and the small surface wave.",
+      "moveT": "Seconds since tilt changed. The demo feeds this; installed hosts must feed it for slosh."
+    }
+  },
+  "parallax": {
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Night city",
+        "knobs": {
+          "accent": "#FF7A3D"
+        }
+      },
+      {
+        "name": "Harbour",
+        "knobs": {
+          "accent": "#4FB3FF",
+          "depth": 0.8
+        }
+      },
+      {
+        "name": "Paper cut",
+        "knobs": {
+          "accent": "#E6EAEE"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The lights behind the page. A pale neutral gives white paper cut onto a cool field.",
+      "depth": "How far behind the paper the lights sit, so how far tilt slides them.",
+      "drift": "How fast the lights drift past. 0 holds them still.",
+      "bevel": "Paper thickness: the width of the lit edge inside each letter.",
+      "grain": "Fine film grain over the lights, 24 frames a second.",
+      "tiltX": "Right edge tipping away, -1 to 1 over thirty degrees. Fed by tilt or the pointer.",
+      "tiltY": "Top edge tipping away, -1 to 1. Fed by tilt or the pointer.",
+      "burnLevel": "How bright a light must be before its centre burns toward white. Lower whitens more lights.",
+      "exposure": "Overall exposure of the night lights behind the letters.",
+      "horizonGlow": "How strong the low city haze is along the bottom of the letters.",
+      "farLights": "How bright the distant, nearly sharp city points are. 0 leaves only the big soft bokeh.",
+      "bokehSize": "Largest size of the soft bokeh discs drifting behind the letters."
+    }
+  },
+  "aurora": {
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Boreal",
+        "knobs": {
+          "accent": "#7CF2B4"
+        }
+      },
+      {
+        "name": "Glacier",
+        "knobs": {
+          "accent": "#8FC8FF"
+        }
+      },
+      {
+        "name": "Violet",
+        "knobs": {
+          "accent": "#B79CFF"
+        }
+      },
+      {
+        "name": "Ink",
+        "knobs": {
+          "accent": "#17503C"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The colour of the curtains. Each hem is the same colour turned 40 degrees round the wheel. A dark accent turns the sky pale and draws the curtains in ink, the light treatment.",
+      "curtains": "How many curtains hang, 2 to 5. A fraction fades the next one in.",
+      "height": "How tall the rays stand above each hem.",
+      "speed": "How fast the curtains drift. Grain always runs at 24 frames a second.",
+      "grain": "Film grain strength. The grain is laid out in physical pixels on both platforms.",
+      "hemTint": "How strongly the lower hems take the second colour. Zero keeps each curtain one colour.",
+      "intensity": "How brightly the curtains burn against the night, from a faint display to a storm overhead.",
+      "skyGlow": "A breath of the accent along the horizon. Zero leaves a pure black sky.",
+      "haze": "How much light fills the gaps between rays. Low is crisp rays, high a smooth glowing veil.",
+      "foldDepth": "How deeply each hem folds across the sky. Zero is a nearly straight band.",
+      "hemHeight": "How high the curtains hang in the view. Low sits them near the horizon.",
+      "rayShimmer": "How fast the rays flicker against the slow drift of the curtains. Zero holds them steady."
+    }
+  },
+  "silk": {
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Lamp",
+        "knobs": {
+          "light": "#FFBE82"
+        }
+      },
+      {
+        "name": "Brass",
+        "knobs": {
+          "light": "#E8C27A"
+        }
+      },
+      {
+        "name": "Rose",
+        "knobs": {
+          "light": "#FFB1A0"
+        }
+      },
+      {
+        "name": "Window",
+        "knobs": {
+          "light": "#BDD3F2"
+        }
+      }
+    ],
+    "knobNotes": {
+      "light": "The colour of the one light. A cool, bluish light, like a window, turns the black silk ivory.",
+      "sheen": "How much light the folds throw back. Higher is brighter and broader.",
+      "foldSize": "How broad the folds are. Larger means fewer, wider folds.",
+      "speed": "How fast the folds breathe. Grain always runs at 24 frames a second.",
+      "grain": "Film grain strength. The grain is laid out in physical pixels on both platforms.",
+      "px": "Lamp across, 0 to 1. The pointer moves it, slowly.",
+      "py": "Lamp up, 0 to 1.",
+      "highlightWhite": "How far the satin highlights run toward white. Zero keeps them the colour of the lamp.",
+      "lampHeight": "How high the lamp stands over the sheet. Low rakes across the folds; high lights them evenly.",
+      "foldDepth": "How deep the folds are, from a sheet laid nearly flat to deep folds with dark valleys.",
+      "bend": "How much the folds curve and fan out. Low runs them nearly parallel, like pressed satin.",
+      "breathing": "How strongly the folds swell and settle as if breathed on. Zero keeps their depth steady."
+    }
+  },
+  "orb": {
+    "demoMinHeight": 600,
+    "presets": [
+      {
+        "name": "Amber",
+        "knobs": {
+          "accent": "#FFA45C"
+        }
+      },
+      {
+        "name": "Glacier",
+        "knobs": {
+          "accent": "#7FB6FF"
+        }
+      },
+      {
+        "name": "Jade",
+        "knobs": {
+          "accent": "#6FD9B0"
+        }
+      },
+      {
+        "name": "Rose",
+        "knobs": {
+          "accent": "#FF8FA8"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The colour of the rim light and the smoke inside. A cool accent reads well on a light screen.",
+      "orbSize": "Diameter of the sphere, in points.",
+      "swirl": "How much smoke moves inside the glass. 0 is clear glass.",
+      "breath": "How much the sphere swells and settles while it listens. 0 holds it still.",
+      "grain": "Film grain strength. The grain is laid out in physical pixels on both platforms.",
+      "px": "Rim light across, 0 to 1. The pointer drives it.",
+      "py": "Rim light up, 0 to 1.",
+      "rimWhite": "How far the rim light is washed toward white. 0 keeps it the pure accent.",
+      "lightHeight": "How high the light sits above the glass. Low pushes the highlight to the edge, high pulls it inward.",
+      "poolGlow": "How much of the rim light the dark glass floor reflects under the sphere.",
+      "smokeScale": "Size of the smoke wisps. Low is a few broad clouds, high is many fine curls.",
+      "smokeSpeed": "How fast the smoke turns inside the glass. 0 freezes it."
+    }
+  },
+  "beams": {
+    "posterT": 4,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Stage",
+        "knobs": {
+          "accent": "#FF7A3D"
+        }
+      },
+      {
+        "name": "Two lights",
+        "knobs": {
+          "count": 2,
+          "haze": 0.45
+        }
+      },
+      {
+        "name": "Daylight",
+        "knobs": {
+          "accent": "#C4D9ED",
+          "haze": 0.8
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The one light colour. Pale cool blue selects daylight through a pale room.",
+      "count": "Number of overhead lights, 2 to 5. A fraction fades the next light in.",
+      "haze": "How much light the air scatters and how quickly the shafts fall off.",
+      "dust": "The amount of fine dust catching the light as it rises.",
+      "speed": "How slowly the lights cross and the dust rises. Zero holds every pixel still.",
+      "whiteness": "How far the shafts bleach from the light colour toward warm white.",
+      "falloff": "How quickly the shafts fade on the way down, even in clear air.",
+      "glow": "The soft glow around each shaft. Zero leaves only hard-edged beams.",
+      "cone": "How wide each cone of light opens as it falls.",
+      "splay": "How far the lights lean out from vertical.",
+      "swing": "How far each light sweeps back and forth as it moves. Zero holds them still at their lean.",
+      "billow": "How patchy and cloudy the haze looks inside the light."
+    }
+  },
+  "ripples": {
+    "posterT": 4,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Night rain",
+        "knobs": {
+          "accent": "#FFB27A"
+        }
+      },
+      {
+        "name": "Downpour",
+        "knobs": {
+          "rate": 4,
+          "spread": 1.5
+        }
+      },
+      {
+        "name": "Pale water",
+        "knobs": {
+          "accent": "#334C5A"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The one reflected light. A dark tint selects pale water with darker rings.",
+      "rate": "Drops per second. Zero stops the rain; pointer drops still work.",
+      "spread": "How far each wave travels. Older fronts move faster and farther apart.",
+      "fade": "Seconds for a wave to fade to about a third of its strength.",
+      "grain": "Fine, still grain on the water.",
+      "px": "Last drop position across the view, 0 to 1.",
+      "py": "Last drop position up the view, 0 to 1.",
+      "moveT": "Seconds since the pointer last moved. The host supplies this age, just as in Velvet."
+    }
+  },
+  "halftone": {
+    "posterT": 4,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Newsprint",
+        "knobs": {
+          "ink": "#292723"
+        }
+      },
+      {
+        "name": "Large screen",
+        "knobs": {
+          "dotSize": 12,
+          "angle": 15
+        }
+      },
+      {
+        "name": "Black card",
+        "knobs": {
+          "ink": "#EAE2D2"
+        }
+      }
+    ],
+    "knobNotes": {
+      "ink": "One ink on warm paper. A pale ink selects black card with cream dots.",
+      "dotSize": "Screen spacing in points. Larger gives larger dots and a coarser print.",
+      "angle": "The print screen angle in degrees. Default is fifteen degrees.",
+      "contrast": "How far the moving light pushes dots from fine pinpoints into joined ink.",
+      "grain": "Paper fibre and the dry, uneven tooth of the ink. The paper stays still.",
+      "px": "The soft light across the page, 0 to 1.",
+      "py": "The soft light up the page, 0 to 1.",
+      "showThrough": "How much paper shows through the ink. Higher gives a thin, faded print.",
+      "focus": "How tightly the light is focused, from a broad wash to a small spotlight.",
+      "tone": "How much ink the page carries away from the light.",
+      "speed": "How fast the light drifts across the page. Zero holds it still.",
+      "crispness": "How crisp the dot edges are. Low lets the ink bleed into soft blots."
+    }
+  },
+  "nightwater": {
+    "posterT": 4,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Night tide",
+        "knobs": {
+          "accent": "#4FE3C1"
+        }
+      },
+      {
+        "name": "Open water",
+        "knobs": {
+          "swell": 1.2,
+          "glow": 1.1,
+          "speed": 0.25
+        }
+      },
+      {
+        "name": "Pale sea",
+        "knobs": {
+          "accent": "#173B4B",
+          "glow": 1.1
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The living light. A dark ink-blue accent gives a pale sea.",
+      "swell": "Height of the long swells and the depth of their shoulders.",
+      "glow": "Light released along moving crests and around a touch.",
+      "speed": "How slowly the sea moves. Zero holds the swells still.",
+      "grain": "Fine, still grain on the water.",
+      "px": "Last stir position across the view, 0 to 1.",
+      "py": "Last stir position up the view, 0 to 1.",
+      "moveT": "Seconds since the pointer last moved. The host supplies this age, as in Velvet."
+    }
+  },
+  "smoke": {
+    "posterT": 1,
+    "demoMinHeight": 600,
+    "presets": [
+      {
+        "name": "Cedar",
+        "knobs": {
+          "accent": "#F1E4D0"
+        }
+      },
+      {
+        "name": "Sandalwood",
+        "knobs": {
+          "accent": "#FFC98E",
+          "drift": 0.75
+        }
+      },
+      {
+        "name": "Moonlit",
+        "knobs": {
+          "accent": "#BCD6F2",
+          "thickness": 1.4
+        }
+      },
+      {
+        "name": "Paper",
+        "knobs": {
+          "accent": "#55555B"
+        }
+      },
+      {
+        "name": "Still air",
+        "knobs": {
+          "drift": 0.2,
+          "rise": 0.3
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The colour of the lit side of the smoke. A dark grey accent turns the black to pale paper and the thread to grey smoke, the light treatment.",
+      "drift": "How far the thread wanders and curls. 0 is a ruled line, 1 folds over itself high up.",
+      "thickness": "How wide the thread is at the tip. It widens and thins as it climbs.",
+      "rise": "How fast the smoke climbs. The curls travel up the screen at this pace.",
+      "grain": "Film grain strength. The grain is laid out in physical pixels on both platforms.",
+      "px": "The pointer's side of the view, 0 to 1. A breath from that side leans the upper thread away from it; 0.5 is no breath.",
+      "smokeBright": "How bright the smoke stands against the black. No effect on the paper look.",
+      "selfShadow": "How deep the shaded side of the thread goes. 0 lights it evenly.",
+      "spread": "How fast the thread widens and thins as it climbs.",
+      "curlDetail": "Size of the folds. Low gives a few big lazy curls, high many small tight ones.",
+      "churn": "How fast the folds churn on their own as the smoke climbs.",
+      "clumping": "How much the smoke gathers into denser clumps. 0 is an even veil."
+    }
+  },
+  "prism": {
+    "posterT": 4,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Afternoon",
+        "knobs": {
+          "accent": "#E8BA83"
+        }
+      },
+      {
+        "name": "Sea glass",
+        "knobs": {
+          "accent": "#76BCCB",
+          "width": 0.9,
+          "spread": 0.8
+        }
+      },
+      {
+        "name": "Pale plaster",
+        "knobs": {
+          "accent": "#593A20",
+          "spread": 1,
+          "width": 0.85
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The light colour. Its nearby warm and cool hues make the spectrum; a dark accent gives pale plaster.",
+      "width": "Thickness of the projected patch on the wall.",
+      "spread": "How far the nearby colours fan apart across the patch.",
+      "speed": "How slowly the light drifts. Zero holds the light at rest.",
+      "grain": "Fine plaster texture and still wall grain.",
+      "px": "Light source across the view, 0 to 1.",
+      "py": "Light source up the view, 0 to 1.",
+      "spectrum": "How many colours the band runs through. Zero is a single tint of the light colour.",
+      "wallTone": "How lit the plaster wall is around the light. Zero is a black wall.",
+      "fade": "How much the light dims across the band, from the bright edge to the cool far side.",
+      "reflection": "The faint second wedge of light reflected inside the glass.",
+      "slant": "The angle the light falls across the wall."
+    }
+  },
+  "inkdrop": {
+    "posterT": 2.5,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Blue-black",
+        "knobs": {
+          "accent": "#172D43"
+        }
+      },
+      {
+        "name": "Slow bloom",
+        "knobs": {
+          "period": 8,
+          "bloom": 1.15,
+          "fade": 0.7
+        }
+      },
+      {
+        "name": "Pale ink",
+        "knobs": {
+          "accent": "#9DB8C4",
+          "bloom": 1
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "Ink colour. Deep blue-black suits a pale host; pale ink suits a dark host.",
+      "period": "Seconds for one drop, bloom and fade. The cycle repeats without history.",
+      "bloom": "Size of the expanding ink cloud and its trailing branches.",
+      "fade": "How quickly the cloud thins. Higher fades earlier in the cycle.",
+      "grain": "Fine texture inside the ink. Everything outside it stays transparent.",
+      "concentration": "How strong the ink is. Low values give a pale, see-through wash; high values give opaque ink.",
+      "spread": "How far the lobes fan out sideways, from one narrow plume to a wide branching cloud.",
+      "rim": "The dark rolled ring inside each lobe. Zero gives soft, flat lobes.",
+      "tendrils": "Strength of the thin tails that hang below each lobe. Zero removes them.",
+      "current": "A sideways current in the water. The cloud drifts left or right as it ages; the drop still lands in the middle.",
+      "turbulence": "How much the cloud's edges billow and tear as it grows."
+    }
+  },
+  "terrazzo": {
+    "posterT": 2,
+    "demoMinHeight": 700,
+    "presets": [
+      {
+        "name": "Warm aggregate",
+        "knobs": {
+          "accent": "#BC9278"
+        }
+      },
+      {
+        "name": "Jade stone",
+        "knobs": {
+          "accent": "#739C8E"
+        }
+      },
+      {
+        "name": "Large chips",
+        "knobs": {
+          "chipSize": 80,
+          "density": 0.94
+        }
+      },
+      {
+        "name": "Pale binder",
+        "knobs": {
+          "accent": "#E6DFD2"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The stone colour, mixed with white and black chips. A pale neutral selects a pale binder with darker stone.",
+      "chipSize": "Spacing of the larger stone chips, in points. The smaller aggregate scales with it.",
+      "density": "How much aggregate is exposed in the binder. Higher adds chips and closes the gaps.",
+      "sheen": "Strength of the soft window reflection in the polished clear coat.",
+      "grain": "Fine, still texture on the sealed stone.",
+      "tiltX": "Across tilt, -1 to 1 over thirty degrees. Moves the reflection across the surface.",
+      "tiltY": "Forward tilt, -1 to 1. Moves and softens the same reflection.",
+      "chipShade": "How dark the darkest stone chips are. One makes every coloured chip the same shade.",
+      "binderTone": "How light the binder between the chips is, from black to grey cement.",
+      "ambient": "How much room light falls on the floor outside the reflection.",
+      "largeChips": "How many large stones sit among the small aggregate.",
+      "drift": "How far the window reflection wanders on its own when the device is still."
+    }
+  },
+  "lacquer": {
+    "demoMinHeight": 520,
+    "presets": [
+      {
+        "name": "Gold on black",
+        "knobs": {
+          "accent": "#E3B866"
+        }
+      },
+      {
+        "name": "Silver",
+        "knobs": {
+          "accent": "#D6DAE4"
+        }
+      },
+      {
+        "name": "Cinnabar",
+        "knobs": {
+          "lacquerColor": "#7A1E10"
+        }
+      },
+      {
+        "name": "Satin",
+        "knobs": {
+          "reflection": 0.2,
+          "sheen": 0.85,
+          "depth": 0.3
+        }
+      },
+      {
+        "name": "Mirror coat",
+        "knobs": {
+          "reflection": 0.9,
+          "sheen": 0.7,
+          "windowSize": 1.2
+        }
+      },
+      {
+        "name": "Heavy powder",
+        "knobs": {
+          "density": 0.95,
+          "grain": 0.8
+        }
+      }
+    ],
+    "coreKnobs": [
+      "accent",
+      "lacquerColor",
+      "reflection",
+      "density"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "accent",
+        "lacquerColor"
+      ],
+      "Light": [
+        "reflection",
+        "sheen",
+        "windowSize"
+      ],
+      "Shape": [
+        "density",
+        "fleckSize"
+      ],
+      "Texture": [
+        "depth",
+        "grain"
+      ],
+      "Interaction": [
+        "tiltDepth"
+      ]
+    },
+    "knobNotes": {
+      "accent": "The gold of the flecks. Silver, copper or any metal; the lacquer under it stays its own colour.",
+      "lacquerColor": "The lacquer itself. Black with a faint warm cast by default; a deep red is cinnabar, and the gold stays visible on it.",
+      "reflection": "How strongly the clear coat mirrors the window. Never opaque: the lacquer and the gold show through it, and the flecks under it catch it brighter.",
+      "sheen": "The faint broad glow over the whole surface and the thin bright line along the top edge. Zero is dead black.",
+      "windowSize": "The size of the reflected window. The default is a third of the card's width.",
+      "density": "How much gold is laid. It gathers in drifts, as hand-sprinkled powder does.",
+      "fleckSize": "The size of the gold flecks. The number per area stays the same, so bigger flecks are as many, just larger.",
+      "depth": "How far under the surface the gold lies. Deeper gold slides further as the card turns, and sits softer and dimmer.",
+      "grain": "Fine gold dust between the flecks, still.",
+      "tiltDepth": "How far the light, the window and the sliding gold travel for the same tilt or pointer move. Zero holds the light still.",
+      "tiltX": "Across tilt, -1 to 1 over thirty degrees. The light and the window move right as it rises.",
+      "tiltY": "Forward tilt, -1 to 1. The light and the window move up as it rises."
+    }
+  },
+  "grainient": {
+    "posterT": 4,
+    "demoMinHeight": 700,
+    "presets": [
+      {
+        "name": "Pushed film",
+        "knobs": {
+          "accent": "#CF8B66"
+        }
+      },
+      {
+        "name": "Blue hour",
+        "knobs": {
+          "accent": "#6F92B0"
+        }
+      },
+      {
+        "name": "Warm paper",
+        "knobs": {
+          "accent": "#E9DDC5",
+          "grain": 0.5
+        }
+      },
+      {
+        "name": "Fine stock",
+        "knobs": {
+          "grain": 0.25,
+          "warmth": 0.3
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "One film colour. The lower tone turns its hue by 25 degrees and darkens it. A pale accent selects paper.",
+      "grain": "Coarse emulsion with a little sparkle at 12 frames per second. Zero removes all grain.",
+      "drift": "How slowly the two-tone boundary moves. Zero holds the colour wash still; film grain still sparkles.",
+      "vignette": "How much the frame darkens toward the edges. Zero opens the whole frame.",
+      "warmth": "The stock temperature, from a cooler neutral to warm amber grain.",
+      "darkTone": "How bright the dark lower tone is, from near-black to a rich mid tone.",
+      "lightTone": "How bright the upper tone is, from a dim frame to a bright, open one.",
+      "slant": "How much the line between the two tones slants across the frame.",
+      "clearCentre": "How big the clear middle of the frame is before the vignette darkens it.",
+      "swing": "How far the boundary between the tones travels as it drifts. Zero holds it still in the middle.",
+      "grainSize": "The size of the coarse grain, in whole pixels. One is fine stock; four is heavily pushed film.",
+      "twinkle": "How much of the grain sparkles and moves. Zero is a still grain."
+    }
+  },
+  "compass": {
+    "posterT": 3,
+    "demoMinHeight": 800,
+    "presets": [
+      {
+        "name": "Trail red",
+        "knobs": {
+          "accent": "#C94B40"
+        }
+      },
+      {
+        "name": "Brass",
+        "knobs": {
+          "accent": "#CBA25D"
+        }
+      },
+      {
+        "name": "Pocket compass",
+        "knobs": {
+          "diameter": 160,
+          "ticks": 0.5
+        }
+      },
+      {
+        "name": "Survey dial",
+        "knobs": {
+          "diameter": 280,
+          "ticks": 2,
+          "weight": 2.4
+        }
+      },
+      {
+        "name": "Pale dial",
+        "knobs": {
+          "accent": "#702C2A"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The red tip. Brass and blue change only that one accent; a dark tint selects a pale dial.",
+      "diameter": "Dial diameter in points. It shrinks to fit a smaller host, with transparent space around it.",
+      "weight": "Needle inertia. A larger weight lowers spring stiffness and takes longer to settle. Mass stays one.",
+      "ticks": "Mark density. One gives ten-degree ticks; two gives five-degree ticks. The four cardinal marks stay bold.",
+      "grain": "Fine, still texture on the dial beneath the glass.",
+      "heading": "Target angle in radians, clockwise from north. Hosts feed new headings for tilt or point-to-north; the generated press event toggles 0 and 1.",
+      "fromHeading": "Where the needle starts. live.event carries its current angle here when a new heading interrupts the spring.",
+      "lightAngle": "Where the room's window sits around the dial, in degrees clockwise. The bezel shine, needle bevel, pivot highlight, shadow and glass reflection all turn with it.",
+      "glare": "Strength of the window reflected in the cover glass. Zero removes it.",
+      "needleWidth": "How broad the needle is at the pivot, as a share of the dial. Its shadow follows.",
+      "damping": "How much the needle overshoots its new heading. Low values swing past several times; high values settle almost at once."
+    },
+    "startT": 0
+  },
+  "chalk": {
+    "posterT": 5.5,
+    "demoMinHeight": 480,
+    "presets": [
+      {
+        "name": "Chalk",
+        "knobs": {
+          "accent": "#F1EEE4"
+        }
+      },
+      {
+        "name": "Yellow chalk",
+        "knobs": {
+          "accent": "#F3D98A"
+        }
+      },
+      {
+        "name": "Fresh stick",
+        "knobs": {
+          "broken": 0.2,
+          "dust": 0.9
+        }
+      },
+      {
+        "name": "Slow hand",
+        "knobs": {
+          "write": 4
+        }
+      },
+      {
+        "name": "Whiteboard",
+        "knobs": {
+          "accent": "#25324A",
+          "broken": 0.3,
+          "dust": 0.2
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The chalk. A warm off-white by default. A dark accent turns the slate to a whiteboard and the chalk to dark pigment, the light treatment.",
+      "write": "Seconds for the stick to cross the line, left to right. The clock stops 1.5 seconds after the longest setting.",
+      "dust": "How much dust falls from the stick as it works. 0 is a clean stick.",
+      "broken": "How broken the stroke is. 0 is a solid, even line; 1 is a soft stick on rough slate, with pits and ragged edges.",
+      "grain": "The slate's own tooth and the faint ghosts of old chalk, still.",
+      "slateTone": "How light the slate is, from near black to a worn grey-green. No effect on the whiteboard look.",
+      "chalkCover": "How solidly the chalk covers the board. Low is a thin, ghostly line.",
+      "chalkWidth": "How fat the stick is. 0 traces the typeface, high is a bold, blunt stick.",
+      "shake": "How unsteady the hand is. 0 writes a perfect outline, high wanders.",
+      "ghosts": "How much old, wiped-away chalk still streaks the slate. No effect on the whiteboard look.",
+      "chalkHaze": "How much fine dust clouds the board round the finished strokes."
+    },
+    "startT": 6.65
+  },
+  "breath": {
+    "posterT": 2.4,
+    "demoMinHeight": 700,
+    "presets": [
+      {
+        "name": "Cold morning",
+        "knobs": {
+          "accent": "#EDBC82"
+        }
+      },
+      {
+        "name": "Blue hour",
+        "knobs": {
+          "accent": "#8EBACB"
+        }
+      },
+      {
+        "name": "Thin mist",
+        "knobs": {
+          "fog": 0.28,
+          "regrow": 2.4
+        }
+      },
+      {
+        "name": "Daylight",
+        "knobs": {
+          "accent": "#E1E9EB"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The street lights behind the glass. A pale neutral selects a bright daylight window.",
+      "fog": "Condensation coverage. More fog makes a wipe reveal a stronger change in focus and contrast.",
+      "regrow": "Seconds until a cleared streak fogs over completely. The 32-sample history keeps only the latest movement.",
+      "beads": "Small water beads catching the light along the cleared streak edges.",
+      "grain": "Fine, still grain on the glass and in the condensation.",
+      "skyTone": "How bright the night sky is behind the street.",
+      "fogLight": "How brightly the fog glows with the room's light.",
+      "bloom": "The soft halo around each street light seen through the glass.",
+      "softFocus": "How blurred the street is through the fog.",
+      "mottle": "How cloudy and patchy the fog is. Zero is an even film.",
+      "fingerWidth": "How wide a streak the finger clears."
+    }
+  },
+  "crackle": {
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Celadon",
+        "knobs": {
+          "accent": "#2F6A66"
+        }
+      },
+      {
+        "name": "Cream crackle",
+        "knobs": {
+          "accent": "#E4D9C0"
+        }
+      },
+      {
+        "name": "Ink blue",
+        "knobs": {
+          "accent": "#1D3552",
+          "crazing": 0.7
+        }
+      },
+      {
+        "name": "Satin oxblood",
+        "knobs": {
+          "accent": "#5E1F1C",
+          "gloss": 0.35,
+          "pooling": 0.8
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The glaze colour at its usual thickness. Thicker pools go darker and deeper, thin glaze at the edge paler.",
+      "crazing": "How dense the crack network is. Higher adds smaller cells and more fine secondary cracks.",
+      "gloss": "From a satin glaze with a soft, wide sheen to a glassy one that mirrors the window crisply.",
+      "pooling": "How much the glaze thickness varies across the tile.",
+      "grain": "Iron specks from the stoneware body and a fine stipple in the glaze.",
+      "tiltX": "Moves the light left and right, -1 to 1. Follows the phone's tilt when live.",
+      "tiltY": "Moves the light down and up, -1 to 1. Follows the phone's tilt when live.",
+      "roomLight": "How much the dim room lights the tile away from the lamp. 0 lets the far corners fall dark.",
+      "lightHeight": "How high the light hangs over the tile. Higher gives a bigger reflected window nearer the middle.",
+      "crackDepth": "How dark the inside of each crack is. Low is deep black hairlines, 1 leaves only the glints.",
+      "stain": "How much dirt has seeped into the glaze beside the cracks, like old tea-stained crackleware.",
+      "sway": "How much the hand holding the tile sways the light on its own. 0 holds it still."
+    }
+  },
+  "leather": {
+    "demoMinHeight": 420,
+    "presets": [
+      {
+        "name": "Oxblood",
+        "knobs": {
+          "accent": "#46161A"
+        }
+      },
+      {
+        "name": "Tan",
+        "knobs": {
+          "accent": "#B47D4E"
+        }
+      },
+      {
+        "name": "Bridle black",
+        "knobs": {
+          "accent": "#1B1716",
+          "sheen": 1.0,
+          "wear": 0.15
+        }
+      },
+      {
+        "name": "Well worn",
+        "knobs": {
+          "accent": "#5A2E1C",
+          "wear": 0.9,
+          "grain": 6
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The dyed leather. A pale tan is the light treatment.",
+      "grain": "Size of one pebble of grain, in points.",
+      "sheen": "The satin sheen of the finish. Zero is a dry, matte hide.",
+      "deboss": "How deep the panel is pressed. Zero leaves the leather flat.",
+      "wear": "Age: polished pebble tops, faded patches and darker burnished edges.",
+      "tiltX": "Moves the lamp left and right, -1 to 1. Follows the phone's tilt when live.",
+      "tiltY": "Moves the lamp down and up, -1 to 1. Follows the phone's tilt when live.",
+      "mottle": "How uneven the dye is across the hide. 0 is a perfectly even colour.",
+      "lampStrength": "How bright the lamp is, on both the grain and the sheen.",
+      "lampHeight": "How high the lamp hangs. Low rakes across the grain and lengthens the panel shadow.",
+      "pebbleRelief": "How raised the pebbles of grain are. Low is a smooth hide, high a deep pebble.",
+      "burnish": "How dark the burnished band along the edge is, before wear darkens it further."
+    }
+  },
+  "matchstrike": {
+    "demoMinHeight": 660,
+    "presets": [
+      {
+        "name": "Match flame",
+        "knobs": {
+          "accent": "#FFE6C4"
+        }
+      },
+      {
+        "name": "Gas blue",
+        "knobs": {
+          "accent": "#A8C6FF",
+          "smoke": 0.2
+        }
+      },
+      {
+        "name": "Still air",
+        "knobs": {
+          "lean": 0,
+          "smoke": 0.35
+        }
+      },
+      {
+        "name": "Big strike",
+        "knobs": {
+          "flare": 1,
+          "smoke": 0.85,
+          "lean": 0.7
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The flame's tint over its blackbody colour. A pale blue gives a gas-blue flame.",
+      "flare": "How big and bright the flare is as the head catches. Zero lights straight into the steady flame.",
+      "lean": "How far the flame leans and sways in the air. Zero burns straight up.",
+      "smoke": "The thread of smoke above the flame, strongest just after the flare.",
+      "grain": "Fine, still grain over the match and its light.",
+      "flameKelvin": "How hot the flame burns. Low is a deep orange candle; high burns yellow-white.",
+      "blueZone": "How strong the blue band is at the foot of the flame. Zero removes it.",
+      "airGlow": "How much the flame lights the air round it.",
+      "flameHeight": "How tall the steady flame stands.",
+      "flameWidth": "How wide the flame is, from a thin taper to a full, round flame.",
+      "sparkCount": "How many sparks fly off the head as it strikes.",
+      "swaySpeed": "How fast the flame sways while it settles."
+    },
+    "startT": 0
+  },
+  "dotgrid": {
+    "posterT": 2,
+    "demoMinHeight": 740,
+    "presets": [
+      {
+        "name": "Warm metal",
+        "knobs": {
+          "accent": "#DFA66E"
+        }
+      },
+      {
+        "name": "Cool metal",
+        "knobs": {
+          "accent": "#91BAD0"
+        }
+      },
+      {
+        "name": "Wide field",
+        "knobs": {
+          "pitch": 28,
+          "reach": 260,
+          "lift": 1.5
+        }
+      },
+      {
+        "name": "Paper",
+        "knobs": {
+          "accent": "#39434A"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "Group: Colour. Core. The reflected light, at full strength in the lifted core. A dark accent selects dark dots on pale paper.",
+      "restColor": "Group: Colour. The resting dots. The default is about 0.22 luminance so the field stays visible without competing with the light.",
+      "pitch": "Group: Shape. Core. Dot spacing in points. The default leaves room for each lifted dot to lean toward the pointer.",
+      "dotSize": "Group: Shape. Resting diameter in points. Two by default, growing to five in the lifted core before stretch.",
+      "stretch": "Group: Shape. How far lifted dots elongate toward the contact. Zero leaves circles; the tightest grids limit length to prevent clipping.",
+      "lift": "Group: Light. Core. Brightness of the lifted dots. One reaches the full accent; zero leaves resting colour without a halo.",
+      "glow": "Group: Light. Soft halo around lifted dots. Zero keeps a crisp edge; one spreads a warm pool around each dot.",
+      "wanderSpeed": "Group: Motion. Speed of the invisible cursor before the first input. The shader draws the same closed Lissajous path at every frozen time.",
+      "relax": "Group: Motion. Seconds for the real pointer lift to settle completely. Compare after a pause, not while the pointer keeps moving.",
+      "reach": "Group: Interaction. Core. Radius of the magnetic patch in points, round on every screen shape.",
+      "grain": "Group: Texture. Fine, still texture between the dots. Zero is smooth black.",
+      "px": "Contact across the view, 0 to 1, through one pointer-follow spring. Takes over from the wanderer when moveT is nonnegative.",
+      "py": "Contact up the view, 0 to 1. Takes over from the wanderer when moveT is nonnegative.",
+      "moveT": "Seconds since the pointer last moved. Leave at -1 before any input for the idle wander; send 0 on movement, then its age. The lift settles after relax seconds and the wander stays off."
+    }
+  },
+  "stencil": {
+    "posterT": 2.6,
+    "demoMinHeight": 610,
+    "presets": [
+      {
+        "name": "Foundry red",
+        "knobs": {
+          "accent": "#B34B40",
+          "wall": "#272725"
+        }
+      },
+      {
+        "name": "Pale concrete",
+        "knobs": {
+          "accent": "#20211E",
+          "wall": "#D6D1C4",
+          "coverage": 0.9
+        }
+      },
+      {
+        "name": "Powder coat",
+        "knobs": {
+          "overspray": 5,
+          "coverage": 0.55,
+          "drips": 0,
+          "wear": 0.22
+        }
+      },
+      {
+        "name": "Heavy pass",
+        "knobs": {
+          "coverage": 1,
+          "drips": 1,
+          "spray": 2.2,
+          "wear": 0
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "Colour: the matte spray-paint pigment. Deep red by default; use black with a pale wall.",
+      "spray": "Motion: seconds for the spray to cross the headline. Compare the 0.8 and 1.4 second fixtures; Replay starts the pass again.",
+      "overspray": "Shape: the soft, powdery halo outside the stencil, measured in design points.",
+      "drips": "Shape: the length and width of the two paint runs from the heavy lower bowls. Zero keeps the spray dry.",
+      "grain": "Texture: still concrete sand, pinholes and powder grain. It never flickers as the paint builds.",
+      "wall": "Colour: the concrete beneath the paint. A pale wall with dark pigment is the light treatment.",
+      "coverage": "Texture: how densely the spray grains pack together. Low values leave the concrete showing through.",
+      "softness": "Shape: the stencil edge softness in design points, from a close sheet to a lifted edge.",
+      "letterScale": "Shape: the headline size within its host, including its overspray and paint runs.",
+      "wear": "Texture: chipped, thin patches in the pigment that reveal the wall texture.",
+      "light": "Light: the strength of the soft raking light on concrete and matte paint."
+    },
+    "startT": 5.25
+  },
+  "foil": {
+    "posterT": 2,
+    "demoMinHeight": 600,
+    "presets": [
+      {
+        "name": "Silver security foil",
+        "knobs": {
+          "foilColor": "#B5B8BB",
+          "bandHue": 0.55
+        }
+      },
+      {
+        "name": "Pale gold",
+        "knobs": {
+          "foilColor": "#D4C8A5",
+          "bandHue": 0.1
+        }
+      },
+      {
+        "name": "Radial die",
+        "knobs": {
+          "ringsVsRays": 0.9,
+          "lineDensity": 1.35
+        }
+      },
+      {
+        "name": "Fine engraving",
+        "knobs": {
+          "lineDensity": 1.6,
+          "bandWidth": 0.045,
+          "sheen": 0.45
+        }
+      }
+    ],
+    "knobNotes": {
+      "bandHue": "Colour: the centre hue of the diffraction band, expressed as a turn around the colour wheel. Only a short hue interval is visible at once.",
+      "foilColor": "Colour: the neutral metal beneath the engraving. Silver by default; pale gold gives the light treatment.",
+      "bandWidth": "Light: width of the coloured diffraction band, relative to the short side. Most of the foil remains neutral even at the widest setting.",
+      "sheen": "Light: strength of the broad silver reflection, crisp glint and light on the engraved ridges.",
+      "lineDensity": "Shape: the number of fine curves in each line family. Higher values pack the engraving closer together.",
+      "patternScale": "Shape: the size of the whole rosette. The pattern is continuous across the foil.",
+      "ringsVsRays": "Shape: balance between concentric scalloped rings at zero and radial fans at one. The default interlaces both.",
+      "grain": "Texture: fine, still metal grain. It does not crawl as the light moves.",
+      "tiltDepth": "Interaction: how much the lamp travels for the same pointer or phone tilt. Zero holds all lighting at rest.",
+      "bandFollow": "Interaction: how far the diffraction band follows the lamp. Zero fixes the colour band while the neutral reflection can still move.",
+      "tiltX": "Interaction: across tilt, -1 to 1, through one critically damped spring.",
+      "tiltY": "Interaction: forward tilt, -1 to 1, through the same spring. The demo shares this position with the card lean."
+    }
+  },
+  "shimmer": {
+    "posterT": 15.1,
+    "demoMinHeight": 680,
+    "presets": [
+      {
+        "name": "Cool neutral",
+        "knobs": {
+          "block": "#272B34",
+          "sheenColor": "#858E9E"
+        }
+      },
+      {
+        "name": "Warm satin",
+        "knobs": {
+          "block": "#302D29",
+          "sheenColor": "#A69B86"
+        }
+      },
+      {
+        "name": "Light grey",
+        "knobs": {
+          "block": "#DADDE2",
+          "sheenColor": "#FFFFFF",
+          "sheenStrength": 0.8
+        }
+      },
+      {
+        "name": "Single row",
+        "knobs": {
+          "rows": 1,
+          "sheenWidth": 170
+        }
+      },
+      {
+        "name": "Round avatars",
+        "knobs": {
+          "cornerRadius": 26,
+          "avatarSize": 60
+        }
+      }
+    ],
+    "knobNotes": {
+      "block": "Colour: the resting skeleton blocks. Cool charcoal by default; light grey with a white sheen is the light treatment.",
+      "sheenColor": "Colour: the one reflected-light tint. The blocks blend toward this colour at the centre of the passing sheen.",
+      "sheenStrength": "Light: how strongly the soft reflection lifts the resting blocks. The centre stays broad and satin-like.",
+      "sheenWidth": "Light: width of the soft sheen in design points, including its gently brighter core.",
+      "rows": "Shape: number of complete list rows, rounded to the nearest whole number. Every row has an avatar, a title and three lines.",
+      "cornerRadius": "Shape: rounding in design points. Small values square the blocks; larger ones make the avatars round while thin lines stay pill-shaped.",
+      "lineWidths": "Shape: how much of the available text width each bar occupies. The three lines retain their varied lengths.",
+      "avatarSize": "Shape: avatar size in design points. Text shifts with it, keeping a consistent gap.",
+      "speed": "Motion: sweep speed. At the default, one pass takes nine seconds, followed by the pause.",
+      "pause": "Motion: seconds of rest after each pass. Compare at the second-pass poster, 15.1 seconds, to see both ends of the range.",
+      "angle": "Motion: the shallow slant of the passing sheen in degrees. Geometry uses a polynomial rotation.",
+      "grain": "Texture: fine, still satin grain inside the blocks. Space around the skeleton stays transparent.",
+      "lightFollow": "Interaction: how far the pointer nudges the reflection and its angle. Zero leaves only the timed sweep.",
+      "px": "Interaction: across-view pointer position, 0 to 1, through one critically damped spring.",
+      "py": "Interaction: vertical pointer position, 0 to 1 with y up. Follows the same spring."
+    },
+    "startT": 1
+  },
+  "beacon": {
+    "posterT": 0.82,
+    "demoMinHeight": 760,
+    "presets": [
+      {
+        "name": "Live red",
+        "knobs": {
+          "state": 1
+        }
+      },
+      {
+        "name": "Paused",
+        "knobs": {
+          "state": 0
+        }
+      },
+      {
+        "name": "Wide signal",
+        "knobs": {
+          "reach": 70,
+          "dotSize": 24
+        }
+      },
+      {
+        "name": "Quiet pulse",
+        "knobs": {
+          "ringCount": 1,
+          "period": 6,
+          "glow": 0.15
+        }
+      }
+    ],
+    "knobNotes": {
+      "dotColor": "The solid indicator colour, warm red by default. Its small polished highlight stays warm.",
+      "ringColor": "The light in the expanding rings and the halo around the dot.",
+      "glow": "The surface light around the dot. Zero is a crisp indicator; one lights a broad pool beneath the rings.",
+      "dotSize": "Dot diameter in points, from a pin light to a large recording indicator.",
+      "reach": "How far each ring expands beyond the dot, in points. The complete light shrinks to fit a smaller host.",
+      "ringCount": "One, two or three rings in flight. Each ring has its own staggered phase.",
+      "period": "Seconds for each ring to travel and disappear. The breathing light follows the same period.",
+      "ease": "Ring expansion, from steady travel to a strong ease-out. This changes ring spacing as well as motion.",
+      "grain": "Still texture on the dot and in its rings, from polished to frosted.",
+      "state": "Live at one sends rings and light. Paused at zero leaves a dim, still dot."
+    },
+    "coreKnobs": [
+      "dotColor",
+      "dotSize",
+      "reach",
+      "state"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "dotColor",
+        "ringColor"
+      ],
+      "Light": [
+        "glow"
+      ],
+      "Shape": [
+        "dotSize",
+        "reach",
+        "ringCount"
+      ],
+      "Motion": [
+        "period",
+        "ease"
+      ],
+      "Texture": [
+        "grain"
+      ],
+      "Interaction": [
+        "state"
+      ]
+    }
+  },
+  "paperfall": {
+    "posterT": 0.85,
+    "demoMinHeight": 760,
+    "presets": [
+      {
+        "name": "Warm paper",
+        "knobs": {
+          "baseColor": "#CF8659"
+        }
+      },
+      {
+        "name": "Cream paper",
+        "knobs": {
+          "baseColor": "#DCCBA3",
+          "tintSpread": 0.35
+        }
+      },
+      {
+        "name": "Full celebration",
+        "knobs": {
+          "count": 120,
+          "spreadAngle": 1.3
+        }
+      },
+      {
+        "name": "Heavy paper",
+        "knobs": {
+          "gravity": 1.6,
+          "drag": 1.2,
+          "duration": 2.8
+        }
+      }
+    ],
+    "knobNotes": {
+      "baseColor": "The paper pigment. Every piece chooses one of four related tints, with no second accent.",
+      "tintSpread": "How far those four paper colours separate, from one pigment to dark and pale stock.",
+      "sheen": "Light caught by the face and cut edge as each rectangle tumbles. Zero is matte paper.",
+      "count": "Sixty to 120 independently scheduled pieces. This changes the whole burst's density.",
+      "pieceSize": "Paper size in points. The pieces keep their varied aspect ratios and flip axes.",
+      "spreadAngle": "Launch fan in radians, from a narrow fountain to a broad celebration.",
+      "gravity": "Downward acceleration. A higher value makes the burst fall earlier and stay lower.",
+      "drag": "Air resistance, from a long flying arc to a close, slow flutter. The path is a closed form, never a simulation.",
+      "flipRate": "How quickly the rectangles turn edge-on. Bright faces and dark edges make their tumble readable.",
+      "duration": "Seconds until the last piece is gone. This stretches the complete one-shot, including its gravity and drag schedule.",
+      "grain": "Still paper fibre on every face, from smooth stock to rough paper.",
+      "px": "Burst origin across the host, 0 to 1. A host can move it independently of Replay.",
+      "py": "Burst origin up the host, 0 to 1. The demo keeps its celebration above the order details."
+    },
+    "coreKnobs": [
+      "baseColor",
+      "count",
+      "pieceSize",
+      "duration"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "baseColor",
+        "tintSpread"
+      ],
+      "Light": [
+        "sheen"
+      ],
+      "Shape": [
+        "count",
+        "pieceSize",
+        "spreadAngle"
+      ],
+      "Motion": [
+        "gravity",
+        "drag",
+        "flipRate",
+        "duration"
+      ],
+      "Texture": [
+        "grain"
+      ]
+    }
+  },
+  "lens": {
+    "posterT": 5,
+    "demoMinHeight": 760,
+    "presets": [
+      {
+        "name": "Warm glass",
+        "knobs": {
+          "accent": "#CFA878"
+        }
+      },
+      {
+        "name": "Blue glass",
+        "knobs": {
+          "accent": "#7495BC",
+          "glassTint": "#BECFE3"
+        }
+      },
+      {
+        "name": "Deep refraction",
+        "knobs": {
+          "refraction": 2.2,
+          "patternDensity": 1.6
+        }
+      },
+      {
+        "name": "Small switch",
+        "knobs": {
+          "lensSize": 24
+        }
+      },
+      {
+        "name": "Matte glass",
+        "knobs": {
+          "rim": 0.12,
+          "caustic": 0.1,
+          "grain": 0.75
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The track's colour when switched on. The glass bends this colour and its fine stripes.",
+      "glassTint": "The glass body and its reflected rim. A pale neutral keeps it clear; a deeper colour gives tinted glass.",
+      "rim": "The bright curved rim and small reflected window. Zero keeps a clear, quiet lens with its refraction.",
+      "caustic": "The pool of concentrated light beneath the glass. Zero removes the pool from both the channel and lens.",
+      "lensSize": "Lens diameter in points. The track grows with the lens, keeping its six-point gap and shrinking to fit a smaller host.",
+      "refraction": "How far the lens bends the track's own pattern radially. Zero shows straight stripes; the chromatic fringe stays slight at every value.",
+      "patternDensity": "The stripe density in the track, from a broad readable pattern to fine engraving. Refraction always samples this same pattern.",
+      "weight": "Travel weight with mass one. The full switch travel changes visibly at the 0.22 second fixture.",
+      "dampingRatio": "How the glass settles, from a soft overshoot to a damped arrival. Compare during travel rather than at rest.",
+      "grain": "Still surface texture across the channel and glass. One gives a finely frosted finish.",
+      "on": "Target switch state, zero off and one on. Pressing a live installed control flips it and restarts the spring.",
+      "onFrom": "The carried position at the last press. Interrupting the spring keeps the glass in place before its next trip."
+    },
+    "coreKnobs": [
+      "accent",
+      "glassTint",
+      "lensSize",
+      "refraction"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "accent",
+        "glassTint"
+      ],
+      "Light": [
+        "rim",
+        "caustic"
+      ],
+      "Shape": [
+        "lensSize",
+        "refraction",
+        "patternDensity"
+      ],
+      "Motion": [
+        "weight",
+        "dampingRatio"
+      ],
+      "Texture": [
+        "grain"
+      ]
+    },
+    "startT": 0
+  },
+  "thunderhead": {
+    "posterT": 1.64,
+    "demoMinHeight": 720,
+    "presets": [
+      {
+        "name": "Night storm",
+        "knobs": {
+          "flash": "#D3D1EF",
+          "cloud": "#242733",
+          "sky": "#080B13"
+        }
+      },
+      {
+        "name": "Distant lightning",
+        "knobs": {
+          "brightness": 0.65,
+          "glowSpread": 0.8,
+          "boltChance": 0
+        }
+      },
+      {
+        "name": "Low thunder",
+        "knobs": {
+          "cloudScale": 1.3,
+          "billows": 0.9,
+          "flashRate": 0.65
+        }
+      },
+      {
+        "name": "Day storm",
+        "knobs": {
+          "sky": "#B6C0CE",
+          "cloud": "#48515F",
+          "flash": "#F7F7FF"
+        }
+      }
+    ],
+    "knobNotes": {
+      "flash": "Colour: the lightning illuminating the cloud from within. Cold violet-white by default.",
+      "cloud": "Colour: the cloud in the dark intervals, also visible in the dense folds during a flash.",
+      "sky": "Colour: the open sky behind the cloud, fading rain and faint distant banks. Pale blue-grey with a darker cloud is the daylight treatment.",
+      "brightness": "Light: the strength of each brief internal flash. The sky remains dark around it.",
+      "glowSpread": "Light: how far the flash penetrates the cloud, from one bright pocket to a broad bank.",
+      "cloudScale": "Shape: the scale of the cloud tower and its spreading anvil. Rounded billows thin into the sky above an uneven rain shaft.",
+      "billows": "Shape: the size and depth of the cloud folds. Higher values reveal smaller, denser billows.",
+      "boltChance": "Shape: how often and how strongly a branching channel escapes the cloud base into the lower sky. It appears only at the flash peak. Zero leaves internal flashes; inspect at 1.64 seconds.",
+      "flashRate": "Motion: the frequency of the hashed flash schedule. One gives a six-second interval; each flash has a quick rise, slower decay and two soft flickers.",
+      "drift": "Motion: how quickly the cloud folds drift through the bank. Zero holds the cloud still while lightning continues.",
+      "grain": "Texture: fine film grain at 24 frames per second, independent of cloud drift.",
+      "parallax": "Interaction: how far the cloud shifts against the sky as the pointer moves. Zero keeps the viewpoint fixed.",
+      "px": "Interaction: horizontal pointer position, 0 to 1, through one critically damped spring.",
+      "py": "Interaction: vertical pointer position, 0 to 1 with y up, through the same spring."
+    }
+  },
+  "dunes": {
+    "posterT": 2,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Dusk",
+        "knobs": {
+          "sun": "#FFAA5E"
+        }
+      },
+      {
+        "name": "Last light",
+        "knobs": {
+          "sun": "#FF7E4A",
+          "sunHeight": 3,
+          "haze": 0.55
+        }
+      },
+      {
+        "name": "Midday",
+        "knobs": {
+          "sun": "#FFF0DA",
+          "shadow": "#8FA8D8",
+          "sand": "#E6C9A2",
+          "sunHeight": 32,
+          "haze": 0.2
+        }
+      },
+      {
+        "name": "Namib red",
+        "knobs": {
+          "sand": "#C0603A",
+          "sun": "#FFB26E",
+          "duneScale": 1.4,
+          "meander": 0.8
+        }
+      },
+      {
+        "name": "Sandstorm",
+        "knobs": {
+          "haze": 0.95,
+          "wind": 1,
+          "spray": 1,
+          "ripples": 0.3
+        }
+      }
+    ],
+    "knobNotes": {
+      "sun": "Colour: the sun, the one accent. Warm amber at dusk; a pale warm white with a high sun is midday pale sand, the light treatment.",
+      "shadow": "Colour: the sky's light in the shade. The slip faces and the long cast shadows take this colour.",
+      "sunHeight": "Light: how high the sun stands, in degrees. Low gives long shadows under a dusk sky; 50 is midday under a pale sky.",
+      "duneScale": "Shape: the size of the dunes. Larger dunes stand closer and fewer crests reach the horizon.",
+      "sand": "Colour: the sand under white light. Erg Chebbi orange by default; a pale cream is gypsum, a deep rust is the Namib.",
+      "sunAngle": "Light: where the sun stands, in degrees right of straight ahead. Low values bring its glow into view and backlight the crests; negative puts it behind the slip faces.",
+      "haze": "Light: dust in the air. More haze swallows the far dunes and spreads the glow round the sun.",
+      "crestSharpness": "Shape: 0 is soft, rounded whalebacks; 1 is a knife edge between light and shade.",
+      "meander": "Shape: how far the crests wander. 0 is straight ridges; 1 is crests that snake and hook.",
+      "ripples": "Shape: the wind ripples on the windward slopes. They fade before they get smaller than a pixel.",
+      "wind": "Motion: how fast the sand spray streams off the crests, and how far down the slip faces it reaches.",
+      "spray": "Motion: how much sand blows off the crests. 0 is still air.",
+      "grain": "Film grain is laid out in physical pixels and changes 24 times a second.",
+      "sunFollow": "Interaction: how far tilt or the pointer swings the sun. 1 is 30 degrees across and 4 degrees up at full tilt; 0 holds it still.",
+      "tiltX": "Interaction: swings the sun across, -1 to 1. Follows the phone's tilt, or the pointer, when live.",
+      "tiltY": "Interaction: lifts or lowers the sun a little, -1 to 1. Follows the phone's tilt, or the pointer, when live."
+    },
+    "coreKnobs": [
+      "sun",
+      "shadow",
+      "sunHeight",
+      "duneScale"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "sun",
+        "shadow",
+        "sand"
+      ],
+      "Light": [
+        "sunHeight",
+        "sunAngle",
+        "haze"
+      ],
+      "Shape": [
+        "duneScale",
+        "crestSharpness",
+        "meander",
+        "ripples"
+      ],
+      "Motion": [
+        "wind",
+        "spray"
+      ],
+      "Texture": [
+        "grain"
+      ],
+      "Interaction": [
+        "sunFollow"
+      ]
+    }
+  },
+  "marble": {
+    "posterT": 2,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Nero Marquina",
+        "knobs": {
+          "vein": "#D9AE62",
+          "stone": "#0D0C0C"
+        }
+      },
+      {
+        "name": "Carrara",
+        "knobs": {
+          "stone": "#ECE9E3",
+          "vein": "#8A8E95",
+          "depth": 0.7,
+          "cloud": 0.7,
+          "veinDensity": 0.7
+        }
+      },
+      {
+        "name": "Calacatta",
+        "knobs": {
+          "stone": "#F1EEE8",
+          "vein": "#B08A55",
+          "veinScale": 1.5,
+          "veinDensity": 0.25
+        }
+      },
+      {
+        "name": "Verde",
+        "knobs": {
+          "stone": "#10201A",
+          "vein": "#DDE3D8",
+          "swirl": 0.8,
+          "branching": 0.8
+        }
+      },
+      {
+        "name": "Honed",
+        "knobs": {
+          "polish": 0.15,
+          "glint": 0.2
+        }
+      }
+    ],
+    "knobNotes": {
+      "vein": "Colour: the veins, the one accent. Warm gold on Nero by default; a cool grey on a white stone is Carrara.",
+      "stone": "Colour: the stone. Near black is Nero Marquina; a warm white is Carrara, the light treatment.",
+      "polish": "Light: how polished the face is. 0 is a honed, satin stone with a dull broad sheen; 1 is a mirror with a crisp window glint.",
+      "veinScale": "Shape: the size of the vein pattern. Larger is a closer look at the slab.",
+      "glint": "Light: the crisp reflection of a two-pane window in the polish. 0 leaves only the broad sheen.",
+      "veinDensity": "Shape: how many fine veins thread the stone between the main ones, in patches.",
+      "branching": "Shape: how much the main veins split into branches near themselves.",
+      "swirl": "Shape: 0 is long, calm veins; 1 folds and kinks them like a fractured stone.",
+      "cornerRadius": "Shape: rounded corners of the card, in points. Outside the corners is transparent.",
+      "depth": "Texture: how much of the stone's depth shows: deeper veins seen softly through the translucent surface.",
+      "cloud": "Texture: soft drifts of the vein colour through the stone's body, as in Carrara.",
+      "grain": "Texture: calcite crystals that sparkle where the light falls, and a fine still speckle in the stone.",
+      "tiltDepth": "Interaction: how far the light travels for the same tilt or pointer move. 0 holds it still; 2 swings it twice as far.",
+      "tiltX": "Interaction: across tilt, -1 to 1 over thirty degrees. The reflections slide the other way, as they do on a real card.",
+      "tiltY": "Interaction: forward tilt, -1 to 1. Follows the phone's tilt, or the pointer, when live."
+    },
+    "coreKnobs": [
+      "vein",
+      "stone",
+      "polish",
+      "veinScale"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "vein",
+        "stone"
+      ],
+      "Light": [
+        "polish",
+        "glint"
+      ],
+      "Shape": [
+        "veinScale",
+        "veinDensity",
+        "branching",
+        "swirl",
+        "cornerRadius"
+      ],
+      "Texture": [
+        "depth",
+        "cloud",
+        "grain"
+      ],
+      "Interaction": [
+        "tiltDepth"
+      ]
+    }
+  },
+  "engrave": {
+    "posterT": 2,
+    "demoMinHeight": 600,
+    "presets": [
+      {
+        "name": "Brass",
+        "knobs": {
+          "accent": "#C9A35C"
+        }
+      },
+      {
+        "name": "Polished steel",
+        "knobs": {
+          "accent": "#C4C9CF",
+          "groove": "#1A1E24",
+          "brush": 0.35
+        }
+      },
+      {
+        "name": "Filled",
+        "knobs": {
+          "groove": "#050505",
+          "grooveDepth": 1.4
+        }
+      },
+      {
+        "name": "Bronze, aged",
+        "knobs": {
+          "accent": "#B07A4C",
+          "wear": 0.7,
+          "groove": "#2A1A0E"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "Colour: the metal, the one accent. Brass by default; a pale cool grey is polished steel, the light treatment.",
+      "lightAngle": "Light: where the lamp stands at rest, in degrees anticlockwise from the right. 135 is the upper left; tilt swings it from there.",
+      "sheen": "Light: the brushed sheen of the plate and the gleam of the freshly cut walls. 0 is a dull, matte metal.",
+      "grooveDepth": "Light: how steep and deep the V-cut is. Deeper cuts throw more of each letter into shade.",
+      "groove": "Colour: the tarnish that gathers deepest in the cut. Black reads as a filled engraving.",
+      "plateMargin": "Shape: space between the line and the plate's edge, as a share of the plate's width.",
+      "screws": "Shape: the four slotted screw heads at the corners, by size. 0 takes them out.",
+      "cornerRadius": "Shape: rounded corners of the plate, in points. Outside the corners is transparent.",
+      "brush": "Texture: the brushed grain running across the plate. 0 is a plain polished face.",
+      "wear": "Texture: age. Dark tarnish clouds toward the edges and screws, and a brighter rub in the middle where hands touch.",
+      "grain": "Texture: fine pits and speckle in the metal, still.",
+      "tiltDepth": "Interaction: how far the lamp travels for the same tilt or pointer move. 0 holds it still; 2 swings it twice as far.",
+      "tiltX": "Interaction: across tilt, -1 to 1 over thirty degrees. Follows the phone's tilt, or the pointer, when live.",
+      "tiltY": "Interaction: forward tilt, -1 to 1. Follows the phone's tilt, or the pointer, when live."
+    },
+    "coreKnobs": [
+      "accent",
+      "lightAngle",
+      "sheen",
+      "grooveDepth"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "accent",
+        "groove"
+      ],
+      "Light": [
+        "lightAngle",
+        "sheen",
+        "grooveDepth"
+      ],
+      "Shape": [
+        "plateMargin",
+        "screws",
+        "cornerRadius"
+      ],
+      "Texture": [
+        "brush",
+        "wear",
+        "grain"
+      ],
+      "Interaction": [
+        "tiltDepth"
+      ]
+    }
+  },
+  "ruler": {
+    "posterT": 5,
+    "demoMinHeight": 780,
+    "presets": [
+      {
+        "name": "Warm glass",
+        "knobs": {
+          "accent": "#D3AB78"
+        }
+      },
+      {
+        "name": "Fine scale",
+        "knobs": {
+          "tickSpacing": 4,
+          "lensWidth": 76
+        }
+      },
+      {
+        "name": "Reading lens",
+        "knobs": {
+          "magnification": 2.1,
+          "lensWidth": 96
+        }
+      },
+      {
+        "name": "Slow travel",
+        "knobs": {
+          "weight": 3,
+          "dampingRatio": 0.6
+        }
+      }
+    ],
+    "knobNotes": {
+      "tickColor": "The resting ruler marks, with visible mid-grey minor ticks. Every tenth mark is taller and takes the accent colour.",
+      "accent": "The major marks, glass tint and caustic. Warm brass by default.",
+      "tickSpacing": "Distance between marks in points. Every tenth mark stays tall; every fifth is intermediate.",
+      "magnification": "The glass spreads and stretches ticks to about 1.8 times their resting size at the default, with a smooth falloff either side. Zero leaves the ruler straight.",
+      "lensWidth": "Glass width in points. This also sets the width of the smooth magnifying bump.",
+      "trackHeight": "The height of the complete ruler marks and glass, from a fine scale to a tall reading ruler.",
+      "weight": "Travel weight, dividing spring stiffness with mass held at one. Compare the 0.18 second fixture, when the lens is moving.",
+      "dampingRatio": "How softly the lens settles, from a small overshoot to a slow, damped arrival. Compare during travel.",
+      "lensGloss": "The thin bright rim, crisp top-left reflection and faint caustic line below the clear glass. The enlarged marks remain visible and slightly brighter through its face. Zero leaves a matte transparent face.",
+      "grain": "Still texture across the marks and glass, from clean glass to a frosted face.",
+      "sliderValue": "Target along the ruler, 0 to 1. The host value label is ordinary content above it.",
+      "fromValue": "The current position when a new value arrives. live.event carries this position through an interrupted spring."
+    },
+    "coreKnobs": [
+      "tickColor",
+      "accent",
+      "magnification",
+      "lensWidth"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "tickColor",
+        "accent"
+      ],
+      "Light": [
+        "lensGloss"
+      ],
+      "Shape": [
+        "tickSpacing",
+        "magnification",
+        "lensWidth",
+        "trackHeight"
+      ],
+      "Motion": [
+        "weight",
+        "dampingRatio"
+      ],
+      "Texture": [
+        "grain"
+      ]
+    },
+    "startT": 0
+  },
+  "lightleak": {
+    "posterT": 4,
+    "demoMinHeight": 600,
+    "presets": [
+      {
+        "name": "Amber leak",
+        "knobs": {
+          "leak": "#FF8A24"
+        }
+      },
+      {
+        "name": "Red roll",
+        "knobs": {
+          "leak": "#FF3B2F",
+          "edgeTint": "#8E0F3A",
+          "strength": 1.1
+        }
+      },
+      {
+        "name": "Golden hour",
+        "knobs": {
+          "leak": "#FFC060",
+          "edgeTint": "#D2451E",
+          "hotCore": 0.8
+        }
+      },
+      {
+        "name": "Magenta fringe",
+        "knobs": {
+          "leak": "#FF9A3C",
+          "edgeTint": "#E040C0"
+        }
+      },
+      {
+        "name": "Overexposed cream",
+        "knobs": {
+          "film": "#F1E6CF",
+          "leak": "#F2B88A",
+          "edgeTint": "#E58F78",
+          "grain": 0.5
+        }
+      },
+      {
+        "name": "Dusty reel",
+        "knobs": {
+          "dust": 1,
+          "grain": 0.9,
+          "frame": 1
+        }
+      }
+    ],
+    "coreKnobs": [
+      "leak",
+      "strength",
+      "edge",
+      "grain"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "leak",
+        "edgeTint",
+        "film"
+      ],
+      "Light": [
+        "strength",
+        "bloomSize",
+        "hotCore"
+      ],
+      "Shape": [
+        "edge",
+        "count",
+        "streaks"
+      ],
+      "Motion": [
+        "drift"
+      ],
+      "Texture": [
+        "grain",
+        "dust",
+        "frame"
+      ]
+    },
+    "knobNotes": {
+      "leak": "The one accent: the colour of the bloom between its white-hot heart and its red fringe. A pale peach on a cream film is the light treatment.",
+      "edgeTint": "The colour the outer fall-off turns toward: the red and magenta a leak ends in. Set it to the leak colour for a clean one-colour glow.",
+      "film": "The unexposed film. Near black by default; a pale cream is an overexposed frame.",
+      "strength": "How much light the leak lets in. Zero is a clean frame, 1.6 a blown-out one.",
+      "bloomSize": "How far the blooms reach into the frame, as a multiple of the default.",
+      "hotCore": "How white the heart of each bloom burns. Zero keeps the leak colour to the edge; one blows it out to pale cream.",
+      "edge": "Where the leak enters, as a turn round the frame: 0 right, 0.25 top, 0.5 left, 0.75 bottom, the values between run round the corners.",
+      "count": "How many blooms there are, one to three. In between, the third fades in.",
+      "streaks": "The fibres of light that fan in from the edge. Zero is a smooth glow.",
+      "drift": "How fast the blooms creep along the edge. Zero holds them still; dust, hair and grain keep going.",
+      "grain": "Film grain, redrawn 24 times a second on physical pixels. Zero is a clean scan.",
+      "dust": "Flecks on the film, and the odd hair crossing the frame. Zero is a clean frame.",
+      "frame": "How dark the rounded frame corners are and how clearly the rebate outside the frame burns through. Zero is full bleed."
+    }
+  },
+  "taffy": {
+    "posterT": 2,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Toffee",
+        "knobs": {
+          "liquid": "#F49A2A"
+        }
+      },
+      {
+        "name": "Cherry syrup",
+        "knobs": {
+          "liquid": "#D8282E",
+          "rim": "#2A0508",
+          "glow": 0.6
+        }
+      },
+      {
+        "name": "Mint",
+        "knobs": {
+          "liquid": "#7ED6C3",
+          "rim": "#0B2A24",
+          "gloss": 0.9
+        }
+      },
+      {
+        "name": "Thin thread",
+        "knobs": {
+          "thickness": 16,
+          "thin": 1,
+          "dropSize": 36,
+          "snap": 1.8
+        }
+      },
+      {
+        "name": "Heavy and slow",
+        "knobs": {
+          "weight": 2.6,
+          "damping": 0.35,
+          "dropSize": 58,
+          "snap": 0.6
+        }
+      },
+      {
+        "name": "Matte clay",
+        "knobs": {
+          "gloss": 0,
+          "glow": 0.1,
+          "shadow": 0.8
+        }
+      }
+    ],
+    "coreKnobs": [
+      "liquid",
+      "gloss",
+      "thickness",
+      "trigger"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "liquid",
+        "rim"
+      ],
+      "Light": [
+        "gloss",
+        "glow",
+        "shadow"
+      ],
+      "Shape": [
+        "thickness",
+        "dropSize",
+        "thin"
+      ],
+      "Motion": [
+        "weight",
+        "damping",
+        "snap",
+        "drift"
+      ],
+      "Texture": [
+        "grain"
+      ],
+      "Interaction": [
+        "trigger"
+      ]
+    },
+    "knobNotes": {
+      "liquid": "The one accent: the colour of the liquid. A deep red is cherry syrup, a pale gold is honey. The rim stays its own dark colour.",
+      "rim": "The dark of the rim and the thin outline where the liquid meets the air. Also the colour of the shadow.",
+      "gloss": "The window highlight down the neck and the sharp glint on the drop. Zero is matte clay, one is wet glass.",
+      "glow": "How much light the liquid lets through: a warm glow inside the drop and along its lower edge.",
+      "shadow": "The soft shadow the liquid throws on whatever it hangs over. Zero is none.",
+      "thickness": "The width of the neck at rest, as a diameter in points.",
+      "dropSize": "The diameter of the drop at the end of the neck, in points.",
+      "thin": "How thin the neck gets by the trigger distance. Zero keeps a fat rope, one is a hair.",
+      "weight": "How heavy the liquid is: the drop hangs lower as it stretches, falls quicker, and the stub at the top springs back more slowly.",
+      "damping": "How quickly the springing back at the top dies away. Low values bounce, one comes back with no bounce.",
+      "snap": "How brittle the liquid is: how long the neck stays thick, how fast it pinches off at the trigger, and how fast the drop falls.",
+      "drift": "The slow sway of the waiting drop. Zero hangs perfectly still.",
+      "grain": "Fine grain in the liquid and in its shadow.",
+      "trigger": "How far you pull before the neck gives way, in points.",
+      "pull": "How far the top is pulled past rest, in points. The poster starts at 82; a host that feeds its own pull gives 0 at rest.",
+      "snapAt": "The second on the effect clock at which the neck snapped; a negative value is never. A host that owns the clock sets it when the pull reaches the trigger. By default the effect snaps at 4 seconds on its own."
+    }
+  },
+  "typewriter": {
+    "posterT": 4,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Blue-black ribbon",
+        "knobs": {
+          "ink": "#202B3B"
+        }
+      },
+      {
+        "name": "Carbon copy",
+        "knobs": {
+          "ink": "#32302B",
+          "paper": "#EDE5D5",
+          "unevenness": 0.8,
+          "wear": 0.7
+        }
+      },
+      {
+        "name": "Fresh ribbon",
+        "knobs": {
+          "ink": "#242F40",
+          "wear": 0.15,
+          "unevenness": 0.2
+        }
+      },
+      {
+        "name": "Sepia letter",
+        "knobs": {
+          "ink": "#58382C",
+          "paper": "#F1E6D1",
+          "speed": 3.2
+        }
+      }
+    ],
+    "knobNotes": {
+      "ink": "The ribbon's ink, blue-black by default.",
+      "paper": "Warm letter paper, with the same fibres on every frame.",
+      "sizeScale": "Size of the greeting, keeping room around the line.",
+      "jitter": "Small baseline and rotation errors from one typebar to the next.",
+      "wear": "Missing ink and worn edges in the ribbon impression.",
+      "speed": "Letters struck per second. Replay starts the greeting again.",
+      "rhythm": "Uneven pauses between successive strikes, always in order.",
+      "unevenness": "Changes in ink density between letters and across the ribbon.",
+      "paperGrain": "Paper tooth, short fibres and faint variation in the sheet.",
+      "impression": "The compressed edge of each strike and its brief darker impression.",
+      "strike": "The tiny downward jolt as each letter lands, then settles.",
+      "smudge": "A faint carbon trace just outside the letter edges."
+    },
+    "startT": 6.5
+  },
+  "embroidery": {
+    "posterT": 4,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Terracotta silk",
+        "knobs": {
+          "threadColor": "#985039"
+        }
+      },
+      {
+        "name": "Sage cotton",
+        "knobs": {
+          "threadColor": "#57715A",
+          "sheen": 0.25,
+          "threadFuzz": 0.7
+        }
+      },
+      {
+        "name": "Indigo linen",
+        "knobs": {
+          "threadColor": "#D8C49D",
+          "linen": "#38424D",
+          "sheen": 0.75
+        }
+      },
+      {
+        "name": "Fine satin",
+        "knobs": {
+          "threadColor": "#825642",
+          "stitchDensity": 0.95,
+          "threadFuzz": 0.25,
+          "sheen": 0.9
+        }
+      }
+    ],
+    "knobNotes": {
+      "threadColor": "The satin thread, warm terracotta by default.",
+      "linen": "Natural linen beneath the stitches, or a dyed ground.",
+      "sheen": "The long highlight on each cylindrical thread.",
+      "raise": "Height at the letter edge and its small cast shadow on the linen.",
+      "stitchAngle": "Direction of the satin stitches, in degrees, with a gentle turn along the word.",
+      "stitchDensity": "Stitches per design point. More stitches make finer satin.",
+      "stitchSpeed": "Sewing speed. The word appears stitch by stitch from left to right.",
+      "linenWeave": "The linen's crossing yarns, fibres and natural variation.",
+      "threadFuzz": "Soft fibres at the edges and along each thread.",
+      "sizeScale": "Size of the stitched title, with space around the word.",
+      "lightAngle": "Direction of the light catching the satin, in degrees.",
+      "threadVariation": "Small changes in colour from one length of thread to the next."
+    },
+    "startT": 6.5
+  },
+  "orbit": {
+    "demoMinHeight": 520,
+    "presets": [
+      {
+        "name": "Keepsake",
+        "knobs": {
+          "accent": "#E9A16A"
+        }
+      },
+      {
+        "name": "Cloud",
+        "knobs": {
+          "accent": "#82B5D9",
+          "track": "#2B4558"
+        }
+      },
+      {
+        "name": "Complete",
+        "knobs": {
+          "progress": 1,
+          "fromProgress": 0.68
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The warm fill arc and its surface light.",
+      "track": "The recessed ring beneath the progress arc.",
+      "glow": "The faint light cast under the ring and comet head.",
+      "headBrightness": "The white-hot point at the front of the arc.",
+      "diameter": "Overall ring diameter in points.",
+      "thickness": "Width of the rounded progress stroke in points.",
+      "trailLength": "Distance the comet light fades behind the head, in points.",
+      "weight": "A heavier ring takes longer to reach the next progress value.",
+      "dampingRatio": "How gently the progress comes to rest.",
+      "grain": "Fine fixed texture on the track and the arc.",
+      "progress": "The new progress value, from zero to one.",
+      "fromProgress": "Progress at the start of this spring."
+    },
+    "startT": 0
+  },
+  "tick": {
+    "demoMinHeight": 480,
+    "presets": [
+      {
+        "name": "Warm ink",
+        "knobs": {
+          "accent": "#CFA36F",
+          "tickColour": "#FFF0D7"
+        }
+      },
+      {
+        "name": "Blue ink",
+        "knobs": {
+          "accent": "#668FB0",
+          "tickColour": "#C9E9FF",
+          "border": "#425D74"
+        }
+      },
+      {
+        "name": "Dark pen",
+        "knobs": {
+          "accent": "#CFA36F",
+          "tickColour": "#34291E"
+        }
+      }
+    ],
+    "knobNotes": {
+      "accent": "The fill that arrives beneath the tick in 0.15 seconds.",
+      "tickColour": "The ink of the rounded pen stroke.",
+      "border": "The thin edge of the empty box, with a hint left when filled.",
+      "boxSize": "Overall checkbox size in points.",
+      "cornerRadius": "Corner rounding, scaled with the box.",
+      "strokeWidth": "Pen width in points, with a small swell at the turn.",
+      "drawSpeed": "How quickly the short leg and then the long leg are drawn.",
+      "weight": "A heavier box takes longer to land.",
+      "dampingRatio": "How quickly the landing bounce settles.",
+      "fillGlow": "The soft fill light and faint halo around the checked box.",
+      "on": "The target state, zero for empty or one for checked.",
+      "onFrom": "The state at the start of the landing spring."
+    }
+  },
+  "swing": {
+    "posterT": 0.24,
+    "demoMinHeight": 820,
+    "presets": [
+      {
+        "name": "After Hours",
+        "knobs": {
+          "ink": "#E8DBB8",
+          "wall": "#111815",
+          "metal": "#8D8A74"
+        }
+      },
+      {
+        "name": "Heavy sign",
+        "knobs": {
+          "weight": 1.8,
+          "damping": 0.2,
+          "chainLength": 74
+        }
+      },
+      {
+        "name": "Quick flick",
+        "knobs": {
+          "weight": 0.65,
+          "kick": 360,
+          "damping": 0.12
+        }
+      },
+      {
+        "name": "Day cafe",
+        "knobs": {
+          "ink": "#3D4235",
+          "wall": "#DDD6C3",
+          "metal": "#656B59"
+        }
+      }
+    ],
+    "knobNotes": {
+      "ink": "Colour: the suspended native letters. Warm enamel by default; dark ink gives the light treatment.",
+      "weight": "Motion: pendulum weight. Wider letters and the capital move more slowly; raising this slows the whole sign.",
+      "damping": "Motion: how quickly the chains stop swinging after a kick. Compare the 0.85 and 1.7 second fixtures.",
+      "kick": "Interaction: the initial flick in points per second. Negative values reverse the swing. Live scroll kicks carry the current motion.",
+      "wall": "Colour: the cafe wall behind the hanging sign.",
+      "metal": "Colour: the rail, hooks and fine chain links.",
+      "letterSize": "Shape: native Mona Sans letter size in points.",
+      "spacing": "Shape: distance between the suspension points along the rail.",
+      "chainLength": "Shape: distance from each hook to its letter, which also changes the pendulum speed.",
+      "chainWidth": "Shape: the fine chain-link wire thickness.",
+      "scrollInfluence": "Interaction: how strongly a scroll or flick kicks the letters. iOS gets kick velocity from the host; the web reads the nearest scroll container."
+    }
+  },
+  "watercolour": {
+    "posterT": 7,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Sea glass",
+        "knobs": {
+          "pigment": "#467B70",
+          "secondPigment": "#536E8C"
+        }
+      },
+      {
+        "name": "Rose madder",
+        "knobs": {
+          "pigment": "#A25458",
+          "secondPigment": "#8D5A78",
+          "paper": "#F3EBDF"
+        }
+      },
+      {
+        "name": "Ochre study",
+        "knobs": {
+          "pigment": "#AC7C3A",
+          "secondPigment": "#8C7150",
+          "granulation": 0.85
+        }
+      },
+      {
+        "name": "Payne's grey",
+        "knobs": {
+          "pigment": "#4C6171",
+          "secondPigment": "#596677",
+          "pigmentLoad": 0.85,
+          "edgeRing": 0.9
+        }
+      }
+    ],
+    "knobNotes": {
+      "pigment": "The main watercolour pigment. It dries lighter in the body of each letter.",
+      "secondPigment": "A cooler pigment that gradually mixes across the word, with broad pools of colour.",
+      "paper": "Cold-press paper beneath the translucent colour.",
+      "bleed": "How far a soft, irregular fringe creeps outside the letters, in displayed points.",
+      "edgeRing": "Strength of the darker dried pigment ring just inside every letter edge. Zero removes the ring.",
+      "edgeWidth": "Width of the dried pigment ring in displayed points, independent of its strength.",
+      "flowSpeed": "How fast the wet front moves from the letter edges into each stroke.",
+      "dryTime": "Seconds for a painted area to dry lighter. Heavy pools retain their dark edges.",
+      "granulation": "Subtle grains collect only in the dark hollows of the paper tooth. Low by default.",
+      "paperTooth": "The irregular hollows and short fibres of cold-press stock.",
+      "pigmentLoad": "The amount of pigment in the brush, from a pale wash to a rich stroke.",
+      "bloom": "Two local pale backruns with irregular dark rims as water pushes pigment outward.",
+      "washVariation": "Depth of the broad light and dark pigment pools, about half a letter high.",
+      "sizeScale": "Size of the painted title, keeping a margin around it."
+    },
+    "startT": 10.5
+  },
+  "carbon": {
+    "demoMinHeight": 420,
+    "presets": [
+      {
+        "name": "Graphite",
+        "knobs": {}
+      },
+      {
+        "name": "Blue",
+        "knobs": {
+          "tint": "#2A5CC0",
+          "coatColor": "#D6E4FF"
+        }
+      },
+      {
+        "name": "Red",
+        "knobs": {
+          "tint": "#B8322C",
+          "coatColor": "#FFE3DC"
+        }
+      },
+      {
+        "name": "Diagonal",
+        "knobs": {
+          "weaveAngle": 45,
+          "weave": 8
+        }
+      },
+      {
+        "name": "Satin",
+        "knobs": {
+          "coatGloss": 0.1,
+          "sheen": 1.1,
+          "relief": 0.8
+        }
+      },
+      {
+        "name": "Show car",
+        "knobs": {
+          "coatGloss": 1,
+          "sheen": 0.6,
+          "relief": 0.9,
+          "towWidth": 0.82
+        }
+      },
+      {
+        "name": "Hand laid",
+        "knobs": {
+          "weave": 13,
+          "waviness": 0.8,
+          "striation": 0.9
+        }
+      }
+    ],
+    "knobNotes": {
+      "tint": "The dye in the fibre. Graphite by default; blue and red tint the light the fibres throw back.",
+      "coatColor": "The colour of the studio light the clear coat mirrors. A warm tone is an aged, amber coat.",
+      "sheen": "How strongly the fibres throw the light back along their length. Zero is a dead black weave.",
+      "coatGloss": "The clear coat. Low is a satin skin; high is a deep mirror with a crisp studio light.",
+      "lightAngle": "Where the lamp sits at rest, in degrees from straight above. Negative is left.",
+      "weave": "The width of one tow, in points.",
+      "towWidth": "How much of each tow's pitch is fibre. Lower leaves wider dark resin lines between tows.",
+      "weaveAngle": "The weave turned about the card's centre. 45 is the diagonal carbon of a bonnet.",
+      "waviness": "How far the cloth wanders. Hand-laid fabric is never ruler straight.",
+      "relief": "How plump each tow is. Zero is a flat print; one dips hard under its neighbours.",
+      "striation": "The fine lines of single fibres along each tow, and how unevenly they catch the light.",
+      "grain": "Pits and dust in the resin, still, one speck to the pixel.",
+      "tiltDepth": "How far the lamp and the coat's reflection travel for the same tilt or pointer move. Zero holds the light still.",
+      "tiltX": "Moves the lamp left and right, -1 to 1. Follows the phone's tilt when live.",
+      "tiltY": "Moves the lamp down and up, -1 to 1. Follows the phone's tilt when live."
+    }
+  },
+  "origami": {
+    "demoMinHeight": 420,
+    "presets": [
+      {
+        "name": "Ivory",
+        "knobs": {}
+      },
+      {
+        "name": "Sage",
+        "knobs": {
+          "paper": "#C9D3BF",
+          "shadowTint": "#7E8F82"
+        }
+      },
+      {
+        "name": "Blush",
+        "knobs": {
+          "paper": "#EBCFC7",
+          "shadowTint": "#8F7A86"
+        }
+      },
+      {
+        "name": "Midnight",
+        "knobs": {
+          "paper": "#2C3550",
+          "shadowTint": "#5A6892",
+          "contrast": 1.1,
+          "creaseLine": 1.2
+        }
+      },
+      {
+        "name": "Soft fold",
+        "knobs": {
+          "softness": 4,
+          "foldDepth": 0.5,
+          "contrast": 0.8
+        }
+      },
+      {
+        "name": "Sharp",
+        "knobs": {
+          "softness": 0.5,
+          "foldDepth": 1,
+          "creaseLine": 1.3,
+          "creaseCount": 8,
+          "pattern": 8
+        }
+      },
+      {
+        "name": "Few folds",
+        "knobs": {
+          "creaseCount": 3,
+          "pattern": 11
+        }
+      }
+    ],
+    "knobNotes": {
+      "paper": "The colour of the sheet. A light one shows the facets best; a dark one is a different, quieter card.",
+      "shadowTint": "The colour of the room's ambient light, which is all a facet turned away from the lamp receives.",
+      "contrast": "How much the facets differ. Zero is a flat sheet; one is the lamp as it really falls.",
+      "lightAngle": "Where the lamp sits at rest, in degrees round the card from straight above it.",
+      "creaseLine": "How dark a valley fold is drawn, and how bright the thin highlight on a mountain fold.",
+      "creaseCount": "How many creases cross the card. A fraction folds the last one only part way.",
+      "foldDepth": "How sharply the paper is folded. Zero is flat; one stands the facets well up from each other.",
+      "pattern": "Which crease pattern, one of twelve.",
+      "softness": "How rounded a fold is, as the crease's radius in points. Heavy paper is softer than thin paper.",
+      "fibre": "The paper's own fibre: short strands lying every way, and the cloudiness of the sheet.",
+      "grain": "Fine pits in the surface, still, one speck to the pixel.",
+      "tiltDepth": "How far the lamp travels for the same tilt or pointer move. Zero holds the light still.",
+      "tiltX": "Moves the lamp left and right, -1 to 1. Follows the phone's tilt when live.",
+      "tiltY": "Moves the lamp down and up, -1 to 1. Follows the phone's tilt when live."
+    }
+  },
+  "rubber": {
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Oxblood",
+        "knobs": {
+          "rubberColour": "#78333D",
+          "highlight": "#D8B4A6"
+        }
+      },
+      {
+        "name": "Graphite",
+        "knobs": {
+          "rubberColour": "#3F4851",
+          "highlight": "#B7C3C8"
+        }
+      },
+      {
+        "name": "Moss",
+        "knobs": {
+          "rubberColour": "#4C5C43",
+          "highlight": "#C5CEAC"
+        }
+      }
+    ],
+    "knobNotes": {
+      "rubberColour": "The matte body colour of the rubber.",
+      "highlight": "The broad, soft light on the top and raised shoulder.",
+      "sheen": "Strength of the broad highlight, from dry rubber to soft satin.",
+      "shadow": "Strength of the soft contact shadow beneath the button.",
+      "cornerRadius": "Corner radius in points, from a rounded rectangle to a pill.",
+      "dentDepth": "Depth of the finger-sized bowl, with a shaded upper wall, a lit lower wall and a top bevel pulled toward the press.",
+      "bulge": "How much the displaced rubber lifts in a low shoulder around the dent.",
+      "weight": "A heavier button takes longer to dent and recover.",
+      "dampingRatio": "How quickly the press and release lose their bounce.",
+      "wobble": "The small squash and stretch on press and release. The released bowl briefly rises before settling.",
+      "grain": "Fine fixed surface tooth, from smooth to textured rubber.",
+      "px": "Press position across the view, from zero to one.",
+      "py": "Press position up the view, from zero to one.",
+      "pressure": "Press target, from released to fully pressed.",
+      "fromPressure": "Dent at the start of this spring, for interrupted presses."
+    }
+  },
+  "fireflies": {
+    "posterT": 6,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Dusk",
+        "knobs": {
+          "firefly": "#D2EE6A"
+        }
+      },
+      {
+        "name": "Midsummer swarm",
+        "knobs": {
+          "count": 76,
+          "brightness": 1.35,
+          "glow": 1.3,
+          "blinkRate": 1.3
+        }
+      },
+      {
+        "name": "The last few",
+        "knobs": {
+          "count": 14,
+          "brightness": 0.8,
+          "blinkRate": 0.6,
+          "drift": 0.5
+        }
+      },
+      {
+        "name": "Lanterns far off",
+        "knobs": {
+          "firefly": "#FFC46B",
+          "sky": "#241E45",
+          "glow": 1.4,
+          "drift": 0.3
+        }
+      },
+      {
+        "name": "Tall grass",
+        "knobs": {
+          "grassHeight": 1.35,
+          "sway": 1.6,
+          "depth": 0.9
+        }
+      }
+    ],
+    "knobNotes": {
+      "firefly": "Colour: the fireflies' light, the one accent. A soft yellow-green by default; a warm amber reads as lanterns far off.",
+      "sky": "Colour: the sky half way up. The zenith is darker and the horizon keeps a faint warm band of its own.",
+      "count": "Shape: roughly how many fireflies a phone screen holds. A wider screen holds more, and about half are dark at any moment.",
+      "glow": "Light: the soft glow round each firefly. 0.4 is a bare point; 2 is a wide halo.",
+      "brightness": "Light: how bright the fireflies burn, from a faint glimmer to a warm summer swarm.",
+      "grassHeight": "Shape: how tall the grass stands. Taller grass hides more of the fireflies.",
+      "depth": "Shape: depth of field. 0 makes every firefly the same; 1 makes the far ones tiny and dim, the near ones larger, puts a few soft out-of-focus ones by the lens and deepens the tilt parallax.",
+      "drift": "Motion: how fast the fireflies wander. 0 holds them still in the air.",
+      "blinkRate": "Motion: how often each firefly flashes. 1 is a cycle of three to five seconds.",
+      "sway": "Motion: how far the grass sways in the gusts that roll across the meadow. 0 is still air.",
+      "grain": "Film grain is laid out in physical pixels and changes 24 times a second.",
+      "tiltX": "Interaction: shifts the meadow's layers across, -1 to 1. Follows the phone's tilt, or the pointer, when live.",
+      "tiltY": "Interaction: shifts the layers up and down a little, -1 to 1. Follows the phone's tilt, or the pointer, when live."
+    },
+    "coreKnobs": [
+      "firefly",
+      "sky",
+      "count",
+      "glow"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "firefly",
+        "sky"
+      ],
+      "Light": [
+        "glow",
+        "brightness"
+      ],
+      "Shape": [
+        "count",
+        "grassHeight",
+        "depth"
+      ],
+      "Motion": [
+        "drift",
+        "blinkRate",
+        "sway"
+      ],
+      "Texture": [
+        "grain"
+      ]
+    }
+  },
+  "snowfall": {
+    "posterT": 4,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Lamplight",
+        "knobs": {
+          "lamp": "#FFBE73"
+        }
+      },
+      {
+        "name": "Sodium street",
+        "knobs": {
+          "lamp": "#FF9A3C",
+          "ambient": "#3E4E78",
+          "coneWidth": 0.75
+        }
+      },
+      {
+        "name": "LED, still air",
+        "knobs": {
+          "lamp": "#E4EEFF",
+          "ambient": "#5C6F8F",
+          "wind": 0,
+          "sway": 0.4,
+          "fallSpeed": 0.6
+        }
+      },
+      {
+        "name": "Blizzard",
+        "knobs": {
+          "density": 1.9,
+          "fallSpeed": 2.0,
+          "wind": 0.5,
+          "sway": 1.6,
+          "flakeSize": 1.3
+        }
+      },
+      {
+        "name": "First flakes",
+        "knobs": {
+          "density": 0.4,
+          "fallSpeed": 0.5,
+          "depth": 0.9,
+          "flakeSize": 1.4
+        }
+      }
+    ],
+    "knobNotes": {
+      "lamp": "Colour: the lamp's light, the one accent. Warm incandescent by default; a cold white is an LED, an orange a sodium lamp.",
+      "coneWidth": "Light: how wide the cone opens, as the half width it reaches one unit below the lamp. 0.25 is a narrow spot, 1.1 a broad flood.",
+      "density": "Shape: how much snow is falling. 0.3 is a few stray flakes; 2 is a heavy fall.",
+      "fallSpeed": "Motion: how fast the snow falls.",
+      "ambient": "Colour: the night's own light outside the lamp. The far flakes, the sky and the shadowed snow take this blue.",
+      "lampStrength": "Light: how bright the lamp burns: the flakes in its cone, the haze it lights and the pool on the snow.",
+      "flakeSize": "Shape: the size of the flakes.",
+      "depth": "Shape: depth of field. 0 keeps every flake sharp and alike; 1 makes the far ones tiny and the near ones large soft discs.",
+      "wind": "Motion: the steady wind, as the slant of the fall. Negative blows to the left, positive to the right.",
+      "sway": "Motion: how far each flake swings from side to side as it falls. 0 falls straight.",
+      "grain": "Film grain is laid out in physical pixels and changes 24 times a second.",
+      "px": "Interaction: the pointer across the view, 0 to 1. Right of the middle leans the wind to the right. Follows the pointer when live."
+    },
+    "coreKnobs": [
+      "lamp",
+      "coneWidth",
+      "density",
+      "fallSpeed"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "lamp",
+        "ambient"
+      ],
+      "Light": [
+        "coneWidth",
+        "lampStrength"
+      ],
+      "Shape": [
+        "density",
+        "flakeSize",
+        "depth"
+      ],
+      "Motion": [
+        "fallSpeed",
+        "wind",
+        "sway"
+      ],
+      "Texture": [
+        "grain"
+      ]
+    }
+  },
+  "obsidian": {
+    "posterT": 2,
+    "demoMinHeight": 420,
+    "presets": [
+      {
+        "name": "Smoky",
+        "knobs": {
+          "glassTint": "#1E1714"
+        }
+      },
+      {
+        "name": "Mahogany",
+        "knobs": {
+          "glassTint": "#2A1410",
+          "edgeGlow": "#B4532E"
+        }
+      },
+      {
+        "name": "Midnight",
+        "knobs": {
+          "glassTint": "#121826",
+          "edgeGlow": "#5A7FB0",
+          "sharpness": 0.8
+        }
+      },
+      {
+        "name": "Satin",
+        "knobs": {
+          "sharpness": 0.15,
+          "reflection": 0.35,
+          "relief": 0.6
+        }
+      },
+      {
+        "name": "Fresh break",
+        "knobs": {
+          "rippleCount": 14,
+          "centres": 6,
+          "relief": 1.5,
+          "sharpness": 0.9
+        }
+      }
+    ],
+    "knobNotes": {
+      "glassTint": "Colour: the glass where nothing catches the light. A smoky brown-black by default; green-black and blue-black are the rarer obsidians.",
+      "edgeGlow": "Colour: what the thin glass at the edges glows when light comes through it, most on the side away from the light.",
+      "sharpness": "Light: how sharp the highlights are. 0 is a soft satin gleam; 1 is razor-thin lines along the ripples.",
+      "reflection": "Light: how strongly the glass mirrors the window. 0 is no reflection; 1 is a bright, clear mirror.",
+      "lightAngle": "Light: where the light rests, in degrees round the slab from the upper left.",
+      "rippleCount": "Shape: how many ripples spread from each point of impact before they fade out.",
+      "rippleSpacing": "Shape: the distance between ripples. They spread further apart as they travel.",
+      "centres": "Shape: how many flake scars, 2 to 7. A fraction fades the next one in.",
+      "relief": "Shape: how deep the scars and their ripples are cut. Low is nearly polished flat.",
+      "grain": "Texture: fine grain, 24 frames a second.",
+      "tiltDepth": "Interaction: how far the light and the window travel for the same tilt or pointer move, the hand's own small sway included. 0 holds the light still.",
+      "tiltX": "Interaction: moves the light left and right, -1 to 1. Follows the phone's tilt, or the pointer, when live.",
+      "tiltY": "Interaction: moves the light down and up, -1 to 1. Follows the phone's tilt, or the pointer, when live."
+    },
+    "coreKnobs": [
+      "glassTint",
+      "sharpness",
+      "reflection",
+      "rippleCount"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "glassTint",
+        "edgeGlow"
+      ],
+      "Light": [
+        "sharpness",
+        "reflection",
+        "lightAngle"
+      ],
+      "Shape": [
+        "rippleCount",
+        "rippleSpacing",
+        "centres",
+        "relief"
+      ],
+      "Texture": [
+        "grain"
+      ],
+      "Interaction": [
+        "tiltDepth"
+      ]
+    }
+  },
+  "washi": {
+    "posterT": 1,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Warm kozo",
+        "knobs": {}
+      },
+      {
+        "name": "Indigo dye",
+        "knobs": {
+          "paper": "#829BC4",
+          "backlight": "#DCE7FF",
+          "transmission": 0.8
+        }
+      },
+      {
+        "name": "Persimmon",
+        "knobs": {
+          "paper": "#DDB59A",
+          "backlight": "#FFD7A0",
+          "thickness": 0.8
+        }
+      },
+      {
+        "name": "Tissue in lamplight",
+        "knobs": {
+          "transmission": 1.65,
+          "thickness": 0.85,
+          "backlightStrength": 0.8
+        }
+      },
+      {
+        "name": "Long kozo",
+        "knobs": {
+          "fibreDensity": 0.9,
+          "fibreLength": 1.7,
+          "deckle": 0.85
+        }
+      },
+      {
+        "name": "Heavy stock",
+        "knobs": {
+          "transmission": 0.45,
+          "backlightStrength": 0.7,
+          "thickness": 0.9
+        }
+      }
+    ],
+    "knobNotes": {
+      "paper": "The paper under room light. Warm off-white by default; indigo and persimmon turn it into dyed washi.",
+      "backlight": "The colour of the lamp behind the sheet. Thin patches and the torn edge take more of this light.",
+      "transmission": "How much light passes through. Low is heavy paper; high is a thin, luminous sheet.",
+      "backlightStrength": "Brightness of the lamp, from distant candlelight to a lamp close behind the paper.",
+      "fibreDensity": "How many long kozo strands are visible. Zero removes the long fibres, leaving the fine pulp.",
+      "fibreLength": "Length of the curved, tapering strands. Longer fibres are fewer and reach farther across the sheet.",
+      "deckle": "Width and roughness of the torn border, with loose fibres beyond it. Zero gives a closely cut edge.",
+      "thickness": "Uneven clumps of pulp. High values make the thick patches darker and the thin patches transmit more light.",
+      "grain": "The fine, still tooth of the paper. The fibres and pulp stay still as the lamp moves.",
+      "lightFollow": "How far the backlight follows the pointer. Zero holds it behind the middle of the card.",
+      "px": "Horizontal lamp target, from zero at the left to one at the right. Follows the pointer when live.",
+      "py": "Vertical lamp target, from zero at the bottom to one at the top. Follows the pointer when live."
+    },
+    "coreKnobs": [
+      "paper",
+      "transmission",
+      "fibreDensity",
+      "thickness"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "paper",
+        "backlight"
+      ],
+      "Light": [
+        "transmission",
+        "backlightStrength"
+      ],
+      "Shape": [
+        "fibreDensity",
+        "fibreLength",
+        "deckle"
+      ],
+      "Texture": [
+        "thickness",
+        "grain"
+      ],
+      "Interaction": [
+        "lightFollow"
+      ]
+    }
+  },
+  "bulbs": {
+    "posterT": 3,
+    "demoMinHeight": 680,
+    "presets": [
+      {
+        "name": "Warm white",
+        "knobs": {
+          "bulb": "#FFC98A"
+        }
+      },
+      {
+        "name": "Sodium amber",
+        "knobs": {
+          "bulb": "#FFA24D",
+          "board": "#1B120D",
+          "halo": 1,
+          "flicker": 0.6
+        }
+      },
+      {
+        "name": "Opening night",
+        "knobs": {
+          "brightness": 1.35,
+          "halo": 1.2,
+          "chaseSpeed": 1.8,
+          "pattern": 0.6,
+          "deadBulbs": 0
+        }
+      },
+      {
+        "name": "Last picture show",
+        "knobs": {
+          "brightness": 0.75,
+          "deadBulbs": 0.18,
+          "flicker": 0.8,
+          "chaseSpeed": 0.5,
+          "board": "#14100E"
+        }
+      },
+      {
+        "name": "Steady lights",
+        "knobs": {
+          "chaseSpeed": 0,
+          "flicker": 0,
+          "deadBulbs": 0
+        }
+      }
+    ],
+    "knobNotes": {
+      "bulb": "The colour of the bulbs. A warm white by default, like old incandescent lamps.",
+      "board": "The painted board the bulbs are set in. Deep warm black by default.",
+      "halo": "How far each bulb's warm light spills onto the paint around it.",
+      "brightness": "Overall bulb brightness. Low is a tired old sign, high is a full show.",
+      "glass": "The glass: the bright rim line and the window reflection on each bulb.",
+      "bulbSize": "Bulb size against the spacing. Small bulbs read as fairy lights, large ones as a marquee.",
+      "spacing": "Square grid pitch in view points. Smaller pitch adds rows; larger pitch makes a coarser marquee. Bulbs never move off their cell centres.",
+      "deadBulbs": "The share of bulbs that have blown and sit dark.",
+      "chaseSpeed": "Light travels left to right through NOW, then SHOWING. Zero disables the chase; turn flicker off too for a fully still sign.",
+      "pattern": "0 is a travelling wave through the columns; 1 alternates bright and dim columns.",
+      "flicker": "How much each bulb's light wavers, as old filaments do.",
+      "grain": "Paint brush marks and wear on the board, plus fine film grain."
+    },
+    "coreKnobs": [
+      "bulb",
+      "halo",
+      "spacing",
+      "chaseSpeed"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "bulb",
+        "board"
+      ],
+      "Light": [
+        "halo",
+        "brightness",
+        "glass"
+      ],
+      "Shape": [
+        "bulbSize",
+        "spacing",
+        "deadBulbs"
+      ],
+      "Motion": [
+        "chaseSpeed",
+        "pattern"
+      ],
+      "Texture": [
+        "flicker",
+        "grain"
+      ]
+    }
+  },
+  "contour": {
+    "posterT": 6,
+    "demoMinHeight": 640,
+    "presets": [
+      {
+        "name": "Survey paper",
+        "knobs": {
+          "paper": "#F2ECDD",
+          "line": "#69684F",
+          "tint": 0.22,
+          "hillShade": 0.35,
+          "interval": 25
+        }
+      },
+      {
+        "name": "Night map",
+        "knobs": {
+          "paper": "#152C40",
+          "line": "#E8F0EF",
+          "tint": 0.08,
+          "hillShade": 0.35,
+          "interval": 25
+        }
+      },
+      {
+        "name": "Flat survey",
+        "knobs": {
+          "hillShade": 0,
+          "tint": 0
+        }
+      },
+      {
+        "name": "Wide interval",
+        "knobs": {
+          "interval": 60
+        }
+      }
+    ],
+    "knobNotes": {
+      "paper": "The map stock. Warm paper by default; pair a dark stock with pale lines for a night map.",
+      "line": "The survey ink. Index lines use a darker, heavier impression of the same colour.",
+      "tint": "Faint green in the low ground and warm ochre on the high ground. Zero leaves the paper untinted.",
+      "hillShade": "Gentle relief from the height gradient. Zero removes the hill shading without changing any contours.",
+      "lightAngle": "Light direction in degrees from north. Negative angles light from the left; -45 is the upper left.",
+      "interval": "Height between contours, in metres. A larger interval leaves more open paper.",
+      "terrainScale": "Size of the hills. Larger values spread the land into broader features without widening the ink.",
+      "indexEvery": "Draw a double-weight index line every 3 to 10 contours, rounded to the nearest whole number. Default 5.",
+      "lineWeight": "Thin contour width in screen points, independent of slope. Index lines are twice as wide.",
+      "driftSpeed": "How slowly the survey evolves. Zero stops the terrain and its clock; paper grain is always still.",
+      "grain": "Very faint paper tooth and fibres. Only the paper changes; ink lines stay continuous."
+    },
+    "coreKnobs": [
+      "paper",
+      "line",
+      "interval",
+      "terrainScale"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "paper",
+        "line",
+        "tint"
+      ],
+      "Light": [
+        "hillShade",
+        "lightAngle"
+      ],
+      "Shape": [
+        "interval",
+        "terrainScale",
+        "indexEvery",
+        "lineWeight"
+      ],
+      "Motion": [
+        "driftSpeed"
+      ],
+      "Texture": [
+        "grain"
+      ]
+    }
+  },
+  "localsky": {
+    "knobNotes": {
+      "hour": "The hour on a 24-hour clock. It sets every colour on screen: blue at noon, honey at 18:40, violet after sunset, blue-black at night.",
+      "haze": "How much haze is in the air. More haze widens the glow round the sun and greys the horizon.",
+      "sunSize": "How big the sun's disc looks. Low is close to the real sun; high is a large, near sun.",
+      "horizonHeight": "Where the sea horizon sits, as a share of the height from the bottom.",
+      "exposure": "Brightness in photographic stops. Each whole step doubles or halves the light.",
+      "drift": "How fast the hour moves on, in hours per minute. 0 holds the sky still.",
+      "afterglow": "How much blue light the sky bounces back onto itself. High keeps the upper sky blue and violet long after sunset.",
+      "groundLight": "How bright the land below the horizon is. 0 is a black silhouette.",
+      "discBrightness": "How bright the sun's own disc is. Low gives a dim coloured disc, like a sun behind thin cloud.",
+      "glareStrength": "The bloom round the sun's disc. 0 is a clean disc; high makes the sun blaze.",
+      "sunX": "Where across the screen the sun rises and sets, as a share of the width from the left."
+    },
+    "cardKnobs": {
+      "drift": 3
+    },
+    "startT": 0
+  },
+  "waxseal": {
+    "knobNotes": {
+      "accent": "The colour of the wax. Oxblood by default.",
+      "sealSize": "The diameter of the seal, in points.",
+      "weight": "How heavy the die feels. Heavier wax takes longer to press and settle.",
+      "dampingRatio": "How much the die bounces as it presses. Low rebounds a little; 1 and above settles without a bounce.",
+      "gloss": "How glossy the wax is. 0 is a matte finish; high gives crisp window highlights.",
+      "emboss": "Which rosette the die stamps: six, eight or ten petals.",
+      "ambient": "Fill light in the room. 0 lets the side away from the lamp fall into deep shadow; high lifts the whole seal.",
+      "translucency": "The warm glow of light passing through the wax around its rolled rim. 0 is opaque wax.",
+      "rimHeight": "How high the rolled rim stands around the stamped face. 0 is a flat pool.",
+      "spill": "How far the wax squeezed out past the pour at the lower left. 0 is a near-round seal.",
+      "wrinkles": "Depth of the small folds in the poured edge of the wax. 0 is a smooth pour."
+    },
+    "startT": 0
+  },
+  "gilt": {
+    "knobNotes": {
+      "gold": "The leaf in full light. 23 carat by default; a pale cream is white gold, a soft orange is copper.",
+      "leafSize": "The edge of one square of leaf, in points at the lettering's design size. It scales with the text.",
+      "glint": "How sharp each square's glint is. 0 is a soft sheen across the word, 1 a hard flash square by square.",
+      "outline": "Width of the dark painted outline round the letters. 0 leaves the leaf bare.",
+      "warmth": "0 is a cool, pale leaf with white glints; 1 a deep, red-warm leaf whose glints stay gold.",
+      "tiltX": "Phone tilt or pointer across, -1 to 1. Moves the light left and right over the sign.",
+      "tiltY": "Phone tilt or pointer up, -1 to 1. Moves the light up and down over the sign.",
+      "windowWidth": "How wide the bright window reflected in the leaf is. Wide lights whole bands of the word at once.",
+      "softGlow": "The soft glow round the light across the leaf. 0 leaves only the window and the glints.",
+      "sparkle": "How bright each square of leaf flashes when it catches the light.",
+      "sway": "How far the light drifts on its own, like a hand that never holds still. 0 holds it fixed.",
+      "scatter": "How unevenly the squares of leaf are laid. 0 is a flat sheet that shines in broad patches; high is crinkled leaf that sparkles square by square."
+    }
+  },
+  "wetink": {
+    "knobNotes": {
+      "ink": "The ink as it dries in the body of a stroke. Wet it reads deeper; the dried edge darker still. Blue-black by default.",
+      "paper": "The sheet: warm white cotton. Keep it pale; the ink is drawn as a filter over it.",
+      "write": "Seconds for the pen to cross the line, left to right.",
+      "dry": "Seconds for each part of the line to dry once it has landed. Pools dry last.",
+      "feather": "How far the ink creeps into the paper fibres past the letter edge. 0 is a clean edge on coated card; high is blotting paper.",
+      "pooling": "How much ink pools at the ends and points of strokes. 0 is an even line, 1 a heavy, wet pen.",
+      "driedTone": "How dark the ink stays once it dries. Low dries pale and washy; high keeps the wet depth.",
+      "wetShine": "Brightness of the thin glint of light on the ink while it is still wet.",
+      "edgeRing": "How dark the line just inside the edge gets as the ink dries. 0 dries evenly.",
+      "mottling": "How blotchy the dried ink is. 0 dries to a flat, even tone.",
+      "paperTooth": "The fine speckled tooth of the paper. 0 is smooth card; high is rough watercolour paper."
+    }
+  },
+  "bearing": {
+    "knobNotes": {
+      "accent": "The colour that lights the groove when the toggle is on.",
+      "trackColour": "The milled floor of the groove when it is off.",
+      "width": "Groove length in points; its height is 0.6 of this. Shrinks to fit a smaller view.",
+      "weight": "How heavy the ball is. Heavier travels slower and carries further past the end.",
+      "dampingRatio": "How much the ball rolls back after it overshoots. Low rocks a little; 1 and above settles without a bounce.",
+      "polish": "1 is a mirror with a small crisp highlight. Lower spreads it into satin steel.",
+      "on": "The target state, 0 or 1. The ball rolls from the other end to this one.",
+      "ballTint": "Tints the steel ball toward the accent, like anodised metal. 0 is bare steel.",
+      "trackGlow": "How strongly the accent glows down the middle of the groove when the toggle is on.",
+      "wallShadow": "How deep the shadow is that the groove walls cast on the floor. 0 is an evenly lit groove."
+    },
+    "startT": 0
+  },
+  "eulercoin": {
+    "knobNotes": {
+      "metalColor": "The metal colour, from warm gold to cool silver.",
+      "diameter": "The coin diameter in points.",
+      "settle": "Seconds from landing to lying flat.",
+      "wobble": "The tilt at landing. A steeper landing starts with a slower wobble.",
+      "gloss": "How sharply the metal reflects the studio lights.",
+      "mark": "The emblem: a star, the numeral 50, or a check.",
+      "keyAngle": "Turns the softbox round the coin in degrees. Zero lights it from the upper left, 180 from the lower right.",
+      "fillLight": "Brightness of the dim ceiling reflected in the metal. Zero leaves only the softbox and the strip light.",
+      "thickness": "How thick the coin is against its radius, from a thin wafer to a chunky token with a tall reeded rim.",
+      "fieldRadius": "Where the raised border starts, as a share of the radius. Lower values give a wider border.",
+      "dropHeight": "How high the coin starts above the table, in coin radii. It only shows during the fall.",
+      "frost": "How frosted the emblem is against the polished field. Zero polishes the emblem like the rest of the face."
+    }
+  },
+  "oxide": {
+    "knobNotes": {
+      "oxideThickness": "The oxide film thickness in nanometres. It picks the metal colour family.",
+      "angleSensitivity": "How far the film colour shifts as the card turns.",
+      "brushAmount": "How strongly the brushed metal grain shows through the film.",
+      "cornerRadius": "The card corner radius in points.",
+      "sheen": "Brightness of the lights reflected in the brushed metal.",
+      "tiltX": "Sideways tilt, from minus one to one. It moves the reflection and film colour.",
+      "tiltY": "Forward and back tilt, from minus one to one. It changes the reflection and film colour.",
+      "fade": "Fades the anodised colour toward bare grey titanium. Zero keeps the full film colour.",
+      "keyPosition": "Where the light's reflection sits across the card at rest, from the left edge to the right.",
+      "bandFocus": "How tightly the reflection is focused. Low is a broad glow, high a narrow bright stripe.",
+      "sway": "How much the card rocks in an idle hand. Zero holds it still, so only tilt moves the colour.",
+      "brushStreaks": "Broad light and dark bands in the brushing, like a hand finish. Zero is an even machine brush."
+    }
+  },
+  "strata": {
+    "knobNotes": {
+      "ink": "The one ink colour shared by the paper sheets and the glow behind them.",
+      "layerCount": "How many sheets of cut paper make up the landscape.",
+      "shadowSoftness": "The shadow blur in points, from crisp cut edges to soft layers.",
+      "depth": "How far the sheets shift as the phone tilts. At rest it leaves them in place.",
+      "driftSpeed": "How quickly the paper ridges drift across the view.",
+      "tiltX": "Sideways tilt, from minus one to one. Nearer sheets shift further.",
+      "tiltY": "Forward and back tilt, from minus one to one. It lifts and lowers each sheet.",
+      "tintFalloff": "How fast the sheets darken from back to front. Low keeps every sheet near the ink colour.",
+      "shadowLean": "Which way the shadows fall. Negative throws them to the left, positive to the right.",
+      "backGlow": "The glow of the ink behind the far ridge. Zero leaves a near-black sky.",
+      "ridgeHeight": "How tall the farthest ridges rise. Low is rolling hills, high a jagged mountain line.",
+      "grain": "The fine tooth of the paper. Zero is smooth card, high a rough handmade sheet."
+    }
+  },
+  "sandscript": {
+    "posterT": 5,
+    "demoMinHeight": 560,
+    "presets": [
+      {
+        "name": "Golden hour",
+        "knobs": {
+          "sand": "#C9AC7C"
+        }
+      },
+      {
+        "name": "Pale dry sand",
+        "knobs": {
+          "sand": "#E2D0A4",
+          "damp": "#9A8260",
+          "sheen": 0.3,
+          "grooveDepth": 1.5
+        }
+      },
+      {
+        "name": "Volcanic beach",
+        "knobs": {
+          "sand": "#6E6B66",
+          "damp": "#2C2B2B",
+          "sheen": 0.8,
+          "crumble": 0.8
+        }
+      },
+      {
+        "name": "Tide coming in",
+        "knobs": {
+          "wash": 0.75,
+          "sheen": 0.85,
+          "ridge": 0.6
+        }
+      }
+    ],
+    "knobNotes": {
+      "sand": "The beach sand in full light. Wet golden by default; paler for dry sand, grey for volcanic.",
+      "damp": "The darker damp sand at the bottom of the groove, where the finger pressed the water out.",
+      "sunAngle": "Direction of the low sun, in degrees. It decides which side of each ridge is lit and where the groove shadows fall.",
+      "ridge": "How high the pushed-up sand stands beside the groove, and so how much light it catches.",
+      "sheen": "A faint damp sheen at the deepest part of the groove, and on the tide's film. Matte at 0, never a glint.",
+      "grooveDepth": "How deep the finger pressed. Deeper means darker shadows and taller walls.",
+      "grooveWidth": "Narrows or widens the groove against the lettering, in design points.",
+      "writeSpeed": "How fast the finger crosses the word. The word appears stroke by stroke from left to right.",
+      "wash": "How far the tide has crept up the frame by the time the word is written. 0 keeps the beach dry.",
+      "grainSize": "The size of one grain of sand. Larger grains read as coarse beach sand.",
+      "roughness": "How uneven the sand is: grain colour, small lumps in the surface and the ragged groove edge.",
+      "crumble": "Loose grains and small clods spilled along the edges of the groove."
+    },
+    "coreKnobs": [
+      "sand",
+      "sunAngle",
+      "grooveDepth",
+      "writeSpeed"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "sand",
+        "damp"
+      ],
+      "Light": [
+        "sunAngle",
+        "ridge",
+        "sheen"
+      ],
+      "Shape": [
+        "grooveDepth",
+        "grooveWidth",
+        "crumble"
+      ],
+      "Motion": [
+        "writeSpeed",
+        "wash"
+      ],
+      "Texture": [
+        "grainSize",
+        "roughness"
+      ]
+    }
+  },
+  "glitter": {
+    "posterT": 2,
+    "demoMinHeight": 420,
+    "presets": [
+      {
+        "name": "Smoky plum",
+        "knobs": {}
+      },
+      {
+        "name": "Gold on navy",
+        "knobs": {
+          "base": "#142239",
+          "flakeColor": "#E9C477"
+        }
+      },
+      {
+        "name": "Fine dusting",
+        "knobs": {
+          "density": 0.55,
+          "flakeSize": 0.7,
+          "glint": 0.2
+        }
+      },
+      {
+        "name": "No bloom or star glints",
+        "knobs": {
+          "glint": 0
+        }
+      },
+      {
+        "name": "Rose gift wrap",
+        "knobs": {
+          "base": "#6E495D",
+          "flakeColor": "#F1D5DD",
+          "sheen": 0.35,
+          "hueSpread": 0.06
+        }
+      },
+      {
+        "name": "Holographic",
+        "knobs": {
+          "hueSpread": 1
+        }
+      }
+    ],
+    "knobNotes": {
+      "base": "Colour: the glossy binder beneath the glitter. Smoky plum by default; navy with gold flakes is the colour-swap fixture.",
+      "flakeColor": "Colour: the metal reflected by every flake, including the quiet coat. The brightest facets approach warm white.",
+      "hueSpread": "Colour: a gentle hue spread by default. Raise it for holographic pink, gold and cyan facets; zero keeps one flake colour.",
+      "lampStrength": "Light: brightness of the lamp reflected in the facets and the broad glossy coat.",
+      "sheen": "Light: the large soft reflection beneath the flakes. Zero leaves the binder matte.",
+      "glint": "Light: a tiny bloom and faint four-point glints on the brightest facets. Zero keeps just the crisp flakes.",
+      "flakeSize": "Shape: nominal flake diameter in points. Each flake varies from 0.7 to 1.3 times this size, with a crisp half-point edge.",
+      "density": "Shape: a dense coat at the default 1.4-point pitch. Lower values open gaps; higher values pack the metallic flecks closer.",
+      "lobeTightness": "Shape: how closely a facet must face the lamp. The default lights about a third of the flakes inside the band and about 2% outside. Higher values narrow the response.",
+      "twinkle": "Motion: tiny, slow changes in individual facet alignment. Zero holds every flake still at a fixed tilt.",
+      "grain": "Texture: fine, still grain in the binder, much quieter than a lit flake.",
+      "tiltDepth": "Interaction: how far the rolling sparkle and sheen move for the same tilt or pointer move. Zero parks the lamp.",
+      "tiltX": "Interaction: horizontal tilt, from -1 to 1. Follows the phone or pointer when live.",
+      "tiltY": "Interaction: vertical tilt, from -1 to 1, with up positive. Follows the phone or pointer when live."
+    },
+    "coreKnobs": [
+      "base",
+      "flakeColor",
+      "lampStrength",
+      "flakeSize"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "base",
+        "flakeColor",
+        "hueSpread"
+      ],
+      "Light": [
+        "lampStrength",
+        "sheen",
+        "glint"
+      ],
+      "Shape": [
+        "flakeSize",
+        "density",
+        "lobeTightness"
+      ],
+      "Motion": [
+        "twinkle"
+      ],
+      "Texture": [
+        "grain"
+      ],
+      "Interaction": [
+        "tiltDepth"
+      ]
+    }
+  },
+  "vapour": {
+    "posterT": 5,
+    "demoMinHeight": 600,
+    "presets": [
+      {
+        "name": "Smoked oolong",
+        "knobs": {
+          "ink": "#EFE8DA"
+        }
+      },
+      {
+        "name": "Smoke on paper",
+        "knobs": {
+          "ground": "#EFE9DD",
+          "ink": "#1B1815",
+          "smoke": "#4A4238",
+          "glow": 0.1
+        }
+      },
+      {
+        "name": "Incense",
+        "knobs": {
+          "smoke": "#E6B98A",
+          "ink": "#F4E3CF",
+          "rise": 0.6,
+          "curl": 1.6,
+          "density": 1.6
+        }
+      },
+      {
+        "name": "Chimney",
+        "knobs": {
+          "lift": 200,
+          "wispScale": 1.6,
+          "softness": 0.8,
+          "rise": 1.6,
+          "erosion": 0.9
+        }
+      }
+    ],
+    "knobNotes": {
+      "ink": "The letters. Warm ivory on the dark ground; near-black for the paper treatment.",
+      "smoke": "The smoke. It is drawn at low strength over the ground, so it never becomes a wall.",
+      "ground": "The sheet behind the word. Near-black by default; a pale paper with dark smoke is the light treatment.",
+      "lift": "How far the smoke climbs above the letters, in design points. The smoke thins out and fades as it rises.",
+      "wispScale": "Scale of the folds: small for tight curls, large for slow broad ones.",
+      "erosion": "How much of the letters' upper edge the smoke takes with it. Zero keeps them crisp.",
+      "density": "How much smoke there is, from a faint haze to a thick, heavy cloud.",
+      "rise": "How fast the smoke climbs and the folds travel up.",
+      "curl": "How much the smoke folds and curls as it rises. Low is a calm, straight plume.",
+      "softness": "0 is crisp-edged smoke with fine filaments. 1 is soft, cloudy smoke.",
+      "grain": "Fine film grain over the whole frame.",
+      "glow": "A soft halo of the smoke colour hugging the letters.",
+      "spread": "How fast the smoke broadens into wide soft clouds as it climbs. Low stays in separate fine plumes.",
+      "clumping": "How much the smoke gathers into dense clumps with thin gaps between. 0 is an even veil."
+    },
+    "coreKnobs": [
+      "ink",
+      "smoke",
+      "lift",
+      "rise"
+    ],
+    "knobGroups": {
+      "Colour": [
+        "ink",
+        "smoke",
+        "ground"
+      ],
+      "Light": [
+        "glow"
+      ],
+      "Shape": [
+        "lift",
+        "wispScale",
+        "erosion",
+        "density",
+        "spread"
+      ],
+      "Motion": [
+        "rise",
+        "curl"
+      ],
+      "Texture": [
+        "softness",
+        "grain",
+        "clumping"
+      ]
+    }
+  }
+}

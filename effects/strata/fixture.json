@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.5, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "ink-replaced", "knobs": { "ink": "#D9A87E" } },
+    { "name": "tilted", "knobs": { "tiltX": 0.7, "tiltY": -0.5 } },
+    { "name": "pale-tall-ridges", "knobs": { "tintFalloff": 0.9, "ridgeHeight": 0.24 } },
+    { "name": "left-shadow-dark-sky", "knobs": { "shadowLean": -0.8, "backGlow": 0 } }
+  ]
+}

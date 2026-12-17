@@ -1,0 +1,46 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "paper": {
+    "group": "Colour",
+    "core": true
+  },
+  "flicker": {
+    "group": "Motion",
+    "core": true
+  },
+  "ribs": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "paperGlow": {
+    "group": "Colour",
+    "core": false
+  },
+  "falloff": {
+    "group": "Light",
+    "core": false
+  },
+  "ambient": {
+    "group": "Light",
+    "core": false
+  },
+  "flameHeight": {
+    "group": "Light",
+    "core": false
+  },
+  "foldDepth": {
+    "group": "Shape",
+    "core": false
+  },
+  "speed": {
+    "group": "Motion",
+    "core": false
+  }
+}

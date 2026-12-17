@@ -1,0 +1,11 @@
+{
+  "times": [0, 1, 4, 768],
+  "knobs": { "drift": 0.5 },
+  "variants": [
+    { "name": "noon-not-dusk", "knobs": { "hour": 12 } },
+    { "name": "exposure-up", "knobs": { "exposure": 0.6 } },
+    { "name": "stars-turned", "knobs": { "hour": 19.6 } },
+    { "name": "sun-left", "knobs": { "sunX": 0.2 } },
+    { "name": "veiled-sun", "knobs": { "discBrightness": 0.2, "glareStrength": 0 } }
+  ]
+}

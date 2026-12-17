@@ -1,0 +1,26 @@
+{
+  "scale": {
+    "group": "Shape",
+    "core": true
+  },
+  "c0": {
+    "group": "Colour",
+    "core": true
+  },
+  "c1": {
+    "group": "Colour",
+    "core": true
+  },
+  "edgeColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "glow": {
+    "group": "Light",
+    "core": false
+  },
+  "speed": {
+    "group": "Motion",
+    "core": false
+  }
+}

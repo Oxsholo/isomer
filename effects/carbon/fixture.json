@@ -1,0 +1,11 @@
+{
+  "times": [0, 2, 5],
+  "knobs": { "tiltX": 0.25, "tiltY": 0.12 },
+  "variants": [
+    { "name": "blue-carbon", "knobs": { "tint": "#1F4C9A" } },
+    { "name": "coarse-weave", "knobs": { "weave": 13 } },
+    { "name": "flat-print", "knobs": { "relief": 0 } },
+    { "name": "diagonal", "knobs": { "weaveAngle": 45 } },
+    { "name": "tilted", "knobs": { "tiltX": -0.7, "tiltY": -0.4 } }
+  ]
+}

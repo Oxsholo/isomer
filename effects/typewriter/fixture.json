@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.18, 0.36, 0.68, 1.1, 1.8, 2.6, 4, 7],
+  "knobs": {},
+  "variants": [
+    { "name": "clean-ribbon", "knobs": { "wear": 0, "unevenness": 0 } },
+    { "name": "slow-typing", "knobs": { "speed": 2 } }
+  ]
+}

@@ -1,0 +1,24 @@
+name: hangingText
+kind: micro
+knobs:
+  ink: { type: color, default: "#E8DBB8", group: Colour, core: true }
+  kick: { type: float, default: 240, min: -1000, max: 1000, group: Interaction, core: true }
+  fontSize: { type: float, default: 48, min: 24, max: 80 }
+inputs: [time, kick, scroll]
+poster: { t: 0.25 }
+live:
+  inputs: { kick: scroll.velocity }
+motion:
+  pendulum: { stiffness: 30, dampingRatio: 0.2 }
+animations:
+  angle: [{ spring: pendulum, from: 0, to: 0, initialVelocity: "kick * 0.3" }]
+scene:
+  - rect: { id: chain, w: 1, h: 48, y: -64, fill: ink, rotate: angle, anchor: [0.5, 0] }
+  - text: { id: glyph, string: "O", font: Mona Sans, sizePts: fontSize, weight: 600, w: 50, h: 58, y: -11, fill: ink, rotate: angle, anchor: [25, -48] }
+platforms:
+  ios: { view: HangingTextView }
+  web: { mount: dom }
+fixture:
+  parity: geometry
+  times: [0, 0.2, 0.5, 1, 4]
+  variants: [{ name: reverse, knobs: { kick: -240 } }]

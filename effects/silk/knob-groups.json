@@ -1,0 +1,42 @@
+{
+  "light": {
+    "group": "Colour",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": true
+  },
+  "foldSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "highlightWhite": {
+    "group": "Colour",
+    "core": false
+  },
+  "lampHeight": {
+    "group": "Light",
+    "core": false
+  },
+  "foldDepth": {
+    "group": "Shape",
+    "core": false
+  },
+  "bend": {
+    "group": "Shape",
+    "core": false
+  },
+  "breathing": {
+    "group": "Motion",
+    "core": false
+  }
+}

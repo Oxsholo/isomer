@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.08, 0.16, 0.25, 0.35, 0.5, 0.8, 1.5],
+  "knobs": {},
+  "variants": [
+    { "name": "softer", "knobs": { "stiffness": 60 } },
+    { "name": "late-stagger", "knobs": { "stagger": 0.2 } }
+  ]
+}

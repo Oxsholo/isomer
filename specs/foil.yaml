@@ -1,0 +1,118 @@
+name: foil
+kind: surface
+description: Fine concentric and radial engraving in silver security foil. A narrow band of diffraction follows the light across a neutral metal card.
+surface: { transparent: true }
+poster: { t: 2 }
+knobs:
+  bandHue:      { type: float, default: 0.55, min: 0.05, max: 0.85, group: Colour, core: true }
+  foilColor:    { type: color, default: "#B5B8BB", group: Colour, core: true }
+  bandWidth:    { type: float, default: 0.075, min: 0.035, max: 0.14, group: Light, core: true }
+  sheen:        { type: float, default: 0.65, min: 0.15, max: 1, group: Light }
+  lineDensity:  { type: float, default: 1, min: 0.55, max: 1.7, group: Shape, core: true }
+  patternScale: { type: float, default: 1, min: 0.65, max: 1.5, group: Shape }
+  ringsVsRays:  { type: float, default: 0.3, min: 0, max: 1, group: Shape }
+  grain:        { type: float, default: 0.35, min: 0, max: 0.8, group: Texture }
+  tiltDepth:    { type: float, default: 1, min: 0, max: 1.8, group: Interaction }
+  bandFollow:   { type: float, default: 0.7, min: 0, max: 1.4, group: Interaction }
+inputs: [time, size, { name: tiltX, default: 0.22 }, { name: tiltY, default: -0.14 }]
+live:
+  inputs: { tiltX: tilt.x, tiltY: tilt.y }
+  follow: { stiffness: 1200, dampingRatio: 1 }
+fixture:
+  times: [0, 2, 5]
+  variants:
+    - { name: pale-gold, knobs: { foilColor: "#D4C8A5", bandHue: 0.1 } }
+    - { name: raking-light, knobs: { tiltX: -0.65, tiltY: 0.35 } }
+    - { name: fine-rays, knobs: { ringsVsRays: 0.85, lineDensity: 1.5 } }
+    - { name: wide-band, knobs: { bandWidth: 0.14 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    float foil_hash(vec2 p) {
+      uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+      q = q * 1664525u + 1013904223u;
+      q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+      q = q ^ (q >> 16u);
+      q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+      q = q ^ (q >> 16u);
+      return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // Range reduction and a degree-eleven sine. Every line-family coordinate uses this polynomial.
+    float foil_sin(float a) {
+      float x = a - 6.28318530718 * floor((a + 3.14159265359) / 6.28318530718);
+      x = x > 1.57079632679 ? 3.14159265359 - x : x;
+      x = x < -1.57079632679 ? -3.14159265359 - x : x;
+      float z = x * x;
+      return x * (1.0 - z * (0.16666666667 - z * (0.00833333333 - z * (0.000198412698 - z * (0.000002755732 - z * 0.000000025052)))));
+    }
+    // Polynomial atan2 keeps angular line spacing independent of hardware transcendental precision too.
+    float foil_angle(vec2 p) {
+      vec2 a = abs(p);
+      float z = min(a.x, a.y) / max(max(a.x, a.y), 0.00001);
+      float z2 = z * z;
+      float th = z * (0.999866 - z2 * (0.3302995 - z2 * (0.180141 - z2 * (0.085133 - z2 * 0.0208351))));
+      th = a.y > a.x ? 1.57079632679 - th : th;
+      th = p.x < 0.0 ? 3.14159265359 - th : th;
+      return p.y < 0.0 ? -th : th;
+    }
+    float foil_box(vec2 p, vec2 halfSize, float radius) {
+      vec2 q = abs(p) - halfSize + vec2(radius);
+      return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - radius;
+    }
+    vec3 foil_hue(float h) {
+      vec3 wave = abs(fract(vec3(h) + vec3(0.0, 0.6666666667, 0.3333333333)) * 6.0 - 3.0);
+      return mix(vec3(0.27), clamp(wave - 1.0, 0.0, 1.0), 0.73);
+    }
+    vec4 foil(vec2 uv, vec2 size, float t, float tiltX, float tiltY, float bandHue, vec3 foilColor, float bandWidth, float sheen, float lineDensity, float patternScale, float ringsVsRays, float grain, float tiltDepth, float bandFollow) {
+      float span = max(min(size.x, size.y), 1.0);
+      vec2 pt = (uv - vec2(0.5)) * size;
+      float radius = min(22.0, span * 0.075);
+      float edge = foil_box(pt, size * 0.5 - vec2(1.0), radius);
+      float alpha = 1.0 - smoothstep(-0.35, 0.5, edge);
+      if (alpha <= 0.0) { return vec4(0.0); }
+      vec2 tilt = clamp(vec2(tiltX, tiltY), -1.0, 1.0) * tiltDepth;
+      vec2 p = (pt - vec2(size.x * 0.16, 0.0)) / (span * patternScale);
+      float rho = max(length(p), 0.00001);
+      float th = foil_angle(p);
+      // Interlaced scalloped rings and radial fans, engraved into the same continuous sheet.
+      float petals = foil_sin(th * 9.0) * 0.028 + foil_sin(th * 15.0 + rho * 5.0) * 0.012;
+      float ringPhase = (rho + petals * smoothstep(0.04, 0.18, rho)) * 72.0 * lineDensity;
+      float radialCount = floor(42.0 * lineDensity + 0.5);
+      float rayPhase = th * radialCount / 6.28318530718 + foil_sin(rho * 13.0) * 0.75;
+      float ringWave = foil_sin(ringPhase * 6.28318530718);
+      float rayWave = foil_sin(rayPhase * 6.28318530718);
+      float ringPitch = span * patternScale / (72.0 * lineDensity);
+      float ring = mix(0.30, smoothstep(0.40, 0.88, ringWave), smoothstep(1.8, 3.3, ringPitch));
+      float rayPitch = rho * span * patternScale * 6.28318530718 / radialCount;
+      float rays = mix(0.30, smoothstep(0.40, 0.88, rayWave), smoothstep(1.8, 3.3, rayPitch)) * smoothstep(0.05, 0.16, rho);
+      float engraving = mix(ring, rays, ringsVsRays);
+      float cross = ring * rays;
+      float angularLight = foil_sin(th * 2.0 + 0.5 + tilt.x * 1.3);
+      float facet = 0.5 + angularLight * 0.5;
+      float diagonal = (pt.x * 0.87 + pt.y * 0.49) / span;
+      float move = tilt.x * 0.48 + tilt.y * 0.32;
+      float bandD = diagonal - 0.05 - move * bandFollow;
+      float band = 1.0 - smoothstep(bandWidth * 0.18, bandWidth, abs(bandD));
+      float broad = 1.0 - smoothstep(0.04, 0.85, abs(diagonal - move - 0.12));
+      float glint = 1.0 - smoothstep(0.006, 0.026, abs(diagonal - move + 0.16));
+      float tooth = foil_hash(floor(uv * size * 3.0)) - 0.5;
+      // Most of the card stays silver. Only the narrow band traverses a short interval of hue.
+      vec3 col = foilColor * (0.61 + 0.20 * facet + 0.14 * broad * sheen);
+      col *= 0.88 + 0.12 * engraving;
+      col += vec3((engraving - 0.4) * (0.05 + sheen * 0.12) * (0.25 + facet * 0.75));
+      col += vec3(cross * 0.025);
+      vec3 diffraction = foil_hue(bandHue + clamp(bandD / bandWidth, -1.0, 1.0) * 0.055);
+      col = mix(col, col * 0.46 + diffraction * (0.40 + engraving * 0.32), band * 0.82);
+      col += vec3(glint * sheen * 0.29 + broad * sheen * 0.07);
+      // A fine stamped border and a polished die-cut edge.
+      float inset = foil_box(pt, size * 0.5 - vec2(10.0), max(radius - 9.0, 2.0));
+      float border = 1.0 - smoothstep(0.25, 0.65, abs(inset));
+      col -= border * 0.12;
+      col += (1.0 - smoothstep(0.0, 1.2, abs(edge + 0.8))) * 0.18;
+      col += tooth * grain * 0.10;
+      return vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#090A0C" }

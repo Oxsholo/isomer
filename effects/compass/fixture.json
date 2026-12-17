@@ -1,0 +1,13 @@
+{
+  "times": [0, 0.08, 0.18, 0.35, 0.7, 1.4, 3],
+  "knobs": {},
+  "variants": [
+    { "name": "brass-tip", "knobs": { "accent": "#CBA25D" } },
+    { "name": "large-dial", "knobs": { "diameter": 312 } },
+    { "name": "heavy-needle", "knobs": { "weight": 3 } },
+    { "name": "west", "knobs": { "heading": -1.5707963 } },
+    { "name": "pale-dial", "knobs": { "accent": "#702C2A" } },
+    { "name": "lamp-east", "knobs": { "lightAngle": 120 } },
+    { "name": "loose-swing", "knobs": { "damping": 0.3 } }
+  ]
+}

@@ -1,0 +1,31 @@
+name: pendulumCard
+kind: micro
+description: "Test fixture for scene rotation (G10): a letter card on a pin, swinging on a spring. Not an effect."
+knobs:
+  card:       { type: color, default: "#F2E6C9" }
+  ink:        { type: color, default: "#2B2B33" }
+  pin:        { type: color, default: "#C0392B" }
+  startAngle: { type: float, default: 28, min: -60, max: 60 }   # degrees the card is let go from
+  stiffness:  { type: float, default: 34, min: 5, max: 200 }
+  damping:    { type: float, default: 0.12, min: 0, max: 1.5 }
+inputs: [time]
+motion:
+  sway: { stiffness: stiffness, dampingRatio: damping }
+animations:
+  swing:
+    - { spring: sway, from: startAngle, to: 0 }
+# The pin is a circle at (0, -112) from the screen centre. Every piece of the card rotates by the same angle about
+# the pin, so each piece's anchor is the pin's position inside that piece's own box: the pin minus the box's top-left
+# corner. The board (180 x 250, centred at the origin) has its corner at (-90, -125), so its anchor is [90, 13].
+scene:
+  - rect: { id: board, w: 180, h: 250, radius: 14, fill: card, rotate: swing, anchor: [90, 13] }
+  # the letter T: a bar (110 x 30, centred at (0, -70)) over a stem (34 x 160, centred at (0, 25))
+  - rect: { id: bar, w: 110, h: 30, radius: 4, fill: ink, y: -70, rotate: swing, anchor: [55, -27] }
+  - rect: { id: stem, w: 34, h: 160, radius: 4, fill: ink, y: 25, rotate: swing, anchor: [17, -57] }
+  - circle: { id: pinHead, d: 16, fill: pin, y: -112 }
+platforms:
+  ios: { view: PendulumCardView }
+  web: { mount: dom }
+fixture:
+  times: [0, 0.15, 0.4, 0.9, 1.6]
+  variants: [{ name: heavier, knobs: { stiffness: 12 } }]

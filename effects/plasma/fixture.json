@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.5, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "hue-shift", "knobs": { "hue": 0.33 } },
+    { "name": "scale-doubled", "knobs": { "scale": 5 } }
+  ]
+}

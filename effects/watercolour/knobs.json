@@ -1,0 +1,1 @@
+{ "pigment": "#467B70", "secondPigment": "#536E8C", "paper": "#F3EEE3", "bleed": 1.2, "edgeRing": 0.65, "edgeWidth": 1.8, "flowSpeed": 1.0, "dryTime": 2.8, "granulation": 0.2, "paperTooth": 0.6, "pigmentLoad": 0.72, "bloom": 0.5, "washVariation": 0.8, "sizeScale": 1.0 }

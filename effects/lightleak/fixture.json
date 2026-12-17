@@ -1,0 +1,12 @@
+{
+  "times": [0, 1.5, 4, 6, 10],
+  "knobs": {},
+  "variants": [
+    { "name": "green-leak", "knobs": { "leak": "#3FD07A" } },
+    { "name": "from-the-right", "knobs": { "edge": 0 } },
+    { "name": "strong-leak", "knobs": { "strength": 1.6 } },
+    { "name": "grain-off", "knobs": { "grain": 0 } },
+    { "name": "one-bloom", "knobs": { "count": 1 } },
+    { "name": "no-frame", "knobs": { "frame": 0 } }
+  ]
+}

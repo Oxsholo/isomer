@@ -1,0 +1,11 @@
+{
+  "times": [0, 0.6, 1.5, 3, 5, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "paper-light", "knobs": { "ground": "#EFE9DD", "ink": "#1B1815", "smoke": "#4A4238" } },
+    { "name": "no-smoke", "knobs": { "density": 0.3, "lift": 60 } },
+    { "name": "tall-curl", "knobs": { "lift": 220, "curl": 1.5, "wispScale": 1.5 } },
+    { "name": "broad-clumpy", "knobs": { "spread": 3, "clumping": 1.8, "softness": 1 } },
+    { "name": "fine-crisp", "knobs": { "spread": 0.6, "clumping": 0.2, "softness": 0.15, "wispScale": 0.75 } }
+  ]
+}

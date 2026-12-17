@@ -1,0 +1,9 @@
+{
+  "times": [0, 2, 6, 12],
+  "knobs": {},
+  "variants": [
+    { "name": "night-map", "knobs": { "paper": "#152C40", "line": "#E8F0EF", "tint": 0.08 } },
+    { "name": "hill-shade-off", "knobs": { "hillShade": 0 } },
+    { "name": "wide-interval", "knobs": { "interval": 60 } }
+  ]
+}

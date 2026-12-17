@@ -1,0 +1,46 @@
+{
+  "baseColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "tintSpread": {
+    "group": "Colour",
+    "core": false
+  },
+  "sheen": {
+    "group": "Light",
+    "core": false
+  },
+  "count": {
+    "group": "Shape",
+    "core": true
+  },
+  "pieceSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "spreadAngle": {
+    "group": "Shape",
+    "core": false
+  },
+  "gravity": {
+    "group": "Motion",
+    "core": false
+  },
+  "drag": {
+    "group": "Motion",
+    "core": false
+  },
+  "flipRate": {
+    "group": "Motion",
+    "core": false
+  },
+  "duration": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

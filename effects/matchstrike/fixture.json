@@ -1,0 +1,11 @@
+{
+  "times": [0, 0.08, 0.15, 0.3, 0.6, 1.2, 2.5],
+  "knobs": {},
+  "variants": [
+    { "name": "gas-blue", "knobs": { "accent": "#A8C6FF" } },
+    { "name": "straight-up", "knobs": { "lean": 0 } },
+    { "name": "no-flare", "knobs": { "flare": 0 } },
+    { "name": "candle", "knobs": { "flameKelvin": 1000, "airGlow": 0.25, "flameWidth": 9.5 } },
+    { "name": "tall-flame", "knobs": { "flameHeight": 58, "flameWidth": 10, "blueZone": 3 } }
+  ]
+}

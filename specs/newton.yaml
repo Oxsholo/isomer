@@ -1,0 +1,136 @@
+name: newton
+kind: background
+poster: { t: 0.8 }
+settleAt: 11
+description: Press on dark glass and Newton's rings bloom around the finger, the faint interference colours of two panes touching. They spread the longer you hold and relax when you let go. Physical colour, never a rainbow.
+knobs:
+  # The glass at rest. Near-black; the rings and the contact highlight are the only light.
+  glass:         { type: color, default: "#0A0B0D" }
+  # Radius in points of the dark spot where the panes touch, at full pressure after a long hold.
+  contactRadius: { type: float, default: 9.0, min: 2.0, max: 48.0 }
+  # Ring spacing in points: how far out from the contact the second ring sits. Larger is a softer, wider bloom.
+  ringScale:     { type: float, default: 44.0, min: 8.0, max: 80.0 }
+  # Mass stays 1. A heavier press divides the spring stiffness, so the rings take longer to bloom.
+  weight:        { type: float, default: 1.0, min: 0.4, max: 3.0 }
+  dampingRatio:  { type: float, default: 0.72, min: 0.35, max: 1.2 }
+  grain:         { type: float, default: 0.5, min: 0.0, max: 1.0 }
+# px, py: the contact point, 0..1 with y up like uv. pressure: 0..1, how hard the press is; t is seconds since
+# the press started, so in test mode the rings bloom from the shader spring at pressure 1.
+inputs: [time, size, { name: px, default: 0.5 }, { name: py, default: 0.5 }, { name: pressure, default: 1.0 }]
+fixture:
+  times: [0, 0.1, 0.3, 0.8, 2.0]
+  variants:
+    - { name: contact-moved, knobs: { px: 0.34, py: 0.64 } }
+    - { name: tighter-rings, knobs: { ringScale: 30.0 } }
+shader:
+  lang: glsl
+  geometry: sizePts   # the vec2 called size is in points on both sides
+  helpers: [spring]
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Newton (Isomer original). Body shared by the web and Metal versions; see newton.metal for the port.
+    // Kind: background. Inputs: time (seconds since the press began), size (points), px and py (the contact
+    // point, 0..1 with y up), pressure (0..1). All three are knob-shaped floats in test mode.
+    // Rules: highp only, integer hashes only, no derivatives or textures, no loops,
+    // uv is 0..1 with y up on both sides, returns premultiplied colour.
+    // Two panes of glass with a thin air gap. Pressing closes the gap around the contact; where it is a few
+    // hundred nanometres the light reflected from both faces interferes, at three wavelengths like Oxide.
+    // Every ring edge is a smooth function (cos, exp), so no comparison can flip between the two sides.
+    float newton_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // Reflectance of an air gap between two panes (index 1.5) at one wavelength in nm: Oxide's two-beam Airy
+    // sum with r1 = 0.2 (glass to air) and r2 = -0.2 (air to glass). opd is the optical path, twice the gap.
+    // Real light is a band of wavelengths, so the fringes fade as the gap grows: a few rings, then plain glass.
+    // Returned relative to the plain-glass mean (0.0799), so 1 is no interference, 0 is the touching spot.
+    float newton_film(float opd, float lambda) {
+        float vis = exp(-(opd * opd) / 3600000.0);
+        float c = cos(6.2831853 * opd / lambda) * vis;
+        float num = 0.04 + 0.04 - 2.0 * 0.04 * c;
+        float den = 1.0 + 0.0016 - 2.0 * 0.04 * c;
+        return (num / den) / 0.0799;
+    }
+    // Smooth value noise, 0..1, for the panes' own unevenness. Only integer lattice corners enter the hash,
+    // and it is continuous across cells, so a floor() that lands differently on the two sides changes nothing.
+    float newton_noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        float a = newton_hash(i);
+        float b = newton_hash(i + vec2(1.0, 0.0));
+        float c = newton_hash(i + vec2(0.0, 1.0));
+        float d = newton_hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    }
+    vec4 newton(vec2 uv, vec2 size, float t, float px, float py, float pressure, vec3 glass, float contactRadius, float ringScale, float weight, float dampingRatio, float grain) {
+        vec2 pt = uv * size;
+        float clock = max(t, 0.0);
+        // The press: a spring with mass 1 (heavier divides stiffness), then a slow creep while held.
+        float mass = clamp(weight, 0.4, 3.0);
+        float push = isomer_spring(clock, 110.0 / mass, clamp(dampingRatio, 0.35, 1.2));
+        float p = max(clamp(pressure, 0.0, 1.0) * push, 0.0);
+        float hold = 1.0 - exp(-clock / 1.6);
+        float closed = min(p, 1.0);
+
+        // Offset from the contact in points. A pane is never equally stiff both ways, so the rings are faintly oval.
+        vec2 contact = vec2(px, py) * size;
+        vec2 d = pt - contact;
+        float r = length(d * vec2(0.93, 1.0));
+        // The dark spot where the panes touch grows with pressure and with time held.
+        float a = max(contactRadius, 0.0) * p * (0.5 + 0.5 * hold);
+        // Outside it the gap opens, steeply at first where the pane bends over the contact, then as a parabola,
+        // wider the longer you hold. The fringes sit where the path is a whole number of half wavelengths.
+        float spread = max(ringScale, 1.0) * (0.78 + 0.3 * hold) * (0.7 + 0.3 * closed);
+        float x = max(r - a, 0.0) / spread;
+        // Before the panes meet the whole gap is wider by this much, so rings are born at the centre and flow
+        // outward as it closes. 2400 nm of path is past the coherence of white light: nothing shows.
+        float open = 1.0 - closed;
+        float opd = 550.0 * x * (x + 0.25) + 2400.0 * open * open;
+        // Neither pane is perfectly flat, so the gap is a few hundred nanometres off round. The large part is
+        // smooth lobes around the contact (two and three per turn, from the unit direction, no atan seam) whose
+        // shape is set by where on the glass you press, so dragging morphs them; a faint fine part is fixed to
+        // the glass. It is zero where the panes are pressed flat together and full a ring out, so the contact
+        // stays dark and the fringes become smooth irregular contours, as between real panes, never a target.
+        vec2 n = d / max(length(d), 0.001);
+        float c2 = n.x * n.x - n.y * n.y;
+        float s2 = 2.0 * n.x * n.y;
+        float c3 = n.x * (4.0 * n.x * n.x - 3.0);
+        float s3 = n.y * (3.0 - 4.0 * n.y * n.y);
+        vec2 w2 = vec2(newton_noise(contact / 90.0), newton_noise(contact / 90.0 + vec2(31.0, 7.0))) - vec2(0.5);
+        vec2 w3 = vec2(newton_noise(contact / 70.0 + vec2(3.0, 59.0)), newton_noise(contact / 70.0 + vec2(47.0, 13.0))) - vec2(0.5);
+        float lobes = 2.0 * (w2.x * c2 + w2.y * s2) + 1.4 * (w3.x * c3 + w3.y * s3);
+        vec2 turned = vec2(0.8 * pt.x - 0.6 * pt.y, 0.6 * pt.x + 0.8 * pt.y);
+        float fine = newton_noise(turned / 30.0 + vec2(17.0, 5.0)) - 0.5;
+        opd = max(opd + (480.0 * lobes + 300.0 * fine) * (1.0 - exp(-1.2 * x * x)), 0.0);
+        vec3 film = vec3(newton_film(opd, 620.0), newton_film(opd, 540.0), newton_film(opd, 460.0));
+        // Restraint: pull the interference colour toward its own brightness.
+        float luma = dot(film, vec3(0.3, 0.55, 0.15));
+        film = mix(vec3(luma), film, 0.7);
+
+        // The light the rings are seen in: a soft highlight that blooms around the contact with the press.
+        float reach = a + spread * 1.45;
+        float glow = exp(-(r * r) / (2.0 * reach * reach));
+        float light = 0.012 * p * glow;
+        // Linear light added to the glass (squared to roughly linear), then back to roughly sRGB. The fringes
+        // carry the light; the plain reflection between them stays dim.
+        vec3 lin = vec3(1.0, 0.985, 0.955) * light * film * film;
+        vec3 col = sqrt(glass * glass + lin); // isomer: checked lin is a product of non-negative factors (a positive colour, p >= 0, exp, film * film)
+        // A faint broad reflection of the room so the glass reads as glass, brightest toward the top left.
+        vec2 c = (uv - vec2(0.18, 0.92)) * vec2(size.x / max(size.y, 1.0), 1.0);
+        col += vec3(0.014 * exp(-dot(c, c) * 1.6));
+        // Grain: still, three cells to a point, so cell edges never land on a pixel centre at 1x, 2x or 3x.
+        float g = newton_hash(floor(pt * 3.0)) - 0.5;
+        col += vec3(g) * (0.024 * clamp(grain, 0.0, 1.0));
+        col = clamp(col, vec3(0.0), vec3(1.0));
+        float alpha = 1.0;
+        return vec4(col * alpha, alpha);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }   # hand-written page demo, never shipped

@@ -1,0 +1,126 @@
+name: inkdrop
+# Shader micro effects use surface so they can composite over their host.
+kind: surface
+description: A drop of ink falls into clear water, blooms into a branching cloud, then thins away. A quiet loading loop, transparent over the host.
+surface: { transparent: true }
+poster: { t: 2.5 }
+knobs:
+  accent: { type: color, default: "#172D43", group: Colour, core: true }
+  period: { type: float, default: 5.6, min: 3, max: 10, group: Motion, core: true }
+  bloom: { type: float, default: 0.85, min: 0.4, max: 1.4, group: Shape, core: true }
+  fade: { type: float, default: 1, min: 0.4, max: 2, group: Motion, core: true }
+  grain: { type: float, default: 0.16, min: 0, max: 0.6, group: Texture, core: false }
+  # How strong the ink is. Low is a dilute, see-through wash; high is opaque ink that hides the host.
+  concentration: { type: float, default: 1.9, min: 0.8, max: 3.5, group: Colour, core: false }
+  # How far apart the five lobes fan out sideways. Low is one narrow plume; high is a wide, branching cloud.
+  spread: { type: float, default: 0.067, min: 0.02, max: 0.11, group: Shape, core: false }
+  # The dark rolled rim inside each lobe, the ring that real ink makes as it curls. 0 gives soft, flat lobes; high gives hollow, ringed lobes.
+  rim: { type: float, default: 0.75, min: 0.0, max: 1.5, group: Shape, core: false }
+  # How strong the thin tails are that hang below each lobe. 0 removes them.
+  tendrils: { type: float, default: 0.42, min: 0.0, max: 1.0, group: Shape, core: false }
+  # A sideways current in the water. The cloud drifts left or right as it ages while the drop still lands in the middle.
+  current: { type: float, default: 0.0, min: -0.25, max: 0.25, group: Motion, core: false }
+  # How much the edges of the cloud billow and tear as it grows. Low is smooth, rounded lobes; high is ragged and churning.
+  turbulence: { type: float, default: 0.8, min: 0.2, max: 1.8, group: Texture, core: false }
+inputs: [time, size]
+fixture:
+  times: [0, 0.45, 0.9, 1.4, 2.5, 4.2, 5.55, 5.6]
+  variants:
+    - { name: amber-ink, knobs: { accent: "#A2592E" } }
+    - { name: wide-bloom, knobs: { bloom: 1.4 } }
+    - { name: slow-drop, knobs: { period: 9 } }
+    - { name: river-current, knobs: { current: 0.25 } }
+    - { name: narrow-plume, knobs: { spread: 0.02, tendrils: 1.0 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    float inkdrop_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float inkdrop_noise(vec2 p) {
+        vec2 i = floor(p), f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(inkdrop_hash(i), inkdrop_hash(i + vec2(1.0, 0.0)), u.x),
+                   mix(inkdrop_hash(i + vec2(0.0, 1.0)), inkdrop_hash(i + vec2(1.0)), u.x), u.y);
+    }
+    // A descending cap breaks into smaller lobes and narrow curling tendrils.
+    // Each branch is a closed-form density, so frozen frames never need a previous frame.
+    float inkdrop_cloud(vec2 p, float age, float scale, float spread, float rim, float tendrils, float turbulence) {
+        float grow = 1.0 - exp(-age * 4.0);
+        float density = 0.0;
+        for (int i = 0; i < 5; i++) {
+            float fi = float(i);
+            float seed = inkdrop_hash(vec2(fi + 7.0, 13.0));
+            float lane = (fi - 2.0) * spread * grow * scale;
+            float sink = age * (0.14 + seed * 0.08);
+            vec2 centre = vec2(lane + sin(age * 3.0 + fi) * 0.016 * grow, 0.045 - sink + sin(fi * 1.7) * 0.026 * grow);
+            vec2 radii = vec2((0.025 + 0.075 * grow) * (0.65 + seed * 0.65),
+                             (0.013 + 0.07 * grow) * (0.7 + seed * 0.75)) * scale;
+            vec2 q = (p - centre) / radii;
+            // Noise only warps the fluid boundary, not the whole host surface.
+            vec2 warp = vec2(inkdrop_noise(q * 1.8 + vec2(fi * 5.0, -age)),
+                             inkdrop_noise(q * 2.2 + vec2(fi * 9.0, age * 0.5))) - vec2(0.5);
+            q += warp * (0.3 + age * turbulence);
+            q += vec2(inkdrop_noise(q * 6.5 + vec2(fi * 3.0)), inkdrop_noise(q * 5.5 + vec2(fi * 4.0))) * 0.12;
+            float radius = length(q);
+            float boundary = 1.0 - smoothstep(0.87, 1.06, radius);
+            float folds = inkdrop_noise(q * 3.2 + vec2(fi * 7.0, -age * 0.8));
+            float ridge = exp(-abs(radius - 0.72) * 13.0) * smoothstep(-0.6, 0.45, q.y);
+            float core = boundary * (0.13 + folds * 0.65) + ridge * rim;
+            density += core * (0.65 + 0.35 * seed);
+            // Gravity draws each lobe into a thin, wandering tail.
+            float down = centre.y - p.y;
+            float tailLength = (0.04 + age * (0.2 + seed * 0.12)) * scale;
+            float f = clamp(down / max(tailLength, 0.001), 0.0, 1.0);
+            float curl = sin(f * 5.5 + fi + age * 2.0) * (0.012 + 0.018 * age) * scale;
+            float path = centre.x + curl * f;
+            float thin = (0.006 + 0.008 * grow) * scale * (1.0 - f * 0.83);
+            float dx = (p.x - path) / max(thin, 0.001);
+            float tail = exp(-dx * dx * 1.5) * smoothstep(-0.005, 0.025, down)
+                       * (1.0 - smoothstep(tailLength * 0.65, tailLength, down));
+            density += tail * tendrils;
+        }
+        // The narrow stem still connects the original drop to the spreading head.
+        float stemX = p.x - sin(p.y * 32.0 + age * 3.0) * 0.006 * grow;
+        float stem = exp(-stemX * stemX / 0.000035) * smoothstep(-0.05, 0.05, p.y)
+                   * (1.0 - smoothstep(0.085, 0.12, p.y));
+        return density + stem * exp(-age * 5.0) * 0.45;
+    }
+    vec4 inkdrop(vec2 uv, vec2 size, float t, vec3 accent, float period,
+                 float bloom, float fade, float grain, float concentration, float spread, float rim, float tendrils, float current, float turbulence) {
+        float cycle = max(t, 0.0) / clamp(period, 3.0, 10.0);
+        float phase = cycle - floor(cycle);
+        vec2 p = (uv - vec2(0.5)) * size / max(min(size.x, size.y), 1.0);
+        float fall = clamp(phase / 0.16, 0.0, 1.0);
+        float dropY = mix(0.36, 0.08, fall * fall);
+        vec2 drop = p - vec2(0.0, dropY);
+        float taper = 1.0 - 0.62 * clamp((drop.y + 0.025) / 0.065, 0.0, 1.0);
+        float tear = length(vec2(drop.x / (0.018 * taper), drop.y / 0.035));
+        float falling = (1.0 - smoothstep(0.82, 1.03, tear)) * smoothstep(0.0, 0.018, phase)
+                      * (1.0 - smoothstep(0.148, 0.17, phase));
+        float age = max((phase - 0.16) / 0.84, 0.0);
+        float appear = smoothstep(0.15, 0.2, phase);
+        float grow = 1.0 - exp(-age * 4.0);
+        float density = inkdrop_cloud(p - vec2(current * age, 0.0), age, clamp(bloom, 0.4, 1.4), spread, rim, tendrils, turbulence) * appear;
+        float fadeOut = pow(max(1.0 - smoothstep(0.32, 1.0, age), 0.0), clamp(fade, 0.4, 2.0));
+        density *= (1.0 - grow * 0.38) * fadeOut;
+        float ringRadius = 0.02 + age * 0.55;
+        float ringDistance = abs(length(vec2(p.x, (p.y - 0.08) * 4.5)) - ringRadius);
+        float ring = exp(-ringDistance / 0.003) * exp(-age * 22.0) * appear * 0.38;
+        float grit = inkdrop_hash(floor(uv * size * 2.0)) - 0.5;
+        density *= 1.0 + grit * clamp(grain, 0.0, 0.6) * 0.6;
+        float alpha = clamp(1.0 - exp(-density * concentration) + falling * 0.94 + ring, 0.0, 0.97);
+        // Dense ink absorbs more light. Thin edges retain the colour of the same ink.
+        vec3 col = accent * (0.72 + 0.28 * exp(-density));
+        return vec4(col * alpha, alpha);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#777777" }

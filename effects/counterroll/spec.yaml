@@ -1,0 +1,34 @@
+name: counterroll
+kind: micro
+# A 3-digit odometer made of shapes only (no fonts), centred on a black screen. At t=0 the value rolls
+# from `from` to `to`; each digit column springs from its old digit to its new one, columns staggered.
+knobs:
+  from:         { type: float, default: 128, min: 0, max: 999 }   # rounded to an integer, clamped to 0..999
+  to:           { type: float, default: 347, min: 0, max: 999 }   # rounded to an integer, clamped to 0..999
+  stiffness:    { type: float, default: 120, min: 1, max: 2000 }  # = motion.roll.stiffness
+  dampingRatio: { type: float, default: 0.8, min: 0, max: 2 }     # = motion.roll.dampingRatio (a ratio, not SwiftUI's damping)
+  stagger:      { type: float, default: 0.06, min: 0, max: 1 }    # seconds between column starts, left column first
+inputs: [time]
+motion:
+  roll: { stiffness: 120, dampingRatio: 0.8, mass: 1, initialVelocity: 0 }
+# Palette (not a knob): digit d is drawn in palette[d], plain sRGB.
+#   0 #FF5A5F  1 #FF8A3D  2 #FFC23D  3 #A6E05A  4 #3DDC97
+#   5 #2BD9FF  6 #3D8BFF  7 #7C4DFF  8 #C04DFF  9 #FF4FD8
+# Geometry (points): three windows 36x48, radius 8, 8 apart, so the row is 124 wide; window i has its
+#   left edge at -62 + 44 i and its top edge at -24 from the screen centre.
+#   Each window holds a strip of 10 rounded rectangles 36x48, radius 8, stacked with no gap, digit 0 on top.
+#   The strip is clipped to the window's rounded rectangle.
+# Formulas (column i = 0, 1, 2 is hundreds, tens, units; a = digit i of from, b = digit i of to):
+#   p_i(t)  = spring(roll, a, b, 0, t - i * stagger)    (p_i = a while t - i * stagger <= 0)
+#   strip_i = translated up by p_i * 48 points (digit p_i fills the window; overshoot shows the gap past 0 or 9)
+#   Each column rolls straight from a to b, no wrap through 9 -> 0.
+# iOS: Spring(mass: 1, stiffness: k, damping: 2 z sqrt(k), allowOverDamping: true);
+#   p_i = a + spring.value(target: b - a, initialVelocity: 0, time: t - i * stagger).
+# Web: packages/runtime-web/spring.js springValue(spring, a, b, 0, t - i * stagger).
+rules:
+  - "Corners: SwiftUI RoundedRectangle uses style: .circular. CSS border-radius is a circular arc."
+  - "Clip: web window div has overflow: hidden and border-radius: 8px; iOS window uses .clipShape(RoundedRectangle(cornerRadius: 8, style: .circular))."
+  - "No fonts, no shadow, no gradient."
+platforms:
+  ios: { view: CounterRollView }   # apps/showcase-ios/Sources/CounterRollView.swift
+  web: { mount: dom }              # effects/counterroll/web/counterroll.js

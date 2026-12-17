@@ -1,0 +1,12 @@
+{
+  "times": [0, 0.08, 0.18, 0.35, 0.8, 2.5],
+  "knobs": {},
+  "variants": [
+    { "name": "blue-reflection", "knobs": { "accent": "#659DFF" } },
+    { "name": "tall-track", "knobs": { "trackHeight": 54 } },
+    { "name": "empty-track", "knobs": { "progress": 0, "fromProgress": 0 } },
+    { "name": "full-track", "knobs": { "progress": 1, "fromProgress": 1 } },
+    { "name": "cool-window", "knobs": { "windowTint": "#8FB8FF" } },
+    { "name": "low-window", "knobs": { "windowHeight": -0.22, "lampStrength": 0.85 } }
+  ]
+}

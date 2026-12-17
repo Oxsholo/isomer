@@ -1,0 +1,26 @@
+{
+  "metalColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "diameter": {
+    "group": "Shape",
+    "core": true
+  },
+  "detents": {
+    "group": "Shape",
+    "core": true
+  },
+  "knurl": {
+    "group": "Shape",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": false
+  },
+  "dampingRatio": {
+    "group": "Motion",
+    "core": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "times": [0, 3, 6, 11],
+  "knobs": {},
+  "variants": [
+    { "name": "firefly-replaced", "knobs": { "firefly": "#7FD8FF" } },
+    { "name": "fewer", "knobs": { "count": 20 } },
+    { "name": "taller-grass", "knobs": { "grassHeight": 1.3 } },
+    { "name": "tilted", "knobs": { "tiltX": 0.8, "tiltY": -0.5 } }
+  ]
+}

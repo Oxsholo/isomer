@@ -1,0 +1,22 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "rate": {
+    "group": "Motion",
+    "core": true
+  },
+  "spread": {
+    "group": "Shape",
+    "core": true
+  },
+  "fade": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

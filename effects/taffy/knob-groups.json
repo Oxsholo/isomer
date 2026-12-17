@@ -1,0 +1,58 @@
+{
+  "liquid": {
+    "group": "Colour",
+    "core": true
+  },
+  "rim": {
+    "group": "Colour",
+    "core": false
+  },
+  "gloss": {
+    "group": "Light",
+    "core": true
+  },
+  "glow": {
+    "group": "Light",
+    "core": false
+  },
+  "shadow": {
+    "group": "Light",
+    "core": false
+  },
+  "thickness": {
+    "group": "Shape",
+    "core": true
+  },
+  "dropSize": {
+    "group": "Shape",
+    "core": false
+  },
+  "thin": {
+    "group": "Shape",
+    "core": false
+  },
+  "weight": {
+    "group": "Motion",
+    "core": false
+  },
+  "damping": {
+    "group": "Motion",
+    "core": false
+  },
+  "snap": {
+    "group": "Motion",
+    "core": false
+  },
+  "drift": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "trigger": {
+    "group": "Interaction",
+    "core": true
+  }
+}

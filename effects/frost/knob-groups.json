@@ -1,0 +1,50 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "coverage": {
+    "group": "Shape",
+    "core": true
+  },
+  "branchiness": {
+    "group": "Shape",
+    "core": true
+  },
+  "growth": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "frostWhite": {
+    "group": "Colour",
+    "core": false
+  },
+  "glassTone": {
+    "group": "Colour",
+    "core": false
+  },
+  "crystalGlow": {
+    "group": "Light",
+    "core": false
+  },
+  "ragged": {
+    "group": "Shape",
+    "core": false
+  },
+  "boughLength": {
+    "group": "Shape",
+    "core": false
+  },
+  "pioneers": {
+    "group": "Shape",
+    "core": false
+  },
+  "mist": {
+    "group": "Texture",
+    "core": false
+  }
+}

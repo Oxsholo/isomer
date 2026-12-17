@@ -1,0 +1,61 @@
+{
+  "name": "@isomerui/react",
+  "version": "0.1.0",
+  "description": "Isomer effects as React components. One spec, SwiftUI and React, scored at fixed moments in Chromium and iOS Simulator.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oxsholo/isomer.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://isomer.sh",
+  "bugs": {
+    "url": "https://github.com/Oxsholo/isomer/issues"
+  },
+  "keywords": [
+    "react",
+    "swiftui",
+    "shader",
+    "webgl",
+    "animation",
+    "effects"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-runtimes.mjs && node scripts/mark-client.mjs",
+    "prepack": "npm run build",
+    "test:build": "node scripts/test-build.mjs",
+    "test:next": "node test/next-app.mjs",
+    "gen": "node scripts/gen-components.mjs",
+    "readme": "node scripts/readme-knobs.mjs",
+    "test": "node scripts/gen-components.mjs --check && npm run build && node scripts/test-build.mjs && node test/readme.mjs && node test/parity.mjs && node test/frame-parity.mjs && node test/remount.mjs && node test/hosts.mjs && node test/offscreen.mjs && node test/surfaces.mjs --quick && node test/fade.mjs && node test/before-after-checks.mjs && node --test test/hardware/probe.test.mjs && node test/pack.mjs",
+    "test:stress": "node test/offscreen.mjs --all && node test/surfaces.mjs",
+    "test:speed": "node test/surfaces.mjs --speed",
+    "prepublishOnly": "node ../../scripts/release/refuse-working-publish.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.25.0",
+    "playwright": "1.64.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.0"
+  }
+}

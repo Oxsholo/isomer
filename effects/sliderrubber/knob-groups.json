@@ -1,0 +1,26 @@
+{
+  "stiffness": {
+    "group": "Shape",
+    "core": true
+  },
+  "dampingRatio": {
+    "group": "Motion",
+    "core": true
+  },
+  "from": {
+    "group": "Shape",
+    "core": true
+  },
+  "to": {
+    "group": "Shape",
+    "core": true
+  },
+  "thumbColor": {
+    "group": "Colour",
+    "core": false
+  },
+  "fillColor": {
+    "group": "Colour",
+    "core": false
+  }
+}

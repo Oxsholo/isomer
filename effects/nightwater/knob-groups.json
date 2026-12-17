@@ -1,0 +1,22 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "swell": {
+    "group": "Shape",
+    "core": true
+  },
+  "glow": {
+    "group": "Light",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

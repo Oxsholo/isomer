@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.1, 0.22, 0.45, 0.85, 2, 5],
+  "knobs": {},
+  "variants": [
+    { "name": "off", "knobs": { "on": 0, "onFrom": 0 } },
+    { "name": "blue-glass", "knobs": { "accent": "#7495BC", "glassTint": "#BECFE3" } }
+  ]
+}

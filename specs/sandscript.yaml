@@ -1,0 +1,223 @@
+name: sandscript
+kind: background
+poster: { t: 5 }
+settleAt: 8
+description: A word written in wet beach sand with a fingertip. The groove has a darker damp floor and a rounded bottom, a ridge of pushed sand rises on each side and catches a low sun, loose grains crumble off the edges, and the word appears stroke by stroke from left to right. A knob lets a wash of water creep up and soften it. One shot, then still.
+knobs:
+  # The beach sand in full light. "#C9AC7C" is wet golden sand; "#E4D2A6" dry pale sand, "#8E8A82" volcanic grey.
+  sand:        { type: color, default: "#C9AC7C", group: Colour, core: true }
+  # The damp, darker sand at the bottom of the groove, where the finger pressed the water out.
+  damp:        { type: color, default: "#7A5D3F", group: Colour, core: false }
+  # Which way the low sun sits, in degrees: 0 is the right of the frame, 90 the top, 180 the left.
+  sunAngle:    { type: float, default: 135, min: 20, max: 340, group: Light, core: true }
+  # How high the ridges of pushed sand stand beside the groove, and so how brightly they catch the sun.
+  ridge:       { type: float, default: 0.75, min: 0.1, max: 1.6, group: Light, core: false }
+  # The wet glint on the groove walls. 0 is dull, dry-looking damp; 1 glistens.
+  sheen:       { type: float, default: 0.55, min: 0, max: 1, group: Light, core: false }
+  # How deep the finger pressed, in points at the design size.
+  grooveDepth: { type: float, default: 2.1, min: 0.8, max: 3.4, group: Shape, core: true }
+  # Groove width against the lettering: negative narrows the stroke, positive widens it, in design points.
+  grooveWidth: { type: float, default: 0, min: -1.8, max: 1.8, group: Shape, core: false }
+  # How fast the finger crosses the word. 1 takes a little over three seconds.
+  writeSpeed:  { type: float, default: 1, min: 0.5, max: 2, group: Motion, core: true }
+  # How far the tide has come up the frame by the time the word is written: 0 is none, 1 reaches most of the way.
+  wash:        { type: float, default: 0, min: 0, max: 1, group: Motion, core: false }
+  # Size of one grain of sand, in view points.
+  grainSize:   { type: float, default: 0.95, min: 0.6, max: 1.8, group: Texture, core: false }
+  # How uneven the sand is: grain colour, the lumps in the surface and the ragged groove edge.
+  roughness:   { type: float, default: 0.6, min: 0.1, max: 1, group: Texture, core: false }
+  # Loose grains and small clods spilled along the ridges.
+  crumble:     { type: float, default: 0.55, min: 0, max: 1, group: Shape, core: false }
+inputs: [time, size, image]
+text: { string: "Wish you were here", font: Mona Sans, sizePts: 64, weight: 840 }
+live:
+  event: { trigger: press }
+fixture:
+  times: [0, 0.8, 1.8, 2.8, 4, 5, 8]
+  variants:
+    - { name: grey-sand, knobs: { sand: "#8E8A82", damp: "#3A3A3C" } }
+    - { name: tide-in, knobs: { wash: 1 } }
+    - { name: sun-from-below, knobs: { sunAngle: 300, grooveDepth: 3.4 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // Sand Script (Isomer original). Body shared by the web and Metal versions; see sandscript.metal for the port.
+    // Kind: background. The view is the beach; the baked line is the finger's track. Heights live in design points
+    // (the atlas's units); grain and the tide live in view points. One smooth height field built from the signed
+    // distance to the letters: a rounded U groove, a soft low ridge of pushed sand outside it. The normal comes from
+    // that field's own slope (taps wider than an atlas texel, so no staircase), never from a comparison.
+
+    float sandscript_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float sandscript_noise(vec2 p) {
+        vec2 i = floor(p), f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(sandscript_hash(i), sandscript_hash(i + vec2(1.0, 0.0)), u.x),
+                   mix(sandscript_hash(i + vec2(0.0, 1.0)), sandscript_hash(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    vec2 sandscript_dir(float a) {
+        // Reduce the angle to [-pi, pi] before computing the light direction with polynomials.
+        a -= 6.283185307 * floor((a + 3.141592654) / 6.283185307);
+        float a2 = a * a;
+        float sa = a * (1.0 + a2 * (-0.166666667 + a2 * (0.008333333 + a2 *
+                       (-0.000198413 + a2 * (0.000002756 - a2 * 0.000000025)))));
+        float ca = 1.0 + a2 * (-0.5 + a2 * (0.041666667 + a2 *
+                   (-0.001388889 + a2 * (0.000024802 - a2 * 0.000000276))));
+        return vec2(ca, sa);
+    }
+    // Where the finger's edge really lies: the letters' distance plus a ragged, grain-sized wobble.
+    float sandscript_edge(sampler2D image, vec2 p, float rough, float grooveWidth) {
+        float rg = (sandscript_noise(p * 0.55 + vec2(7.0, 3.0)) - 0.5) * 1.5
+                 + (sandscript_noise(p * 1.7 + vec2(1.0, 19.0)) - 0.5) * 0.8
+                 + (sandscript_noise(p * 4.1 + vec2(13.0, 5.0)) - 0.5) * 0.35;
+        return isomer_text(image, p) - grooveWidth + rg * rough;
+    }
+    // Height of the sand against the signed distance d to the finger's edge (negative inside), design points:
+    // a rounded trough with a smooth floor, and a low wide berm of pushed sand just outside the lip.
+    float sandscript_height(float d, float depth, float berm, float rr, float bw) {
+        float trough = smoothstep(-0.35 * rr, rr, -d);
+        float hump = smoothstep(-0.3 * rr, 0.38 * bw, d) * (1.0 - smoothstep(0.38 * bw, bw, d));
+        return -depth * trough + berm * hump;
+    }
+    vec4 sandscript(vec2 uv, vec2 size, float t, sampler2D image, vec3 sand, vec3 damp, float sunAngle, float ridge,
+                    float sheen, float grooveDepth, float grooveWidth, float writeSpeed, float wash, float grainSize,
+                    float roughness, float crumble) {
+        vec2 pt = uv * size;
+        vec4 b = isomer_text_bounds;
+        vec2 span = max(b.zw - b.xy, vec2(1.0));
+        float fit = max(0.05, min(size.x * 0.86 / span.x, (size.y - 40.0) / span.y));
+        vec2 p = (pt - size * 0.5) / fit + (b.xy + b.zw) * 0.5;
+
+        // The tide: a ragged line creeping up from the bottom of the frame, slowly, by the time the word is done.
+        float reach = wash * smoothstep(1.2, 9.0, t);
+        float tideY = reach * size.y * 1.02 + (sandscript_noise(vec2(pt.x / 38.0, 3.0)) - 0.5) * 30.0 * reach
+                    + (sandscript_noise(vec2(pt.x / 9.0, 9.0)) - 0.5) * 7.0 * reach;
+        float wet = smoothstep(0.0, 14.0, tideY - pt.y) * smoothstep(0.0, 0.02, reach);
+        float foam = exp(-(tideY - pt.y - 1.0) * (tideY - pt.y - 1.0) / 6.0) * smoothstep(0.0, 0.15, reach);
+
+        // The finger crossing the word: its track forms behind it, with a little mound of sand riding in front.
+        float dur = 3.4 / writeSpeed;
+        float u = clamp((t - 0.25) / dur, 0.0, 1.0);
+        u = mix(u, u * u * (3.0 - 2.0 * u), 0.3);
+        float front = b.x - 8.0 + (span.x + 30.0) * u;
+        float form = smoothstep(0.0, 1.0, (front - p.x) / 12.0);
+        float mq = front - p.x - 3.0;
+        float mound = exp(-mq * mq / 8.0) * (1.0 - smoothstep(0.97, 1.0, u));
+
+        // Signed distance to the finger's edge, smoothed over taps wider than an atlas texel so the field has no
+        // texel-sized creases; the same taps give its direction.
+        float rough = clamp(roughness, 0.0, 1.0);
+        float cell = max(grainSize, 0.3);
+        float e = 1.1;
+        float d0 = sandscript_edge(image, p, rough, grooveWidth);
+        float dxp = sandscript_edge(image, p + vec2(e, 0.0), rough, grooveWidth);
+        float dxm = sandscript_edge(image, p - vec2(e, 0.0), rough, grooveWidth);
+        float dyp = sandscript_edge(image, p + vec2(0.0, e), rough, grooveWidth);
+        float dym = sandscript_edge(image, p - vec2(0.0, e), rough, grooveWidth);
+        float d = (2.0 * d0 + dxp + dxm + dyp + dym) / 6.0;
+        vec2 g = vec2(dxp - dxm, dyp - dym) / (2.0 * e);
+
+        float depth = grooveDepth * (1.0 - 0.7 * wet) * form;
+        float berm = ridge * grooveDepth * 0.42 * (0.7 + 0.6 * sandscript_noise(p * 0.14 + vec2(2.0, 8.0)));
+        berm *= form * (1.0 - 0.5 * wet);
+        float rr = 4.4 + 2.2 * wet;
+        float bw = 8.5 + 3.0 * wet;
+        float h0 = sandscript_height(d, depth, berm, rr, bw);
+        float dh = (sandscript_height(d + 0.2, depth, berm, rr, bw) - sandscript_height(d - 0.2, depth, berm, rr, bw)) / 0.4;
+        vec2 slope = g * dh;
+        // Sand heaped in front of the finger tilts the surface along x only.
+        slope.x += 0.8 * grooveDepth * mound * (2.0 * mq / 8.0) * smoothstep(1.0, -3.0, d);
+        h0 += 0.8 * grooveDepth * mound * smoothstep(1.0, -3.0, d);
+
+        // The sand's own surface: three octaves of low relief, smooth so they light without stepping.
+        float gs = cell * 1.5;
+        vec2 m1 = vec2(0.8 * pt.x - 0.6 * pt.y, 0.6 * pt.x + 0.8 * pt.y) / (gs * 4.4);
+        vec2 m2 = vec2(0.28 * pt.x + 0.96 * pt.y, -0.96 * pt.x + 0.28 * pt.y) / (gs * 1.9);
+        vec2 m3 = vec2(0.96 * pt.x - 0.28 * pt.y, 0.28 * pt.x + 0.96 * pt.y) / gs;
+        float k1 = sandscript_noise(m1), k2 = sandscript_noise(m2), k3 = sandscript_noise(m3);
+        float k1x = sandscript_noise(m1 + vec2(0.3, 0.0)), k1y = sandscript_noise(m1 + vec2(0.0, 0.3));
+        float k2x = sandscript_noise(m2 + vec2(0.3, 0.0)), k2y = sandscript_noise(m2 + vec2(0.0, 0.3));
+        float k3x = sandscript_noise(m3 + vec2(0.3, 0.0)), k3y = sandscript_noise(m3 + vec2(0.0, 0.3));
+        vec2 micro = rough * vec2((k1x - k1) * 0.10 + (k2x - k2) * 0.20 + (k3x - k3) * 0.26,
+                                  (k1y - k1) * 0.10 + (k2y - k2) * 0.20 + (k3y - k3) * 0.26);
+        vec3 nrm = normalize(vec3(-(slope + micro), 1.0));
+
+        // One low sun.
+        vec2 sd = sandscript_dir(sunAngle);
+        vec3 L = vec3(sd * 0.9211, 0.3894);
+        float tanEl = 0.4228;
+        float diffuse = clamp(dot(nrm, L) / L.z, 0.0, 1.8); // isomer: checked L is vec3(sd * 0.9211, 0.3894) with sd a vec2, so L.z is 0.3894
+        // Shadow of the ridge falling across the groove, toward the side away from the sun.
+        float shade = 0.0;
+        // (The bound is 4 plus a zero Direct3D's compiler cannot see is zero, so it keeps the loop: a cheaper compile.)
+        int steps = 4 + clamp(int(min(-abs(p.x), -1e30) + 1e30), -1, 0);
+        for (int k = 1; k <= steps; k++) {
+            float s = 1.5 * float(k);
+            float dk = sandscript_edge(image, p + sd * s, rough, grooveWidth);
+            float hk = sandscript_height(dk, depth, berm, rr, bw);
+            shade = max(shade, hk - h0 - s * tanEl);
+        }
+        float shadow = smoothstep(0.0, 1.6, shade);
+        float deep = clamp(-h0 / max(grooveDepth, 0.1), 0.0, 1.0);
+
+        // Colour in linear light. Dry sand outside; damp, darker and a little richer sand wherever the finger pressed.
+        vec3 sandL = sand * sand;
+        vec3 dampL = damp * damp;
+        float g1 = sandscript_hash(floor(pt / cell + 0.371));
+        float g2 = sandscript_noise(pt / (cell * 2.3) + 5.3);
+        float g3 = sandscript_noise(pt / (cell * 6.5) + 1.7);
+        float mottle = sandscript_noise(pt / 47.0 + 11.0) * 0.55 + sandscript_noise(pt / 17.0) * 0.45;
+        float tone = 1.0 + rough * (0.17 * (g1 - 0.5) + 0.11 * (g2 - 0.5) + 0.08 * (g3 - 0.5)) + 0.06 * (mottle - 0.5);
+        float sp = sandscript_hash(floor(pt / (cell * 0.8) + 0.613) + vec2(41.0, 17.0));
+        float pale = smoothstep(0.988, 1.0, sp);
+        float dark = smoothstep(0.02, 0.0, sp);
+        float pressed = smoothstep(0.2, -2.6, d) * form;
+        float near = smoothstep(5.0, 0.0, d) * form * 0.18;
+        float damper = clamp(pressed + near + 0.85 * wet, 0.0, 1.0);
+        vec3 albedo = mix(sandL, dampL, damper * 0.85) * tone;
+        albedo = albedo * (1.0 - 0.32 * dark) + sandL * 0.34 * pale;
+        float lit = (0.36 + 0.64 * diffuse * (1.0 - 0.7 * shadow)) * (1.0 - 0.1 * deep);
+        vec3 col = albedo * lit;
+
+        // At most a faint sheen at the very bottom of the groove and on the tide's film: a lift, no highlight.
+        float film = max(deep * pressed, wet * 0.6);
+        col += vec3(0.95, 0.88, 0.74) * film * sheen * (0.035 + 0.03 * g3) * (1.0 - shadow);
+
+        // Loose grains spilled along the ridge.
+        float zone = smoothstep(-1.5, 0.5, d) * smoothstep(9.0, 3.0, d) * form * (0.3 + 0.9 * sandscript_noise(p * 0.11 + vec2(4.0, 1.0)));
+        float cs = cell * 2.1;
+        vec2 cid = floor(pt / cs + 0.271);
+        vec2 cf = pt / cs + 0.271 - cid;
+        float ch = sandscript_hash(cid + vec2(31.0, 7.0));
+        float ch2 = sandscript_hash(cid + vec2(5.0, 91.0));
+        float ch3 = sandscript_hash(cid + vec2(77.0, 13.0));
+        float present = smoothstep(1.0 - 0.45 * crumble, 1.0 - 0.45 * crumble + 0.02, ch);
+        vec2 off = cf - vec2(0.3 + 0.4 * ch2, 0.3 + 0.4 * ch3);
+        float rg = length(off) * cs;
+        float radius = cell * (0.4 + 0.9 * ch2 * ch2);
+        float disc = smoothstep(radius, radius * 0.5, rg);
+        float side = dot(off / max(length(off), 0.001), sd);
+        float crumb = zone * present * disc * crumble;
+        col = col * (1.0 - crumb * 0.3 * (1.0 - side)) + sandL * crumb * (0.16 + 0.55 * max(side, 0.0));
+
+        // Foam at the tide's edge, a thin bright lace.
+        col = mix(col, vec3(0.78, 0.76, 0.7), foam * 0.22 * (0.6 + 0.4 * sandscript_noise(pt / 3.0)));
+
+        // A touch of vignette so the beach holds the eye on the word.
+        vec2 q = uv - 0.5;
+        col *= 1.0 - 0.34 * dot(q, q);
+
+        vec3 outc = sqrt(clamp(col, vec3(0.0), vec3(1.0)));
+        return vec4(outc, 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#C9AC7C" }

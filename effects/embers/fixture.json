@@ -1,0 +1,12 @@
+{
+  "times": [0, 0.12, 0.3, 0.65, 1.2, 2.9, 4.5],
+  "knobs": {},
+  "variants": [
+    { "name": "cold-embers", "knobs": { "accent": "#659DFF" } },
+    { "name": "extinguished", "knobs": { "count": 0 } },
+    { "name": "rising-high", "knobs": { "lift": 2.5 } },
+    { "name": "short-lived", "knobs": { "life": 0.6 } },
+    { "name": "white-hot", "knobs": { "heat": 1, "halo": 0.6 } },
+    { "name": "wide-fan", "knobs": { "spread": 150 } }
+  ]
+}

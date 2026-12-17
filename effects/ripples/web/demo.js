@@ -1,0 +1,25 @@
+// Rain meditation. One contact, one critically damped spring, and the age of the last movement.
+const CSS = `
+@font-face{font-family:'Mona Sans';src:url('../../_shared/fonts/MonaSans-latin.woff2') format('woff2');font-weight:200 900;font-stretch:75% 125%;font-display:block}
+body{background:#070708!important}.rp-stage{position:fixed;inset:0;box-sizing:border-box;padding:32px;display:flex;flex-direction:column;color:#f3f1ec;font-family:'Mona Sans',sans-serif;word-spacing:.05em;-webkit-font-smoothing:antialiased;touch-action:none;cursor:crosshair;outline:none;background:linear-gradient(180deg,#07070860,transparent 24%,transparent 57%,#070708b3 80%,#070708ec)}.rp-stage:focus-visible{box-shadow:inset 0 0 0 2px #d8c1a2}.rp-header{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#b6b1a8}.rp-brand{font-size:20px;font-weight:550;letter-spacing:-.04em;color:#f3f1ec}.rp-copy{text-align:center;margin:auto auto 0;max-width:420px;padding-top:290px}.rp-kicker{font-size:12px;margin:0 0 15px;color:#a6a29b}.rp-title{font-size:clamp(34px,6vw,52px);line-height:1.04;font-weight:560;letter-spacing:-.04em;font-stretch:112%;margin:0}.rp-desc{font-size:14px;line-height:1.7;color:#a6a29b;margin:18px auto 0;max-width:270px}.rp-hint{margin:48px 0 0;font-size:13px;color:#cec6bb;text-align:center}.rp-hint span{display:block;font-size:11px;color:#77756e;margin-top:8px}.rp-light{color:#243238;background:linear-gradient(180deg,#e0e4e360,transparent 24%,transparent 57%,#e0e4e3b3 80%,#e0e4e3ec)}.rp-light .rp-brand,.rp-light .rp-hint{color:#243238}.rp-light .rp-header,.rp-light .rp-kicker,.rp-light .rp-desc,.rp-light .rp-hint span{color:#576268}.rp-light:focus-visible{box-shadow:inset 0 0 0 2px #334c5a}
+@media(min-width:700px){.rp-stage{padding:36px 48px}.rp-copy{padding-top:190px}.rp-hint{margin-top:38px}}@media(max-height:620px){.rp-stage{padding:24px}.rp-copy{padding-top:180px}.rp-title{font-size:35px}.rp-desc{margin-top:12px}.rp-hint{margin-top:30px}}
+`;
+const SCREEN=`<header class="rp-header"><span class="rp-brand">Still</span><span>Rain meditation</span></header><section class="rp-copy"><p class="rp-kicker">A moment to yourself</p><h1 class="rp-title">Let it pass.</h1><p class="rp-desc">Nothing to hold on to.<br>Watch the water find its quiet.</p></section><p class="rp-hint">Tap anywhere<span>Make a ripple. Let it go.</span></p>`;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function follow(pos,vel,target,dt){const w=Math.sqrt(1200),decay=Math.exp(-w*dt);for(const a of ['x','y']){const d=pos[a]-target[a],b=vel[a]+w*d;pos[a]=target[a]+(d+b*dt)*decay;vel[a]=(vel[a]-w*b*dt)*decay;}}
+export default async function demo({canvas,render,knobs,t}){
+  const style=document.createElement('style');style.textContent=CSS;document.head.append(style);
+  const stage=document.createElement('main');stage.className='rp-stage';stage.tabIndex=0;stage.setAttribute('aria-label','Rain meditation. Tap or move to add a drop. Arrow keys move the drop; space adds one.');stage.innerHTML=SCREEN;document.body.append(stage);
+  const hex=(knobs.accent??'#FFB27A').replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255);stage.classList.toggle('rp-light',r*.2126+g*.7152+b*.0722<.4);
+  const fit=()=>{const dpr=devicePixelRatio||1;canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const target={x:knobs.px??.43,y:knobs.py??.48},pos={...target},vel={x:0,y:0};
+  const start=performance.now();let last=start,moved=start-(knobs.moveT??1.4)*1000,raf=0,firstInput=false,beat=0;
+  const drop=(x,y,force=false)=>{firstInput=true;const nx=clamp(x),ny=clamp(y);if(force||Math.abs(nx-target.x)+Math.abs(ny-target.y)>.0001){target.x=nx;target.y=ny;moved=performance.now();}};
+  stage.addEventListener('pointermove',e=>drop(e.clientX/innerWidth,1-e.clientY/innerHeight));
+  stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);drop(e.clientX/innerWidth,1-e.clientY/innerHeight,true);});
+  stage.addEventListener('keydown',e=>{const keys={ArrowLeft:[-.08,0],ArrowRight:[.08,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]};if(e.key===' '||e.key==='Enter'){e.preventDefault();drop(target.x,target.y,true);}else if(keys[e.key]){e.preventDefault();const [x,y]=keys[e.key];drop(target.x+x,target.y+y);}});
+  const frame=now=>{const elapsed=(now-start)/1000;const next=Math.floor(elapsed/5);if(!firstInput&&next!==beat){beat=next;target.x=.5+.24*Math.sin(beat*2.1);target.y=.48+.14*Math.cos(beat*1.7);moved=now;}follow(pos,vel,target,Math.min(.05,(now-last)/1000));last=now;render(elapsed,{...knobs,px:pos.x,py:pos.y,moveT:(now-moved)/1000});raf=requestAnimationFrame(frame);};
+  const apply=()=>{cancelAnimationFrame(raf);fit();if(t!==null||reduce.matches){render(t??4,knobs);}else{last=performance.now();frame(last);}};
+  reduce.addEventListener('change',apply);addEventListener('resize',apply);addEventListener('pagehide',()=>cancelAnimationFrame(raf));apply();await document.fonts.ready;document.title='ready';
+}

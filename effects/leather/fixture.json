@@ -1,0 +1,12 @@
+{
+  "times": [0, 2, 5],
+  "knobs": { "tiltX": 0.15, "tiltY": 0.1 },
+  "variants": [
+    { "name": "tan", "knobs": { "accent": "#B47D4E" } },
+    { "name": "coarse-grain", "knobs": { "grain": 8.5 } },
+    { "name": "flat-panel", "knobs": { "deboss": 0 } },
+    { "name": "tilted", "knobs": { "tiltX": 0.8, "tiltY": -0.5 } },
+    { "name": "low-lamp-deep-pebble", "knobs": { "lampHeight": 0.55, "pebbleRelief": 0.5 } },
+    { "name": "mottled-burnished-bright", "knobs": { "mottle": 0.6, "burnish": 0.8, "lampStrength": 2.2 } }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "period": {
+    "group": "Motion",
+    "core": true
+  },
+  "reach": {
+    "group": "Shape",
+    "core": true
+  },
+  "dry": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "lightPosition": {
+    "group": "Light",
+    "core": false
+  },
+  "sparkle": {
+    "group": "Light",
+    "core": false
+  },
+  "waveVariety": {
+    "group": "Shape",
+    "core": false
+  },
+  "rippleSpeed": {
+    "group": "Motion",
+    "core": false
+  },
+  "tideLines": {
+    "group": "Texture",
+    "core": false
+  },
+  "sandRidges": {
+    "group": "Texture",
+    "core": false
+  }
+}

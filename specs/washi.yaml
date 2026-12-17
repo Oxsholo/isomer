@@ -1,0 +1,219 @@
+name: washi
+kind: surface
+description: A card of handmade Japanese paper lit from behind by a warm lamp. Long kozo fibres run through it, its thickness is uneven and cloudy so the light glows brighter where the paper is thin, and its edges are torn into a soft deckle that glows where the fibres thin out, with stray fibres reaching past it. The lamp breathes a little, and moves with tilt or the pointer. Transparent outside the paper.
+surface: { transparent: true }
+poster: { t: 1 }
+knobs:
+  # Colour
+  # The paper under the room's light. A warm off-white by default; a pale indigo or a soft persimmon are dyed washi.
+  paper:             { type: color, default: "#F0E7D6", group: Colour, core: true }
+  # The lamp behind the paper.
+  backlight:         { type: color, default: "#FFE0B0", group: Colour, core: false }
+  # Light
+  # How much light the paper lets through, as a multiple of the default. Low is a heavy, almost opaque sheet; high
+  # is tissue-thin.
+  transmission:      { type: float, default: 1.0, min: 0.3, max: 1.8, group: Light, core: true }
+  # How bright the lamp behind the paper is. 0.2 is a candle far back; 2 is a lamp right behind the sheet.
+  backlightStrength: { type: float, default: 1.0, min: 0.2, max: 2.0, group: Light, core: false }
+  # Shape
+  # How many long fibres show in the sheet. 0 is a smooth, machine-made paper.
+  fibreDensity:      { type: float, default: 0.6, min: 0.0, max: 1.0, group: Shape, core: true }
+  # How long the fibres are, as a multiple of the default.
+  fibreLength:       { type: float, default: 1.0, min: 0.4, max: 2.0, group: Shape, core: false }
+  # How ragged the torn edge is. 0 is a clean cut; 1 is a wide, fibrous deckle.
+  deckle:            { type: float, default: 0.6, min: 0.0, max: 1.0, group: Shape, core: false }
+  # Texture
+  # How uneven the sheet is: cloudy thick and thin patches, glowing where it is thin. 0 is an even sheet.
+  thickness:         { type: float, default: 0.38, min: 0.0, max: 1.0, group: Texture, core: true }
+  # The fine tooth of the paper's surface.
+  grain:             { type: float, default: 0.4, min: 0.0, max: 1.0, group: Texture, core: false }
+  # Interaction
+  # How far the lamp follows the pointer or tilt. 0 holds it behind the middle of the card; 1 puts it right under the
+  # pointer.
+  lightFollow:       { type: float, default: 0.6, min: 0.0, max: 1.0, group: Interaction, core: false }
+# px, py: the pointer, 0..1 of the view with y up. Their rest, up and to the right of the middle, is where the lamp
+# leans when nothing moves it.
+inputs: [time, size, { name: px, default: 0.66 }, { name: py, default: 0.64 }]
+live:
+  inputs: { px: pointer.x, py: pointer.y }
+fixture:
+  times: [0, 1, 3]
+  variants:
+    - { name: indigo-paper, knobs: { paper: "#829BC4" } }
+    - { name: cool-lamp, knobs: { backlight: "#8ABFFF" } }
+    - { name: tissue-thin, knobs: { transmission: 1.8, thickness: 0.9 } }
+    - { name: no-fibres, knobs: { fibreDensity: 0.0 } }
+    - { name: long-kozo, knobs: { fibreLength: 2.0, fibreDensity: 1.0 } }
+    - { name: cut-edge, knobs: { deckle: 0.0 } }
+    - { name: pointer-low-left, knobs: { px: 0.15, py: 0.2 } }
+shader:
+  lang: glsl
+  geometry: sizePts   # the vec2 called size is in points on both sides
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Washi (Isomer original). Body shared by the web and Metal versions; see washi.metal for the port.
+    // Kind: surface, transparent. The view is the sheet: a rounded box filling it with a torn edge, clear outside.
+    // Inputs: time, size (points), px and py (the pointer, 0..1 with y up, knob-shaped in test mode).
+    // Rules: highp only, integer hashes only, no derivatives or textures, uv is 0..1 with y up on both sides,
+    // returns premultiplied colour. No trig at all: fibre directions are normalised hash vectors, and every curve
+    // is a polynomial.
+    //
+    // What you see is the room's light on the front of the sheet plus the lamp's light through it. The sheet's
+    // thickness is a cloudy noise field (handmade paper forms in clumps), plus the long fibres, which are thicker
+    // than the paper round them, and it thins toward the torn edge. Light through falls off with thickness, so thin
+    // patches glow brighter and warmer and the fibres show as fine dark strands against the light; in front light
+    // they are a touch paler than the paper. Each fibre is a gently bent polynomial in its own frame, up to three to a cell
+    // of a grid whose step follows the fibre length, read from the 5 by 5 cells round the pixel.
+
+    vec4 washi_hash4(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return vec4(float(q.x & 65535u), float(q.x >> 16u), float(q.y & 65535u), float(q.y >> 16u)) * (1.0 / 65536.0);
+    }
+    float washi_noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(washi_hash4(i).x, washi_hash4(i + vec2(1.0, 0.0)).x, u.x),
+                   mix(washi_hash4(i + vec2(0.0, 1.0)).x, washi_hash4(i + vec2(1.0, 1.0)).x, u.x), u.y);
+    }
+    // Three octaves, each turned against the last so the lattice never lines up into a grid.
+    float washi_fbm(vec2 p) {
+        float v = washi_noise(p) * 0.55;
+        p = vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y) * 2.03 + vec2(13.0, 7.0);
+        v += washi_noise(p) * 0.3;
+        p = vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y) * 2.01 + vec2(5.0, 29.0);
+        v += washi_noise(p) * 0.15;
+        return v;
+    }
+    float washi_noise1(float x, float row) {
+        float i = floor(x);
+        float f = x - i;
+        float u = f * f * (3.0 - 2.0 * f);
+        return mix(washi_hash4(vec2(i, row)).x, washi_hash4(vec2(i + 1.0, row)).x, u);
+    }
+    // Signed distance to a rounded box centred on the origin, half sizes hb, corner radius rad.
+    float washi_box(vec2 p, vec2 hb, float rad) {
+        vec2 q = abs(p) - (hb - vec2(rad));
+        return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - rad;
+    }
+    // The long fibres at p (points): returns vec2(cover 0..1, how thick, for the light). L is the fibre length,
+    // dens the chance of each of the three fibres in a cell, pw the antialiasing width in points.
+    vec2 washi_fibres(vec2 p, float L, float dens, float pw) {
+        float cell = L * 0.55;
+        vec2 c0 = floor(p / cell);
+        vec2 acc = vec2(0.0);
+        for (int j = -2; j <= 2; j++) {
+            for (int i = -2; i <= 2; i++) {
+                vec2 id = c0 + vec2(float(i), float(j));
+                for (int b = 0; b < 3; b++) {
+                    vec4 h = washi_hash4(id * vec2(1.0, 2.0) + vec2(float(b) * 977.0, float(b)));
+                    float occ = clamp((dens - h.x) * 10.0, 0.0, 1.0);
+                    if (occ > 0.0) {
+                        vec4 k = washi_hash4(id * vec2(1.0, 2.0) + vec2(float(b) * 977.0 + 5003.0, float(b) + 71.0));
+                        // Papermakers shake the mould side to side, so the fibres lean toward the horizontal.
+                        // A few cross fibres hold the longer, mostly horizontal kozo strands together.
+                        vec2 dir = normalize(vec2(1.0, (k.x - 0.5) * 1.6) + vec2(0.0001)); // isomer: checked its x is 1.0001, so it is never the zero vector
+                        if (b == 2) dir = normalize(vec2(k.x - 0.5, 0.65) + vec2(0.0001)); // isomer: checked its y is 0.6501, so it is never the zero vector
+                        vec2 nrm = vec2(-dir.y, dir.x);
+                        vec2 c = (id + vec2(h.y, h.z)) * cell;
+                        vec2 d = p - c;
+                        float u = dot(d, dir);
+                        float hl = L * (0.35 + 0.35 * k.y);
+                        if (abs(u) < hl) {
+                            float bend = (k.z - 0.5) * 0.9 / L;
+                            float along = u / hl;
+                            float wav = washi_noise1(u / (L * 0.12) + k.x * 19.0, h.w * 97.0);
+                            float v = dot(d, nrm) - bend * u * u - (k.x - 0.5) * along * along * along * L * 0.04;
+                            v -= (wav - 0.5) * 0.38;
+                            float wid = mix(0.18, 0.65, k.w * k.w) * (1.0 - along * along) * (0.65 + 0.7 * wav);
+                            float slant = sqrt(1.0 + 4.0 * bend * bend * u * u); // isomer: checked 1 + 4 bend^2 u^2 is at least 1 (each product pairs same-signed factors)
+                            float cv = clamp((wid - abs(v) / slant) / pw + 0.5, 0.0, 1.0) * occ; // isomer: checked slant is the root of 1 + 4 bend^2 u^2, at least 1
+                            if (cv > acc.x) {
+                                acc = vec2(cv, 0.6 + 0.6 * k.w);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return acc;
+    }
+
+    vec4 washi(vec2 uv, vec2 size, float t, float px, float py, vec3 paper, vec3 backlight, float transmission, float backlightStrength, float fibreDensity, float fibreLength, float deckle, float thickness, float grain, float lightFollow) {
+        vec2 pt = uv * size;
+        vec2 hb = size * 0.5;
+        float dk = clamp(deckle, 0.0, 1.0);
+        float pw = 0.5;
+        // The torn edge: the sheet's outline pushed in and out by noise at two scales, more for a wider deckle.
+        float margin = 2.0 + 9.0 * dk;
+        float rad = min(0.05 * min(size.x, size.y), 14.0);
+        float tear = (washi_fbm(pt / 11.0) - 0.5) * 2.2;
+        float sd = washi_box(pt - hb, hb - vec2(margin), rad) + tear * (0.6 + 6.0 * dk);
+        // Inside, how far to the torn edge, in points; the paper thins over the last few points.
+        float din = -sd;
+        float edgeZone = 1.6 + 8.0 * dk;
+        float edgeThin = 1.0 - smoothstep(0.0, edgeZone, din);
+
+        // The fibres, also a little way outside the sheet where they stray past the torn edge.
+        float L = 46.0 * clamp(fibreLength, 0.2, 3.0) * (0.6 + 0.4 * min(size.x, size.y) / 214.0);
+        vec2 fib = washi_fibres(pt, L, clamp(fibreDensity, 0.0, 1.0) * 0.85, pw);
+        // The torn edge is fibrous, not cut: the sheet fades out over a point or two, combed by fine streaks.
+        float comb = washi_noise(pt * vec2(0.9, 0.25)) * 0.5 + washi_noise(pt * vec2(0.25, 0.9) + vec2(9.0, 3.0)) * 0.5;
+        float sheet = clamp((din + (comb - 0.5) * (0.4 + 1.6 * dk)) / (0.5 + 0.7 * dk) + 0.5, 0.0, 1.0);
+        float stray = fib.x * (1.0 - smoothstep(0.0, 3.0 + 6.0 * dk, -din)) * step(0.001, dk) * 0.85;
+        float a = max(sheet, stray);
+        if (a <= 0.0) {
+            return vec4(0.0);
+        }
+
+        // Thickness: cloudy clumps at two scales, stretched a little along the shake, thinner toward the edge,
+        // thicker along a fibre.
+        float tv = clamp(thickness, 0.0, 1.0);
+        float cloud = washi_fbm(pt * vec2(0.03, 0.045) + vec2(3.0, 11.0)) * 0.75 + washi_noise(pt * vec2(0.16, 0.22) + vec2(31.0, 5.0)) * 0.25;
+        // Short, interlocked pulp inside the sheet, beneath the visible long strands. This is material, not film noise.
+        vec2 pulpPt = vec2(pt.x + pt.y * 0.23, pt.y - pt.x * 0.17);
+        pulpPt += vec2(washi_noise(pt / 7.0), washi_noise(pt / 9.0 + vec2(53.0, 11.0))) * 4.0;
+        float pulp = washi_noise(pulpPt * vec2(0.20, 1.7)) * 0.55 + washi_noise(pulpPt * vec2(1.4, 0.13) + vec2(17.0, 43.0)) * 0.45;
+        // Half the fibres are denser than the sheet and show dark against the light; the rest are fine, glassy strands
+        // that let a little more through.
+        float fsign = fib.y > 0.9 ? 0.6 : -0.75;
+        float T = 1.0 + tv * 0.75 * (cloud - 0.5) + 0.085 * (pulp - 0.5) - 0.5 * edgeThin + 0.24 * fib.x * fsign;
+        T = max(T, 0.15);
+
+        // The lamp behind the sheet: a broad glow centred behind the middle, moved toward the pointer by lightFollow,
+        // breathing a little as a flame does.
+        vec2 lc = mix(vec2(0.5, 0.52), clamp(vec2(px, py), vec2(-0.2), vec2(1.2)), clamp(lightFollow, 0.0, 1.0)) * size;
+        vec2 ld = (pt - lc) / max(size.x, size.y);
+        float flick = 1.0 + 0.07 * (washi_noise1(t * 1.3, 3.0) - 0.5) + 0.04 * (washi_noise1(t * 3.7, 7.0) - 0.5);
+        float lamp = clamp(backlightStrength, 0.0, 3.0) * flick * (0.22 + 0.78 / (1.0 + dot(ld, ld) / 0.09));
+
+        vec3 paperL = paper * paper;
+        vec3 backL = backlight * backlight;
+        // Light through: falls off with thickness. Thin paper lets more of the lamp's own warm colour through.
+        float tr = clamp(transmission, 0.0, 3.0);
+        float through = 0.8 * tr * exp(-1.7 * (T - 1.0) / max(tr, 0.05));
+        vec3 throughC = paperL * mix(vec3(1.0), backL * 1.6, 0.4) * mix(vec3(1.0), vec3(1.05, 0.98, 0.86), clamp(1.0 - T, 0.0, 1.0));
+        // Light on the front: the room's light on the paper, a little paler along a fibre.
+        float tooth = washi_noise(pulpPt * 1.7) - 0.5;
+        float front = 0.14 * (1.0 + 0.12 * fib.x + clamp(grain, 0.0, 1.0) * 0.8 * tooth);
+        vec3 col = paperL * mix(vec3(1.0), backL, 0.25) * front + throughC * lamp * through * (1.0 + clamp(grain, 0.0, 1.0) * 0.5 * tooth);
+        // A stray fibre past the edge is lit through like thin paper.
+        col = mix(col, throughC * lamp * 0.9 + paperL * 0.15, clamp(stray - sheet, 0.0, 1.0));
+
+        // A soft shoulder on the brightest light, on luminance so the hue holds: thin edges glow, never clip to yellow.
+        float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        float over = max(lum - 0.7, 0.0);
+        col *= (min(lum, 0.7) + over / (1.0 + over / 0.25)) / max(lum, 0.0001);
+        // To display colour (roughly sRGB), with a faint dither so the glow never bands.
+        float dither = washi_hash4(floor(pt * 3.0) + vec2(301.0, 7.0)).x - 0.5;
+        vec3 outc = sqrt(clamp(col, vec3(0.0), vec3(1.0))) + vec3(dither) * (1.5 / 255.0);
+        return vec4(clamp(outc, vec3(0.0), vec3(1.0)) * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#CAAE8F" }   # poster mean while the first frame draws

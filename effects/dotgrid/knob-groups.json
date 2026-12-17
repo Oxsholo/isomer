@@ -1,0 +1,46 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "restColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "pitch": {
+    "group": "Shape",
+    "core": true
+  },
+  "dotSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "stretch": {
+    "group": "Shape",
+    "core": false
+  },
+  "lift": {
+    "group": "Shape",
+    "core": false
+  },
+  "glow": {
+    "group": "Light",
+    "core": false
+  },
+  "wanderSpeed": {
+    "group": "Motion",
+    "core": false
+  },
+  "relax": {
+    "group": "Shape",
+    "core": false
+  },
+  "reach": {
+    "group": "Interaction",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

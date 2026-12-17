@@ -1,0 +1,205 @@
+name: chalk
+kind: background
+settleAt: 5.5
+description: A headline written in chalk on a slate board. Each letter is drawn in turn, the pen working across the line, so the stroke starts out thin and broken and fills in as the chalk goes down, with a little dust falling from where the stick is working. The slate is dark green-black with faint wipes of old chalk. One shot, then still. A dark accent turns the slate to a whiteboard and the chalk to dark marker, the light treatment.
+knobs:
+  # The chalk. A warm off-white by default. A dark accent (low luminance) is the light treatment: a pale board and
+  # dark pigment on it.
+  accent:  { type: color, default: "#F1EEE4", group: Colour, core: true }
+  # Seconds for the pen to cross the line, left to right.
+  write:   { type: float, default: 2.4, min: 0.6, max: 4.0, group: Motion, core: true }
+  # How much dust falls from the stick as it works. 0 is a clean stick.
+  dust:    { type: float, default: 0.6, min: 0.0, max: 1.0, group: Texture, core: true }
+  # How broken the stroke is (the brief's texture; the shader subset bans that word). 0 is a solid, even line; 1 is a soft stick on rough slate, full of pits and ragged edges.
+  broken:  { type: float, default: 0.6, min: 0.0, max: 1.0, group: Texture, core: true }
+  # The slate's own tooth and the faint ghosts of old chalk, still.
+  grain:   { type: float, default: 0.5, min: 0.0, max: 1.0, group: Texture, core: false }
+  # How light the slate is. Low is a near-black board, high a worn grey-green one. No effect on the whiteboard.
+  slateTone:  { type: float, default: 1.12, min: 0.8, max: 2.0, group: Colour, core: false }
+  # How solidly the chalk covers the slate. Low is a thin, ghostly line; 1 is fully opaque.
+  chalkCover: { type: float, default: 0.94, min: 0.5, max: 1.0, group: Colour, core: false }
+  # How fat the stick is, in design points added round every letter. 0 traces the typeface; high is a bold, blunt stick.
+  chalkWidth: { type: float, default: 0.9, min: 0.0, max: 2.2, group: Shape, core: false }
+  # How unsteady the hand is: how far the outline wanders. 0 is a typeface-perfect hand.
+  shake:      { type: float, default: 1.0, min: 0.0, max: 3.0, group: Shape, core: false }
+  # How much old, wiped-away chalk still shows on the slate as faint streaks. No effect on the whiteboard.
+  ghosts:     { type: float, default: 0.1, min: 0.0, max: 0.35, group: Texture, core: false }
+  # How much fine chalk dust clouds the slate round the finished strokes.
+  chalkHaze:  { type: float, default: 0.12, min: 0.0, max: 0.4, group: Texture, core: false }
+inputs: [time, size, image]
+text: { string: "Today: cardamom buns", font: Mona Sans, sizePts: 64, weight: 700 }
+fixture:
+  times: [0, 0.9, 1.7, 2.8, 5.5]
+  variants:
+    - { name: accent-replaced, knobs: { accent: "#F3D98A" } }
+    - { name: broken-solid, knobs: { broken: 0.0 } }
+    - { name: dust-off, knobs: { dust: 0.0 } }
+    - { name: write-slowed, knobs: { write: 4.0 } }
+    - { name: bold-steady-hand, knobs: { chalkWidth: 2.2, shake: 0.0 } }
+    - { name: pale-slate-ghosts, knobs: { slateTone: 2.0, ghosts: 0.35, chalkCover: 0.6 } }
+shader:
+  lang: glsl
+  geometry: sizePts   # the vec2 called size is in points on both sides
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Chalk (Isomer original). Body shared by the web and Metal versions; see chalk.metal for the port.
+    // Kind: background. The view is the board; the baked line is centred on it, shrunk to fit, grown a little at most.
+    // Inputs: time (a one-shot: blank slate at 0, written by write, the last dust gone by write + 1.3), size
+    // (points) and the text atlas. Rules: highp only, integer hashes only, no derivatives, the atlas read through
+    // isomer_text only, uv is 0..1 with y up on both sides, returns premultiplied colour.
+    //
+    // The letters are a distance field. Chalk lies down where the stroke is dense AND the slate's tooth lets it:
+    // each point has a threshold from the tooth, so the edge breaks up and the body has pits. As the pen passes
+    // the stroke fills from the highest tooth down, which is the dusty, half-there look of chalk being laid.
+
+    // pcg2d, one value per lattice point.
+    float chalk_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // Smooth value noise, 0..1. Only integer lattice corners enter the hash.
+    float chalk_noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        float a = chalk_hash(i);
+        float b = chalk_hash(i + vec2(1.0, 0.0));
+        float c = chalk_hash(i + vec2(0.0, 1.0));
+        float d = chalk_hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    }
+    // The slate's tooth on the view's own point grid, 0..1 and spread out about 0.5: four value-noise scales, two of
+    // them on a turned lattice so nothing lines up with the pixel grid, and one stretched along the line so chalk
+    // dragged across it leaves streaks. A still field.
+    float chalk_tooth(vec2 pt) {
+        vec2 a = vec2(pt.x * 0.857 + pt.y * 0.515, -pt.x * 0.515 + pt.y * 0.857);
+        float n1 = chalk_noise(a / 1.15 + vec2(4.0, 9.0));
+        float n2 = chalk_noise(pt / 2.3 + vec2(21.0, 3.0));
+        float st = chalk_noise(vec2(pt.x / 8.0, pt.y / 1.3) + vec2(7.0, 15.0));
+        float n3 = chalk_noise(a / 5.5 + vec2(2.0, 31.0));
+        float g = 0.34 * n1 + 0.22 * n2 + 0.26 * st + 0.18 * n3;
+        return clamp((g - 0.5) * 2.3 + 0.5, 0.0, 1.0);
+    }
+    vec4 chalk(vec2 uv, vec2 size, float t, sampler2D image, vec3 accent, float write, float dust, float broken, float grain, float slateTone, float chalkCover, float chalkWidth, float shake, float ghosts, float chalkHaze) {
+        vec2 pt = uv * size;
+        float wr = clamp(write, 0.6, 4.0);
+        float dst = clamp(dust, 0.0, 1.0);
+        float tx = clamp(broken, 0.0, 1.0);
+        float gr = clamp(grain, 0.0, 1.0);
+
+        // The line at its own size, centred; shrunk to fit with a margin of 7 percent of the width (at least 18
+        // points), grown by at most 60 percent for a wide board. p is in design points; f is view points per
+        // design point.
+        vec4 b = isomer_text_bounds;
+        vec2 span = max(b.zw - b.xy, vec2(1.0));
+        float margin = max(18.0, 0.07 * size.x);
+        float f = clamp(min((size.x - 2.0 * margin) / span.x, (size.y - 2.0 * margin) / span.y), 0.05, 1.6);
+        vec2 p = (pt - 0.5 * size) / f + 0.5 * (b.xy + b.zw);
+
+        float luma = dot(accent, vec3(0.2126, 0.7152, 0.0722));
+        float white = 1.0 - smoothstep(0.38, 0.52, luma);
+
+        // The board. Slate: dark green-black, lighter toward the middle, with a still tooth. Old chalk wiped away
+        // leaves broad, faint streaks, slightly tilted, that sit in the tooth rather than on top of it.
+        float tooth = chalk_tooth(pt);
+        float rimv = length(uv - vec2(0.5, 0.52));
+        vec3 slate = vec3(0.078, 0.108, 0.097) * (slateTone - 0.5 * rimv * rimv * 2.2);
+        slate *= 1.0 + 0.05 * (chalk_noise(pt / 95.0 + vec2(5.0, 17.0)) - 0.5);
+        slate += (tooth - 0.5) * 0.045 * gr;
+        vec2 rr = vec2(pt.x * 0.9903 + pt.y * 0.139, -pt.x * 0.139 + pt.y * 0.9903);
+        float s1 = chalk_noise(vec2(rr.x / 210.0, rr.y / 26.0) + vec2(3.0, 5.0));
+        float s2 = chalk_noise(vec2(rr.x / 70.0, rr.y / 10.0) + vec2(9.0, 1.0));
+        float wipe = smoothstep(0.5, 0.92, 0.62 * s1 + 0.46 * s2) * (0.25 + 1.0 * smoothstep(0.25, 0.8, tooth));
+        vec3 board = mix(slate + accent * wipe * ghosts * gr, vec3(0.93, 0.93, 0.915) * (1.0 - 0.04 * rimv * rimv * 4.0) - vec3(0.5) * wipe * 0.07 * gr + (tooth - 0.5) * 0.03 * gr, white);
+
+        // The letters: signed distance in view points, dilated half a point (a stick is fatter than a pen).
+        // A hand does not draw a typeface: the outline wanders a little, more on a softer stick, and each letter
+        // sits a hair off the baseline.
+        vec2 wob = (vec2(chalk_noise(p / 12.0 + vec2(5.0, 2.0)), chalk_noise(p / 12.0 + vec2(17.0, 29.0))) - 0.5) * shake;
+        float d0 = isomer_text(image, p + wob * (0.5 + 1.5 * tx));
+        float dv = (d0 - chalkWidth) * f;
+        float base = clamp(0.5 - dv / 1.8, 0.0, 1.0);
+
+        vec3 col = board;
+        // The distance clamps at the atlas spread, so everything beyond it is the same point: only work near a letter.
+        if (d0 < 7.5) {
+            // Which letter this point belongs to: the nearest glyph centre along the line. Its share of the
+            // time is its width, so the pen moves at an even speed across the letters and the gaps.
+            float best = 1.0e9;
+            float gl = b.x;
+            float gw = span.x;
+            float gi = 0.0;
+            for (int i = 0; i < isomer_text_count; i++) {
+                vec4 bx = isomer_text_box[i];
+                float w = max(bx.z - bx.x - 2.0 * isomer_text_spread, 1.0);
+                float l = bx.x + isomer_text_spread;
+                float dd = abs(p.x - (l + 0.5 * w)) / w;
+                if (dd < best) {
+                    best = dd;
+                    gl = l;
+                    gw = w;
+                    gi = float(i);
+                }
+            }
+            float lu = clamp((p.x - gl) / gw, 0.0, 1.0); // isomer: checked gw is span.x or a glyph width, and both are at least 1 (each is a max with 1.0)
+            float lv = clamp((b.w - p.y) / span.y, 0.0, 1.0);
+            float u0 = clamp((gl - b.x) / span.x, 0.0, 1.0);
+            float wl = gw / span.x;
+            // Left to right across a letter, with a lean toward top to bottom, as a hand draws a stem.
+            float q = lu * 0.68 + lv * 0.32;
+            float arrive = wr * (0.96 * u0 + 1.05 * wl * q) + 0.05 * wr * (chalk_hash(vec2(gi, 71.0)) - 0.5);
+            float tau = t - arrive;
+            // How much the stick has laid here: nothing before the pen, full a quarter second after.
+            float lay = smoothstep(0.0, 0.3, tau);
+
+            // Pressure wanders along the line. Tooth sets a threshold per point: chalk takes only where the
+            // stroke is denser than the threshold, so edges break up and the body has pits.
+            float press = 0.84 + 0.36 * chalk_noise(pt / 38.0 + vec2(3.0, 41.0));
+            float pit = chalk_noise(vec2(pt.x / 4.6, pt.y / 1.2) + vec2(13.0, 7.0));
+            float g2 = clamp(0.6 * tooth + 0.4 * (pit - 0.5) * 1.8 + 0.2, 0.0, 1.0);
+            float thr = mix(0.5, 0.12 + 0.98 * g2, tx);
+            float body = base * press * lay;
+            float cov = smoothstep(thr - 0.1, thr + 0.1, body);
+            cov *= 1.0 - 0.45 * tx * smoothstep(0.62, 0.9, pit);
+            // The freshest chalk, just behind the pen, is a touch brighter.
+            float fresh = 1.0 + 0.16 * exp(-max(tau, 0.0) / 0.2) * step(0.0, tau);
+            vec3 chalkCol = mix(accent * (0.82 + 0.2 * chalk_noise(pt / 3.0 + vec2(2.0, 8.0))) * fresh, accent * (0.88 + 0.22 * tooth), 0.4);
+            // A faint haze of dust round the strokes where the chalk has been.
+            float haze = exp(-max(dv, 0.0) / 3.2) * (1.0 - smoothstep(4.5, 7.5, d0)) * lay * chalkHaze * (0.4 + 1.2 * tooth) * (0.4 + 0.6 * tx);
+            col = mix(col, chalkCol, haze);
+            col = mix(col, chalkCol, cov * chalkCover);
+        }
+
+        // Dust: motes dropped by the stick at the pen, a few at a time, falling and fading. Each is a hash-scheduled
+        // soft point, born where the pen was at its birth; none outlives the stroke by more than 1.3 seconds.
+        float motes = 0.0;
+        for (int j = 0; j < 56; j++) {
+            float fj = float(j);
+            if (chalk_hash(vec2(fj, 5.0)) < dst) {
+                float born = (fj + chalk_hash(vec2(fj, 17.0))) / 56.0 * wr;
+                float age = t - born;
+                if (age > 0.0 && age < 1.3) {
+                    vec2 q0 = vec2(b.x + (born / wr) * span.x, b.y + (0.0 + 0.5 * chalk_hash(vec2(fj, 29.0))) * span.y);
+                    float vx = (chalk_hash(vec2(fj, 41.0)) - 0.5) * 16.0;
+                    float vy = chalk_hash(vec2(fj, 53.0)) * 7.0;
+                    vec2 qj = q0 + vec2(vx * age, -vy * age - 0.5 * 100.0 * age * age);
+                    vec2 dq = (p - qj) * f * vec2(1.0, 0.7);
+                    float rj = 1.7 + 2.3 * chalk_hash(vec2(fj, 67.0));
+                    float life = 1.0 - age / 1.3;
+                    motes += exp(-dot(dq, dq) / (rj * rj)) * life * smoothstep(0.0, 0.05, age) * (0.6 + 0.4 * chalk_hash(vec2(fj, 79.0)));
+                }
+            }
+        }
+        col = mix(col, mix(accent, vec3(1.0), 0.05), clamp(motes * 2.0, 0.0, 1.0) * 0.9);
+
+        float a = 1.0;
+        return vec4(clamp(col, vec3(0.0), vec3(1.0)) * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }   # hand-written page demo, never shipped

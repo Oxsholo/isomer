@@ -1,0 +1,156 @@
+name: glitter
+kind: surface
+description: A dense metallic glitter coat in smoky plum. Fine rose-silver flakes cover the whole surface, with a bright rolling band of crisp sparkle that follows the light as the card tilts.
+surface: { transparent: true }
+poster: { t: 2 }
+knobs:
+  base:          { type: color, default: "#342331", group: Colour, core: true }
+  flakeColor:    { type: color, default: "#EBC6D9", group: Colour, core: true }
+  hueSpread:     { type: float, default: 0.12, min: 0.0, max: 1.0, group: Colour, core: false }
+  lampStrength:  { type: float, default: 1.0, min: 0.3, max: 1.8, group: Light, core: true }
+  sheen:         { type: float, default: 0.55, min: 0.0, max: 1.0, group: Light, core: false }
+  glint:         { type: float, default: 0.5, min: 0.0, max: 1.0, group: Light, core: false }
+  flakeSize:     { type: float, default: 1.0, min: 0.7, max: 1.3, group: Shape, core: true }
+  density:       { type: float, default: 1.0, min: 0.55, max: 1.6, group: Shape, core: false }
+  lobeTightness: { type: float, default: 0.5, min: 0.1, max: 0.9, group: Shape, core: false }
+  twinkle:       { type: float, default: 0.35, min: 0.0, max: 1.0, group: Motion, core: false }
+  grain:         { type: float, default: 0.25, min: 0.0, max: 0.8, group: Texture, core: false }
+  tiltDepth:     { type: float, default: 1.0, min: 0.0, max: 1.8, group: Interaction, core: false }
+inputs: [time, size, { name: tiltX, default: 0.0 }, { name: tiltY, default: 0.0 }]
+live:
+  inputs: { tiltX: tilt.x, tiltY: tilt.y }
+  follow: { stiffness: 1200, dampingRatio: 1 }
+fixture:
+  times: [0, 2, 5]
+  knobs: { tiltX: 0.25, tiltY: 0.12 }
+  variants:
+    - { name: gold-on-navy, knobs: { base: "#142239", flakeColor: "#E9C477" } }
+    - { name: density-low, knobs: { density: 0.55 } }
+    - { name: glint-off, knobs: { glint: 0.0 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // One randomly placed flake per cell. Neighbour cells are searched too: a flake
+    // and its glint cross cell boundaries without being clipped into a tile.
+    vec2 glitter_hash(vec2 p) {
+      uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+      q = q * 1664525u + 1013904223u;
+      q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+      q = q ^ (q >> 16u);
+      q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+      q = q ^ (q >> 16u);
+      return vec2(float(q.x) * (1.0 / 4294967296.0), float(q.y) * (1.0 / 4294967296.0));
+    }
+    // Range-reduced polynomial: even the tiny changing facet slopes use the same
+    // arithmetic on both GPUs, never hardware trig feeding a coordinate (rule 17).
+    float glitter_sin(float a) {
+      float x = a - 6.28318530718 * floor((a + 3.14159265359) / 6.28318530718);
+      x = x > 1.57079632679 ? 3.14159265359 - x : x;
+      x = x < -1.57079632679 ? -3.14159265359 - x : x;
+      float z = x * x;
+      return x * (1.0 - z * (0.16666666667 - z * (0.00833333333 - z * (0.000198412698 - z * (0.000002755732 - z * 0.000000025052)))));
+    }
+    float glitter_box(vec2 p, vec2 hb, float rad) {
+      vec2 q = abs(p) - hb + vec2(rad);
+      return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - rad;
+    }
+    vec4 glitter(vec2 uv, vec2 size, float t, float tiltX, float tiltY,
+                 vec3 base, vec3 flakeColor, float hueSpread, float lampStrength,
+                 float sheen, float glint, float flakeSize, float density,
+                 float lobeTightness, float twinkle, float grain, float tiltDepth) {
+      vec2 pt = uv * size;
+      vec2 hb = size * 0.5;
+      float rad = clamp(0.06 * min(size.x, size.y), 10.0, 22.0);
+      float edge = glitter_box(pt - hb, hb, rad);
+      float alpha = clamp(1.0 - edge / 0.75, 0.0, 1.0);
+      if (alpha <= 0.0) return vec4(0.0);
+      vec2 hand = clamp(vec2(tiltX, tiltY), vec2(-1.0), vec2(1.0)) * clamp(tiltDepth, 0.0, 1.8);
+      float span = max(min(size.x, size.y), 1.0);
+      vec2 q = (pt - hb) / span;
+      vec2 lamp = vec2(-0.28, 0.48) + hand * vec2(1.65, 1.3);
+      vec3 light = normalize(vec3(lamp - q * 0.65, 1.8));
+      vec3 view = normalize(vec3(-q * 0.35 + hand * 0.2, 3.0));
+      vec3 halfVector = normalize(light + view); // isomer: checked light and view are normalised from vectors with z = 1.8 and z = 3.0, so their sum has positive z
+      float strength = clamp(lampStrength, 0.3, 1.8);
+      // A broad soft reflection beneath the glitter. No hard stripe, no moving
+      // texture coordinates: the flakes remain embedded in the coating.
+      vec2 coat = halfVector.xy / halfVector.z; // isomer: checked halfVector is normalised from light + view, whose z is positive (from 1.8 and 3.0)
+      vec2 reflected = vec2(coat.x + 0.03, coat.y - 0.07);
+      float gloss = 1.0 / (1.0 + dot(reflected * vec2(4.2, 2.9), reflected * vec2(4.2, 2.9)));
+      float edgeShade = 1.0 - 0.16 * smoothstep(0.14, 0.72, length(q));
+      vec3 colour = base * (0.66 + 0.22 * light.z) * edgeShade;
+      colour += mix(base, vec3(0.72, 0.64, 0.69), 0.26) * (0.26 * clamp(sheen, 0.0, 1.0) * strength * gloss);
+
+      float pitch = 1.4 / sqrt(clamp(density, 0.55, 1.6));
+      vec2 cell = floor(pt / pitch);
+      float width = mix(0.29, 0.18, (clamp(lobeTightness, 0.1, 0.9) - 0.1) / 0.8);
+      float gl = clamp(glint, 0.0, 1.0);
+      for (int iy = -1; iy <= 1; iy++) {
+        for (int ix = -1; ix <= 1; ix++) {
+          vec2 id = cell + vec2(float(ix), float(iy));
+          vec2 place = glitter_hash(id);
+          vec2 facet = glitter_hash(id + vec2(317.0, 911.0));
+          vec2 detail = glitter_hash(id + vec2(677.0, 53.0));
+          vec2 finish = glitter_hash(id + vec2(1223.0, 1877.0));
+          vec2 centre = (id + vec2(0.03) + place * 0.94) * pitch;
+          vec2 delta = pt - centre;
+          // Size is a diameter: the default coat spans 0.7 to 1.3 points.
+          float radius = 0.5 * clamp(flakeSize, 0.7, 1.3) * (0.7 + 0.6 * detail.x);
+          // Keep even the largest, densest star within the searched neighbours.
+          // Shorten its tips rather than cutting them at a cell boundary.
+          float starLength = min(radius * 2.5, pitch * 0.94);
+          float bloomRadius = min(1.0, pitch * 0.94);
+          float reach = max(radius + 0.23, max(starLength, bloomRadius));
+          if (abs(delta.x) < reach && abs(delta.y) < reach) {
+            vec2 localPoint = (centre - hb) / span;
+            // Most facet normals follow a softly curved coating, forming the
+            // rolling band. One in five spans a broader range of normals so
+            // about 2% still catch the lamp away from the band. At the default
+            // lobe width, 25 to 40% light within the band, not a sparse starfield.
+            float phase = glitter_sin(t * (0.38 + detail.y * 0.2) + detail.x * 6.28318530718);
+            vec2 slope = vec2(localPoint.x * 0.44 + localPoint.y * 0.17, 0.11);
+            slope += (facet - vec2(0.5)) * vec2(0.2, 0.95);
+            if (finish.x < 0.2) slope.x = (facet.x - 0.5) * 1.2;
+            slope += clamp(twinkle, 0.0, 1.0) * 0.035 * vec2(phase, phase * (place.y - 0.5));
+            vec3 normal = normalize(vec3(slope, 1.0));
+            float alignment = max(dot(normal, halfVector), 0.0);
+            float lobe = clamp(1.0 - (1.0 - alignment) / (0.5 * width * width), 0.0, 1.0); // isomer: checked width is mix(0.29, 0.18, ...) with the weight in 0..1, so it is at least 0.18
+            lobe *= lobe;
+            // A round, sharp flake with an edge softened over about half a point.
+            float disk = 1.0 - smoothstep(radius - 0.23, radius + 0.23, length(delta));
+            // A persistent metallic fleck, 8 to 12% of the colour range above
+            // its binder. Independent brightness and hue prevent flat speckle.
+            float hue = finish.y * 6.28318530718;
+            vec3 spectrum = vec3(0.64) + 0.36 * vec3(glitter_sin(hue), glitter_sin(hue + 2.09439510239), glitter_sin(hue + 4.18879020479));
+            float spread = clamp(hueSpread, 0.0, 1.0);
+            vec3 tint = mix(flakeColor, spectrum, spread * 0.9);
+            vec3 quietTint = mix(flakeColor, spectrum, 0.08 + spread * 0.34);
+            float quiet = 0.08 + 0.04 * place.x;
+            colour += quietTint * (quiet * disk);
+            tint = mix(tint, vec3(1.0, 0.97, 0.94), 0.24 * lobe * lobe);
+            colour += tint * (disk * lobe * strength * 0.78);
+            // Only the brightest flakes bloom, within a two-point footprint.
+            float bloom = 1.0 - smoothstep(radius * 0.6, bloomRadius, length(delta));
+            colour += tint * (bloom * smoothstep(0.72, 1.0, lobe) * gl * strength * 0.12);
+            // Only the very peak of the alignment lobe throws a faint star.
+            // Its random orientation and sub-point waist avoid a cross-grid.
+            vec2 axisV = place - vec2(0.49); // zero at one hash value: guarded below
+            vec2 axis = dot(axisV, axisV) > 0.0 ? normalize(axisV) : vec2(1.0, 0.0); // isomer: checked the normalize runs only when its vector has a positive length, the test on this line
+            vec2 starPt = vec2(dot(delta, axis), dot(delta, vec2(-axis.y, axis.x)));
+            float alongX = clamp(1.0 - abs(starPt.x) / starLength, 0.0, 1.0);
+            float alongY = clamp(1.0 - abs(starPt.y) / starLength, 0.0, 1.0);
+            float star = alongX * alongX * (1.0 - smoothstep(0.04, 0.27, abs(starPt.y)))
+                       + alongY * alongY * (1.0 - smoothstep(0.04, 0.27, abs(starPt.x)));
+            colour += tint * (star * smoothstep(0.86, 1.0, lobe) * gl * strength * 0.22);
+          }
+        }
+      }
+      // Fine still grain in the binder, far below the contrast of a lit facet.
+      float tooth = glitter_hash(floor(pt * 3.0) + vec2(137.0, 701.0)).x - 0.5;
+      colour += vec3(tooth * clamp(grain, 0.0, 0.8) * 0.016);
+      return vec4(clamp(colour, vec3(0.0), vec3(1.0)) * alpha, alpha);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }

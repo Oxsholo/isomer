@@ -1,0 +1,50 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "flare": {
+    "group": "Light",
+    "core": true
+  },
+  "lean": {
+    "group": "Shape",
+    "core": true
+  },
+  "smoke": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "flameKelvin": {
+    "group": "Colour",
+    "core": false
+  },
+  "blueZone": {
+    "group": "Colour",
+    "core": false
+  },
+  "airGlow": {
+    "group": "Light",
+    "core": false
+  },
+  "flameHeight": {
+    "group": "Shape",
+    "core": false
+  },
+  "flameWidth": {
+    "group": "Shape",
+    "core": false
+  },
+  "sparkCount": {
+    "group": "Shape",
+    "core": false
+  },
+  "swaySpeed": {
+    "group": "Motion",
+    "core": false
+  }
+}

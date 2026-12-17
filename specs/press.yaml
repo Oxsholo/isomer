@@ -1,0 +1,37 @@
+name: press
+kind: micro
+# A 280x160 point card, centred on a black screen, pressed at t=0 and released at t=pressDuration.
+# Scale is the only animated property.
+knobs:
+  color:         { type: color, default: "#7C4DFF" }
+  radius:        { type: float, default: 28, min: 0, max: 80 }          # points, corner radius
+  pressDuration: { type: float, default: 0.25, min: 0, max: 2 }          # seconds held before release
+  pressedScale:  { type: float, default: 0.92, min: 0.5, max: 1 }
+  downStiffness: { type: float, default: 600, min: 1, max: 2000 }        # = motion.down.stiffness
+  downDamping:   { type: float, default: 0.9, min: 0, max: 2 }           # = motion.down.dampingRatio (a ratio, not SwiftUI's damping)
+  upStiffness:   { type: float, default: 220, min: 1, max: 2000 }        # = motion.up.stiffness
+  upDamping:     { type: float, default: 0.55, min: 0, max: 2 }          # = motion.up.dampingRatio
+inputs: [time, press]   # press: down at t=0, up at t=pressDuration; in test mode both are fixed by the knobs
+motion:
+  down: { stiffness: downStiffness, dampingRatio: downDamping }
+  up:   { stiffness: upStiffness, dampingRatio: upDamping }
+# The release retargets a moving spring: the up segment starts from the down spring's value and velocity at
+# pressDuration. Resetting the velocity would put a kink in the curve there.
+animations:
+  scale:
+    - { spring: down, from: 1, to: pressedScale }
+    - { spring: up, at: pressDuration, to: 1, carryVelocity: true }
+scene:
+  - rect: { id: card, w: 280, h: 160, radius: radius, fill: color, scale: scale }
+fixture:
+  times: [0, 0.08, 0.16, 0.25, 0.3, 0.4, 0.6, 1.0]
+  variants:
+    - { name: stiffer-up, knobs: { upStiffness: 440 } }
+    - { name: quick-tap, knobs: { pressDuration: 0.08 } }
+rules:
+  - "Corners: SwiftUI RoundedRectangle uses style: .circular. CSS border-radius is a circular arc; SwiftUI's .continuous is a squircle and does not match it."
+  - "Overdamping: SwiftUI Spring treats damping ratio > 1 as critical unless allowOverDamping: true; always pass true."
+  - "Scale anchor is the card centre on both sides (scaleEffect default anchor, CSS transform-origin 50% 50%)."
+platforms:
+  ios: { view: PressView }
+  web: { mount: dom }

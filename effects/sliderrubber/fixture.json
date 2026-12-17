@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.9, 1.5],
+  "knobs": {},
+  "variants": [
+    { "name": "softer", "knobs": { "stiffness": 100 } },
+    { "name": "less-bounce", "knobs": { "dampingRatio": 0.8 } }
+  ]
+}

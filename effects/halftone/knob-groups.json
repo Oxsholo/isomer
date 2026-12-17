@@ -1,0 +1,42 @@
+{
+  "ink": {
+    "group": "Colour",
+    "core": true
+  },
+  "dotSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "angle": {
+    "group": "Shape",
+    "core": true
+  },
+  "contrast": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "showThrough": {
+    "group": "Colour",
+    "core": false
+  },
+  "focus": {
+    "group": "Light",
+    "core": false
+  },
+  "tone": {
+    "group": "Shape",
+    "core": false
+  },
+  "speed": {
+    "group": "Motion",
+    "core": false
+  },
+  "crispness": {
+    "group": "Texture",
+    "core": false
+  }
+}

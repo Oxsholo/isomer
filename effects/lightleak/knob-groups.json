@@ -1,0 +1,54 @@
+{
+  "leak": {
+    "group": "Colour",
+    "core": true
+  },
+  "edgeTint": {
+    "group": "Colour",
+    "core": false
+  },
+  "film": {
+    "group": "Colour",
+    "core": false
+  },
+  "strength": {
+    "group": "Light",
+    "core": true
+  },
+  "bloomSize": {
+    "group": "Light",
+    "core": false
+  },
+  "hotCore": {
+    "group": "Light",
+    "core": false
+  },
+  "edge": {
+    "group": "Shape",
+    "core": true
+  },
+  "count": {
+    "group": "Shape",
+    "core": false
+  },
+  "streaks": {
+    "group": "Shape",
+    "core": false
+  },
+  "drift": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": true
+  },
+  "dust": {
+    "group": "Texture",
+    "core": false
+  },
+  "frame": {
+    "group": "Texture",
+    "core": false
+  }
+}

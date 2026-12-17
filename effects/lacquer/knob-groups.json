@@ -1,0 +1,42 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "lacquerColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "reflection": {
+    "group": "Light",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": false
+  },
+  "windowSize": {
+    "group": "Light",
+    "core": false
+  },
+  "density": {
+    "group": "Shape",
+    "core": true
+  },
+  "fleckSize": {
+    "group": "Shape",
+    "core": false
+  },
+  "depth": {
+    "group": "Texture",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "tiltDepth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

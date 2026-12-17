@@ -1,0 +1,10 @@
+node_modules
+.DS_Store
+out/
+build/
+effects/*/captures/
+/clips/
+apps/showcase-ios/Info.plist
+# one build at a time: the outputs lock and the unfinished-build marker (packages/checker/lib/outputs.mjs)
+/.isomer-outputs.lock*
+INCOMPLETE

@@ -1,0 +1,11 @@
+{
+  "times": [0, 0.5, 1, 2, 4, 8],
+  "knobs": {},
+  "variants": [
+    { "name": "daylight", "knobs": { "accent": "#C4D9ED" } },
+    { "name": "two-lights", "knobs": { "count": 2 } },
+    { "name": "dense-haze", "knobs": { "haze": 1 } },
+    { "name": "white-cones", "knobs": { "whiteness": 0.7, "cone": 0.1, "glow": 0.8 } },
+    { "name": "upright-lights", "knobs": { "splay": 0, "swing": 0, "falloff": 0.5 } }
+  ]
+}

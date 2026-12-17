@@ -1,0 +1,29 @@
+name: shimmerloader
+kind: micro
+# Three stacked skeleton bars, 280x18 points, radius 9, 16 pt apart, centred on a black screen.
+# A diagonal highlight band sweeps across each bar every `period` seconds. No spring: this effect tests gradients.
+knobs:
+  period:         { type: float, default: 1.4, min: 0.2, max: 10 }       # seconds per sweep
+  baseColor:      { type: color, default: "#2A2A33" }
+  highlightColor: { type: color, default: "#6A6A7A" }                     # centre of the band
+  angle:          { type: float, default: 20, min: -80, max: 80 }         # degrees from horizontal, gradient axis points right and down
+inputs: [time]
+# The band is 120 pt long along the gradient axis. At t = 0 and every multiple of the period it sits fully
+# outside the bar, so the bars are flat base colour; outside the band the gradient holds its end colour.
+scene:
+  - rect: { id: bar0, w: 280, h: 18, radius: 9, y: -34, fill: &band { gradient: { stops: [[baseColor, 0], ["#4A4A58", 0.25], [highlightColor, 0.5], ["#4A4A58", 0.75], [baseColor, 1]], sweep: { period: period, length: 120, angle: angle } } } }
+  - rect: { id: bar1, w: 280, h: 18, radius: 9, fill: *band }
+  - rect: { id: bar2, w: 280, h: 18, radius: 9, y: 34, fill: *band }
+fixture:
+  times: [0, 0.2, 0.5, 0.7, 1.0, 1.3, 1.4, 1.7]
+  variants:
+    - { name: fast, knobs: { period: 0.8 } }
+    - { name: steeper, knobs: { angle: 35 } }
+rules:
+  - "Corners: SwiftUI RoundedRectangle uses style: .circular. CSS border-radius is a circular arc."
+  - "Both sides interpolate the stops in plain sRGB; the explicit start and end points replace any reliance on angle semantics."
+  - "At t = 0 and every multiple of the period the band sits fully outside the bar, so the bars are flat base colour."
+  - "No shadow, no blur, no text."
+platforms:
+  ios: { view: ShimmerLoaderView }
+  web: { mount: dom }

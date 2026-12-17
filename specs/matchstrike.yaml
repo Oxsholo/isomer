@@ -1,0 +1,252 @@
+name: matchstrike
+kind: surface
+description: A match strikes and lights. A scrape of sparks, a bright flare, then a small steady flame leaning in the air with a faint thread of smoke above it. One shot, then still; a press strikes it again. Transparent outside the match and its light.
+surface: { transparent: true }
+settleAt: 2.5
+knobs:
+  # The flame's tint, multiplied into its blackbody colour. Warm white by default; a pale blue gives a gas-blue flame.
+  accent: { type: color, default: "#FFE6C4", group: Colour, core: true }
+  # How big and bright the flare is when the head catches. 0 lights straight into the steady flame.
+  flare:  { type: float, default: 0.75, min: 0.0, max: 1.0, group: Light, core: true }
+  # How far the flame leans and sways in the air. 0 burns straight up.
+  lean:   { type: float, default: 0.45, min: 0.0, max: 1.0, group: Shape, core: true }
+  # The thread of smoke above the flame, strongest just after the flare.
+  smoke:  { type: float, default: 0.5, min: 0.0, max: 1.0, group: Shape, core: true }
+  grain:  { type: float, default: 0.35, min: 0.0, max: 1.0, group: Texture, core: false }
+  # How hot the flame burns, in kelvin at its cool edge. Low is a deep orange candle; high burns yellow-white.
+  flameKelvin: { type: float, default: 1350, min: 950, max: 2000, group: Colour, core: false }
+  # How strong the blue band is at the foot of the flame. 0 removes it; 3 is a gas-like blue base.
+  blueZone: { type: float, default: 1.0, min: 0.0, max: 3.0, group: Colour, core: false }
+  # How much the flame lights the air round it.
+  airGlow: { type: float, default: 0.11, min: 0.0, max: 0.3, group: Light, core: false }
+  # How tall the steady flame stands, in the match's design units (the head is about 8 across).
+  flameHeight: { type: float, default: 44.0, min: 26.0, max: 58.0, group: Shape, core: false }
+  # How wide the flame is. Low is a thin taper; high is a full, round flame.
+  flameWidth: { type: float, default: 7.0, min: 4.0, max: 11.0, group: Shape, core: false }
+  # How many sparks fly off the head as it strikes.
+  sparkCount: { type: float, default: 24, min: 0, max: 48, group: Shape, core: false }
+  # How fast the flame sways while it settles. Low is a slow drift; high is a lively flicker.
+  swaySpeed: { type: float, default: 0.8, min: 0.2, max: 2.0, group: Motion, core: false }
+inputs: [time, size]
+live:
+  event: { trigger: press }
+fixture:
+  times: [0, 0.08, 0.15, 0.3, 0.6, 1.2, 2.5]
+  variants:
+    - { name: gas-blue, knobs: { accent: "#A8C6FF" } }
+    - { name: straight-up, knobs: { lean: 0.0 } }
+    - { name: no-flare, knobs: { flare: 0.0 } }
+    - { name: candle, knobs: { flameKelvin: 1000, airGlow: 0.25, flameWidth: 9.5 } }
+    - { name: tall-flame, knobs: { flameHeight: 58, flameWidth: 10, blueZone: 3.0 } }
+shader:
+  lang: glsl
+  geometry: sizePts   # the vec2 called size is in points on both sides
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Matchstrike (Isomer original). Body shared by the web and Metal versions; see matchstrike.metal for the port.
+    // Kind: surface, transparent, one shot: t is seconds since the strike, and the installed view holds t = 2.5.
+    // The match is drawn in design units (fitted to the view): a square splint of black-stained wood held 25 degrees
+    // off vertical, a red-brown head at its top. At t = 0 it is unlit. Sparks fly off the head over the first
+    // 0.15 s; the head flares white-yellow; the flare settles into a teardrop flame that rises straight up from the
+    // head (flames rise, whatever the stick does), leaning and breathing on slow noise; the head chars; smoke
+    // threads up from the tip. Colour is blackbody (three samples of Planck's law, as in filament) times the accent.
+    // Every shape is placed with polynomials, constants and value noise only (rule 17): exp, pow and sqrt here shape
+    // brightness and widths, never a position.
+    // Rules: highp only, integer hashes only, no derivatives or textures, uv is 0..1 with y up on both sides,
+    // returns premultiplied colour.
+    float matchstrike_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // Smooth 1D value noise, 0..1. salt picks an independent stream.
+    float matchstrike_noise(float x, float salt) {
+        float i = floor(x);
+        float f = x - i;
+        float u = f * f * (3.0 - 2.0 * f);
+        return mix(matchstrike_hash(vec2(i, salt)), matchstrike_hash(vec2(i + 1.0, salt)), u);
+    }
+    // Smooth 2D value noise, 0..1.
+    float matchstrike_noise2(vec2 x) {
+        vec2 i = floor(x);
+        vec2 f = x - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(matchstrike_hash(i), matchstrike_hash(i + vec2(1.0, 0.0)), u.x),
+                   mix(matchstrike_hash(i + vec2(0.0, 1.0)), matchstrike_hash(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    // Three samples of Planck's spectrum (650, 550, 450 nm), calibrated to white at 3000 K and normalised so red
+    // is 1, as in filament: 2500 K is a warm yellow, 1500 K a deep orange.
+    vec3 matchstrike_blackbody(float kelvin) {
+        vec3 wavelength = vec3(650.0, 550.0, 450.0);
+        vec3 reference = exp(vec3(14387769.0) / (wavelength * 3000.0)) - vec3(1.0);
+        vec3 spectrum = reference / (exp(vec3(14387769.0) / (wavelength * clamp(kelvin, 500.0, 20000.0))) - vec3(1.0));
+        return spectrum / max(spectrum.r, 0.000001);
+    }
+    float matchstrike_segment(vec2 p, vec2 a, vec2 b) {
+        vec2 ab = b - a;
+        float u = clamp(dot(p - a, ab) / max(dot(ab, ab), 0.000001), 0.0, 1.0);
+        return length(p - a - ab * u);
+    }
+    vec4 matchstrike(vec2 uv, vec2 size, float t, vec3 accent, float flare, float lean, float smoke, float grain, float flameKelvin, float blueZone, float airGlow, float flameHeight, float flameWidth, float sparkCount, float swaySpeed) {
+        // Design units: the match and its flame fill a 110 by 250 box, centred and fitted to the view.
+        float f = max(min(size.x / 110.0, size.y / 250.0), 0.05);
+        vec2 p = (uv * size - size * 0.5) / f;
+        float aa = 0.7 / f;
+        float tt = max(t, 0.0);
+        float fl = clamp(flare, 0.0, 1.0);
+        float lk = clamp(lean, 0.0, 1.0);
+        float sk = clamp(smoke, 0.0, 1.0);
+
+        // The match: its axis 25 degrees right of vertical (constants, no trig), the head's centre at h.
+        vec2 ax = vec2(0.42262, 0.90631);
+        vec2 ac = vec2(0.90631, -0.42262);
+        vec2 h = vec2(14.0, 6.0);
+        vec2 r = p - h;
+        float along = dot(r, ax);
+        float across = dot(r, ac);
+
+        // The timeline. The head catches at 0.1 s; the flare peaks at 0.18 s and is gone by about 1 s; the flame
+        // grows out of it and is full by 0.45 s; the head chars over the first second.
+        float lit = smoothstep(0.08, 0.16, tt);
+        float rise = smoothstep(0.1, 0.18, tt);
+        float fall = 1.0 - smoothstep(0.18, 1.1, tt);
+        float burst = fl * rise * fall * fall;
+        float grow = smoothstep(0.1, 0.45, tt);
+        float charred = smoothstep(0.12, 1.1, tt);
+
+        // Slow sway and breathing: value noise of time, a cycle of a second or more, never a strobe.
+        float sway = matchstrike_noise(tt * swaySpeed, 3.0) * 2.0 - 1.0;
+        float breath = matchstrike_noise(tt * 1.7, 7.0) * 2.0 - 1.0;
+        float drift = lk * (0.38 + 0.22 * sway);
+
+        // The flame: a teardrop rising from just above the head. y runs 0 at its base to 1 at its tip; its centre
+        // line bends with the lean, more toward the tip; its half width at each height is a smooth profile with a
+        // round bottom and a pointed top.
+        float len = flameHeight * (0.3 + 0.7 * grow) * (1.0 + 0.05 * breath) * (1.0 + 0.75 * burst);
+        float wid = flameWidth * (0.45 + 0.55 * grow) * (1.0 + 1.1 * burst) * (1.0 - 0.03 * breath);
+        vec2 base = h + ax * 3.5 + vec2(0.0, 2.5);
+        vec2 fp = p - base;
+        float y = fp.y / len; // isomer: checked len is flameHeight (at least 26) times 0.3 + 0.7 grow, 1 + 0.05 breath and 1 + 0.75 burst, with grow and burst at least 0 and breath at least -1, so len is at least 7
+        float centre = drift * len * y * y;
+        float s = clamp((y + 0.16) / 1.16, 0.0, 1.0);
+        float hw = wid * 2.2 * sqrt(s) * (1.0 - s) * (1.0 + 0.7 * s);
+        float m = abs(fp.x - centre) / max(hw, 0.001);
+        float body = (1.0 - smoothstep(0.6, 1.08, m)) * smoothstep(0.0, 0.004, s) * (1.0 - smoothstep(0.996, 1.0, s));
+        // Hot in the middle and low down, so the core burns white-yellow and the edges and tip orange. The bottom
+        // fifth is the dim blue zone where the vapour has not yet lit; the yellow starts above it.
+        float heat = clamp((1.0 - m * m) * (1.0 - 0.65 * s), 0.0, 1.0);
+        float yellow = smoothstep(0.1, 0.3, s + 0.12 * burst);
+        float kelvin = flameKelvin + 1450.0 * heat + 600.0 * burst;
+        float glow = body * yellow * (0.35 + 2.4 * heat * heat) * (1.0 - 0.55 * s * s) * (1.0 + 1.2 * burst);
+        vec3 flame = matchstrike_blackbody(kelvin) * accent * accent * glow * lit;
+        float blue = (1.0 - yellow) * smoothstep(0.25, 0.75, m) * (1.0 - smoothstep(0.8, 1.08, m)) * smoothstep(0.0, 0.05, s) * blueZone;
+        vec3 blueGlow = vec3(0.012, 0.03, 0.12) * blue * grow * (1.0 - burst);
+
+        // Light in the air round the flame, and the flare's bloom round the head.
+        vec2 fc = base + vec2(drift * len * 0.3, len * 0.38);
+        vec2 dg = (p - fc) / (len * 0.55 + 10.0); // isomer: checked len is positive (flameHeight at least 26 times positive factors), so the divisor is at least 10
+        vec3 halo = matchstrike_blackbody(1700.0) * accent * accent * airGlow * exp(-dot(dg, dg)) * grow;
+        vec2 db = (p - h - vec2(0.0, 6.0)) / (12.0 + 20.0 * burst);
+        halo += matchstrike_blackbody(2900.0) * accent * accent * 0.9 * burst * exp(-dot(db, db));
+
+        // Smoke: a thin thread from the tip, wandering on noise of its height and drifting with the lean. Densest
+        // just after the flare, then a faint steady wisp.
+        vec2 tip = base + vec2(drift * len, len);
+        float hs = p.y - tip.y;
+        float wander = (matchstrike_noise(hs * 0.045 - tt * 0.35, 11.0) - 0.5) * 9.0 + (matchstrike_noise(hs * 0.12 - tt * 0.7, 13.0) - 0.5) * 3.5;
+        float sx = tip.x + hs * drift * 0.5 + wander * clamp(hs / 30.0, 0.0, 1.0);
+        float sw = 0.7 + hs * 0.035;
+        float sd = (p.x - sx) / max(sw, 1e-30); // sw reaches 0 twenty points below the tip, where the wisp is faded to 0
+        float wisp = exp(-sd * sd) * smoothstep(-2.0, 10.0, hs) * (1.0 - smoothstep(18.0, 66.0, hs));
+        float puff = smoothstep(0.2, 0.55, tt) * (0.4 + 0.6 * (1.0 - smoothstep(0.6, 2.2, tt)));
+        float smokeA = clamp(wisp * puff * sk * 0.32, 0.0, 1.0);
+
+        // The splint: a square-section stick of black-stained wood, from 118 units below the head to inside it.
+        vec2 sl = vec2(across, along + 60.0);
+        vec2 sq = abs(sl) - vec2(2.5, 58.0) + vec2(0.5);
+        float stickSd = length(max(sq, vec2(0.0))) + min(max(sq.x, sq.y), 0.0) - 0.5;
+        float stickA = clamp(0.5 - stickSd / aa, 0.0, 1.0); // isomer: checked aa is 0.7 / f with f at least 0.05, so aa is positive
+        // Two faces of the square catch the room light differently; the grain runs along it; the top scorches.
+        float face = smoothstep(-0.35, 0.35, across);
+        float fibre = matchstrike_hash(vec2(floor(across * 2.0 + 64.0), 5.0)) - 0.5;
+        vec3 wood = vec3(0.016, 0.012, 0.010) * (0.75 + 0.5 * face) * (1.0 + 0.5 * fibre);
+        wood = mix(wood, vec3(0.006, 0.005, 0.005), smoothstep(-16.0, -4.0, along) * charred);
+        // The head: a slightly bulbous dome along the axis. Red-brown, charring to black as it burns, with a rim of
+        // embers where the flame sits on it.
+        vec2 hq = vec2((along - 2.0) / 7.2, across / (4.2 + 0.5 * clamp((along - 2.0) / 7.2, -1.0, 1.0)));
+        float hk = length(hq);
+        float headA = clamp(0.5 - (hk - 1.0) * 4.4 / aa, 0.0, 1.0); // isomer: checked aa is 0.7 / f with f at least 0.05, so aa is positive
+        float dome = sqrt(max(1.0 - hk * hk, 0.0));
+        vec3 headCol = mix(vec3(0.19, 0.035, 0.022), vec3(0.018, 0.014, 0.012), charred);
+        float key = clamp(0.45 + 0.55 * dome * (0.6 + 0.4 * clamp(-hq.y, -1.0, 1.0)), 0.0, 1.0);
+        headCol *= 0.6 + 0.8 * key;
+        // A soft sheen on the unlit head from the room light, upper left.
+        vec2 gq = hq - vec2(0.35, -0.45);
+        headCol += vec3(0.05, 0.04, 0.035) * exp(-dot(gq, gq) / 0.08) * (1.0 - charred);
+        // Embers: patches of the charred head still glowing, brightest toward the flame.
+        float spots = smoothstep(0.45, 0.85, matchstrike_noise2(hq * 2.2 + vec2(7.0, 3.0)));
+        float ember = smoothstep(0.1, 0.3, tt) * spots * dome * (0.4 + 0.6 * smoothstep(-0.6, 0.8, hq.x));
+        headCol += matchstrike_blackbody(1300.0) * accent * accent * ember * 0.5 * (1.0 - 0.5 * burst);
+        // The flame lights the top of the stick, warm, falling off down it.
+        float near = exp(-max(-along, 0.0) / 22.0) * grow;
+        wood += matchstrike_blackbody(1600.0) * accent * accent * 0.06 * near * (0.6 + 0.4 * face);
+
+        // Composite, linear and premultiplied, back to front. Light (the halo, the flame, the sparks) adds its colour
+        // and covers the host by its brightest channel; smoke and wood cover it by their alpha.
+        vec3 col = vec3(1.0) - exp(-halo);
+        float alpha = clamp(max(col.r, max(col.g, col.b)), 0.0, 1.0);
+        col = vec3(0.32, 0.31, 0.3) * smokeA + col * (1.0 - smokeA);
+        alpha = smokeA + alpha * (1.0 - smokeA);
+        col = wood * stickA + col * (1.0 - stickA);
+        alpha = stickA + alpha * (1.0 - stickA);
+        col = headCol * headA + col * (1.0 - headA);
+        alpha = headA + alpha * (1.0 - headA);
+        // The blue zone wraps the head, so it shows beside it rather than over it. Light is exposed rather than
+        // clipped, so the hottest parts go to white-yellow instead of one flat orange.
+        flame += blueGlow * (1.0 - 0.85 * headA);
+        vec3 fe = vec3(1.0) - exp(-flame * 1.3);
+        col += fe;
+        alpha += (1.0 - alpha) * max(fe.r, max(fe.g, fe.b));
+
+        // Sparks: 24 grains of burning chlorate thrown off the head as it scrapes, each born in the first 0.15 s,
+        // flying on its own line, slowed by the air, falling a little, cooling from white to red as it dies. Each
+        // is a short streak from where it was a fortieth of a second ago.
+        vec3 sparks = vec3(0.0);
+        for (int i = 0; i < 48; i++) {
+            if (float(i) >= sparkCount) break;
+            float fi = float(i);
+            float born = 0.015 + 0.135 * matchstrike_hash(vec2(fi, 101.0));
+            float life = 0.16 + 0.3 * matchstrike_hash(vec2(fi, 103.0));
+            float age = tt - born;
+            if (age > 0.0 && age < life) {
+                vec2 vel = vec2(matchstrike_hash(vec2(fi, 107.0)) * 2.4 - 0.9, matchstrike_hash(vec2(fi, 109.0)) * 1.9 - 0.55);
+                vel *= 70.0 + 120.0 * matchstrike_hash(vec2(fi, 113.0));
+                float a0 = max(age - 0.025, 0.0);
+                vec2 from = h + ax * 4.0 + vel * a0 * (1.0 - 0.45 * a0 / life) - vec2(0.0, 70.0) * a0 * a0;
+                vec2 to = h + ax * 4.0 + vel * age * (1.0 - 0.45 * age / life) - vec2(0.0, 70.0) * age * age;
+                float d = matchstrike_segment(p, from, to);
+                float cool = age / life;
+                float hot = (1.0 - cool) * (1.0 - cool) * smoothstep(0.0, 0.012, age);
+                float core = exp(-d * d / (0.35 + aa * aa));
+                sparks += matchstrike_blackbody(2700.0 - 1300.0 * cool) * hot * (1.6 * core + 0.25 * exp(-d * d / 6.0));
+            }
+        }
+        vec3 se = vec3(1.0) - exp(-sparks * 1.3);
+        col += se;
+        alpha += (1.0 - alpha) * max(se.r, max(se.g, se.b));
+
+        // Film grain over everything drawn, on a third-of-a-point lattice, still.
+        float grit = matchstrike_hash(floor(uv * size * 3.0) + vec2(37.0, 911.0)) - 0.5;
+        col += grit * clamp(grain, 0.0, 1.0) * 0.03 * alpha * (0.3 + 0.7 * alpha);
+        // Display colour: unpremultiply, take the linear light to roughly sRGB, premultiply again.
+        float a = clamp(alpha, 0.0, 1.0);
+        vec3 un = clamp(col / max(a, 0.0001), vec3(0.0), vec3(1.0));
+        return vec4(sqrt(un) * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }   # hand-written page demo, never shipped

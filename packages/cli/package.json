@@ -1,0 +1,39 @@
+{
+  "name": "@isomerui/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "isomer add: install an Isomer effect into a React and/or SwiftUI project",
+  "bin": {
+    "isomer": "./bin/isomer.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "node ../../scripts/release/refuse-working-publish.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oxsholo/isomer.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://isomer.sh",
+  "bugs": {
+    "url": "https://github.com/Oxsholo/isomer/issues"
+  },
+  "keywords": [
+    "swiftui",
+    "react",
+    "shadcn",
+    "registry",
+    "effects",
+    "cli"
+  ],
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ]
+}

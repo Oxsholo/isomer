@@ -1,0 +1,42 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": true
+  },
+  "deboss": {
+    "group": "Shape",
+    "core": true
+  },
+  "wear": {
+    "group": "Texture",
+    "core": false
+  },
+  "mottle": {
+    "group": "Colour",
+    "core": false
+  },
+  "lampStrength": {
+    "group": "Light",
+    "core": false
+  },
+  "lampHeight": {
+    "group": "Light",
+    "core": false
+  },
+  "pebbleRelief": {
+    "group": "Shape",
+    "core": false
+  },
+  "burnish": {
+    "group": "Texture",
+    "core": false
+  }
+}

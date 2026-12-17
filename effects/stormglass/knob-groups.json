@@ -1,0 +1,50 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "pressure": {
+    "group": "Shape",
+    "core": true
+  },
+  "feather": {
+    "group": "Shape",
+    "core": true
+  },
+  "drift": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "crystalWhite": {
+    "group": "Colour",
+    "core": false
+  },
+  "backlight": {
+    "group": "Light",
+    "core": false
+  },
+  "lampHeight": {
+    "group": "Light",
+    "core": false
+  },
+  "exposure": {
+    "group": "Light",
+    "core": false
+  },
+  "bedHeight": {
+    "group": "Shape",
+    "core": false
+  },
+  "hangLength": {
+    "group": "Shape",
+    "core": false
+  },
+  "sway": {
+    "group": "Motion",
+    "core": false
+  }
+}

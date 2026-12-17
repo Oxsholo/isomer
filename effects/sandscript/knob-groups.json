@@ -1,0 +1,50 @@
+{
+  "sand": {
+    "group": "Colour",
+    "core": true
+  },
+  "damp": {
+    "group": "Colour",
+    "core": false
+  },
+  "sunAngle": {
+    "group": "Light",
+    "core": true
+  },
+  "ridge": {
+    "group": "Light",
+    "core": false
+  },
+  "sheen": {
+    "group": "Light",
+    "core": false
+  },
+  "grooveDepth": {
+    "group": "Shape",
+    "core": true
+  },
+  "grooveWidth": {
+    "group": "Shape",
+    "core": false
+  },
+  "writeSpeed": {
+    "group": "Motion",
+    "core": true
+  },
+  "wash": {
+    "group": "Motion",
+    "core": false
+  },
+  "grainSize": {
+    "group": "Texture",
+    "core": false
+  },
+  "roughness": {
+    "group": "Texture",
+    "core": false
+  },
+  "crumble": {
+    "group": "Shape",
+    "core": false
+  }
+}

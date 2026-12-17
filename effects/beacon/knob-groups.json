@@ -1,0 +1,42 @@
+{
+  "dotColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "ringColor": {
+    "group": "Colour",
+    "core": false
+  },
+  "glow": {
+    "group": "Light",
+    "core": false
+  },
+  "dotSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "reach": {
+    "group": "Shape",
+    "core": true
+  },
+  "ringCount": {
+    "group": "Shape",
+    "core": false
+  },
+  "period": {
+    "group": "Motion",
+    "core": false
+  },
+  "ease": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "state": {
+    "group": "Interaction",
+    "core": true
+  }
+}

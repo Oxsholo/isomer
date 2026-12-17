@@ -1,0 +1,58 @@
+{
+  "ink": {
+    "group": "Colour",
+    "core": true
+  },
+  "smoke": {
+    "group": "Colour",
+    "core": true
+  },
+  "ground": {
+    "group": "Colour",
+    "core": false
+  },
+  "lift": {
+    "group": "Shape",
+    "core": true
+  },
+  "wispScale": {
+    "group": "Shape",
+    "core": false
+  },
+  "erosion": {
+    "group": "Shape",
+    "core": false
+  },
+  "density": {
+    "group": "Shape",
+    "core": false
+  },
+  "rise": {
+    "group": "Motion",
+    "core": true
+  },
+  "curl": {
+    "group": "Motion",
+    "core": false
+  },
+  "softness": {
+    "group": "Texture",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "glow": {
+    "group": "Light",
+    "core": false
+  },
+  "spread": {
+    "group": "Shape",
+    "core": false
+  },
+  "clumping": {
+    "group": "Texture",
+    "core": false
+  }
+}

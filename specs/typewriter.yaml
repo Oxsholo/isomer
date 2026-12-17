@@ -1,0 +1,120 @@
+name: typewriter
+kind: background
+poster: { t: 4 }
+settleAt: 7
+description: A greeting struck on a manual typewriter. Each letter lands with a small jolt, a slightly crooked baseline and the uneven blue-black ink of a worn ribbon, on warm fibrous paper. One shot, then still.
+knobs:
+  ink:         { type: color, default: "#202B3B", group: Colour, core: true }
+  paper:       { type: color, default: "#F2EBDD", group: Colour, core: true }
+  sizeScale:   { type: float, default: 1, min: 0.75, max: 1.2, group: Shape, core: false }
+  jitter:      { type: float, default: 0.65, min: 0, max: 1.4, group: Shape, core: false }
+  wear:        { type: float, default: 0.48, min: 0, max: 0.9, group: Texture, core: true }
+  speed:       { type: float, default: 4.5, min: 2, max: 9, group: Motion, core: true }
+  rhythm:      { type: float, default: 0.55, min: 0, max: 1, group: Motion, core: false }
+  unevenness:  { type: float, default: 0.6, min: 0, max: 1, group: Texture, core: false }
+  paperGrain:  { type: float, default: 0.55, min: 0, max: 1, group: Texture, core: false }
+  impression:  { type: float, default: 0.45, min: 0, max: 1, group: Light, core: false }
+  strike:      { type: float, default: 0.7, min: 0, max: 1.5, group: Motion, core: false }
+  smudge:      { type: float, default: 0.3, min: 0, max: 0.8, group: Texture, core: false }
+inputs: [time, size, image]
+text: { string: "Dear June,", font: Mona Sans, sizePts: 68, weight: 500 }
+live:
+  event: { trigger: press }
+fixture:
+  times: [0, 0.18, 0.36, 0.68, 1.1, 1.8, 2.6, 4, 7]
+  variants:
+    - { name: clean-ribbon, knobs: { wear: 0, unevenness: 0 } }
+    - { name: slow-typing, knobs: { speed: 2 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // One atlas cell per strike, retaining the compiler's font layout and signed distances.
+    float hashPoint(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float noisePoint(vec2 p) {
+        vec2 i = floor(p), f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hashPoint(i), hashPoint(i + vec2(1.0, 0.0)), u.x),
+                   mix(hashPoint(i + vec2(0.0, 1.0)), hashPoint(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    float glyphDistance(sampler2D image, vec2 p, int glyph) {
+        vec4 b = isomer_text_box[glyph];
+        float d = isomer_text_spread;
+        if (p.x > b.x && p.x < b.z && p.y > b.y && p.y < b.w) {
+            vec4 r = isomer_text_rect[glyph];
+            vec2 q = vec2(r.x + (p.x - b.x) * isomer_text_scale,
+                          r.y + (b.w - p.y) * isomer_text_scale);
+            d = (0.5 - isomer_image(image, q).r) * 2.0 * isomer_text_spread;
+        }
+        return d;
+    }
+    vec4 typewriter(vec2 uv, vec2 size, float t, sampler2D image, vec3 ink, vec3 paper,
+                    float sizeScale, float jitter, float wear, float speed, float rhythm,
+                    float unevenness, float paperGrain, float impression, float strike, float smudge) {
+        vec2 pt = uv * size;
+        vec4 bounds = isomer_text_bounds;
+        vec2 span = max(bounds.zw - bounds.xy, vec2(1.0));
+        float fit = min(min(size.x * 0.72 / span.x, (size.y - 44.0) / span.y), 1.0) * sizeScale;
+        fit = max(fit, 0.05);
+        vec2 p = (pt - size * 0.5) / fit + (bounds.xy + bounds.zw) * 0.5;
+        float fibre = noisePoint(pt * vec2(0.12, 1.7));
+        float tooth = noisePoint(pt * 1.6 + vec2(11.0, 7.0));
+        float cloud = noisePoint(pt / 31.0);
+        vec3 sheet = paper * (1.0 + paperGrain * (0.026 * (fibre - 0.5) +
+                     0.047 * (tooth - 0.5) + 0.024 * (cloud - 0.5)));
+        vec3 col = sheet;
+        float arrival = 0.12;
+        // The bound is isomer_text_count plus a zero Direct3D's compiler cannot see is zero, so it keeps the loop
+        // rather than writing out every glyph (same glyphs, same order, a much cheaper compile on Windows).
+        int glyphs = isomer_text_count + clamp(int(min(-abs(p.x), -1e30) + 1e30), -1, 0);
+        for (int i = 0; i < glyphs; i++) {
+            float fi = float(i);
+            float seed = hashPoint(vec2(fi, 19.0));
+            // Positive accumulated intervals preserve order at every rhythm setting.
+            arrival += (1.0 + rhythm * (1.45 * seed - 0.45)) / speed;
+            float age = t - arrival;
+            float visible = smoothstep(0.0, 0.018, age);
+            float pulse = 1.0 - smoothstep(0.0, 0.14, max(age, 0.0));
+            vec4 box = isomer_text_box[i];
+            vec2 pivot = vec2(0.5 * (box.x + box.z), 0.0);
+            vec2 q = p - pivot;
+            q.y -= jitter * (hashPoint(vec2(fi, 31.0)) - 0.5) * 1.6 + strike * pulse * 0.85;
+            // Rule 17: these polynomial sine/cosine approximations feed glyph coordinates.
+            // |angle| <= 0.024 radians; the next omitted term is below float precision.
+            float angle = jitter * (hashPoint(vec2(fi, 43.0)) - 0.5) * 0.033;
+            float a2 = angle * angle;
+            float sa = angle * (1.0 - a2 / 6.0 + a2 * a2 / 120.0);
+            float ca = 1.0 - a2 * 0.5 + a2 * a2 / 24.0;
+            q = vec2(ca * q.x + sa * q.y, -sa * q.x + ca * q.y) + pivot;
+            // Outside the padded atlas cell this glyph contributes exactly zero.
+            if (visible > 0.0 && q.x > box.x && q.x < box.z && q.y > box.y && q.y < box.w) {
+            float d = glyphDistance(image, q, i);
+            float rough = noisePoint(q * 2.2 + vec2(7.0, 19.0));
+            float pits = smoothstep(0.58, 0.84, noisePoint(q * 1.45));
+            float edge = d + wear * (rough - 0.35) * 0.65;
+            float cover = clamp(0.5 - edge * fit * 3.0, 0.0, 1.0) * visible;
+            float ribbon = 1.0 - unevenness * (0.09 + 0.26 * seed + 0.16 * noisePoint(q * vec2(0.08, 0.65)));
+            float density = clamp(ribbon * (1.0 - wear * 0.8 * pits) + impression * pulse * 0.18, 0.0, 1.0);
+            float ghost = clamp(1.0 - max(d, 0.0) / 2.0, 0.0, 1.0);
+            ghost *= ghost * smudge * visible * 0.09 * noisePoint(q * vec2(0.14, 0.8));
+            col = mix(col, ink, ghost);
+            vec3 printed = mix(sheet, ink, density);
+            // A fine relief at the impact's edge is ink in compressed paper, not a glow.
+            float lip = clamp(1.0 - abs(d + 0.35) / 0.7, 0.0, 1.0);
+            printed *= 1.0 - impression * 0.18 * lip;
+            col = mix(col, printed, cover);
+            }
+        }
+        return vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#F2EBDD" }

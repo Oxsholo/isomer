@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.12, 0.25, 0.45, 1.2, 3],
+  "knobs": {},
+  "variants": [
+    { "name": "orange-wax", "knobs": { "accent": "#FF7A3D" } },
+    { "name": "heavier-press", "knobs": { "weight": 2.8 } },
+    { "name": "long-spill", "knobs": { "spill": 0.2, "rimHeight": 0.2 } },
+    { "name": "lit-wax", "knobs": { "ambient": 0.4, "translucency": 0.45 } }
+  ]
+}

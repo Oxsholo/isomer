@@ -1,0 +1,18 @@
+{
+  "baseColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "highlightColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "brushStrength": {
+    "group": "Shape",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": true
+  }
+}

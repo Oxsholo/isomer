@@ -1,0 +1,13 @@
+{
+  "name": "@isomerui/compiler",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "fontkit": "2.0.4",
+    "yaml": "2.9.1"
+  }
+}

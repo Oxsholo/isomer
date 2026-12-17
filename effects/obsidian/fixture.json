@@ -1,0 +1,10 @@
+{
+  "times": [0, 2, 5],
+  "knobs": {},
+  "variants": [
+    { "name": "tint-replaced", "knobs": { "glassTint": "#1E2C4A" } },
+    { "name": "no-reflection", "knobs": { "reflection": 0 } },
+    { "name": "fewer-ripples", "knobs": { "rippleCount": 4 } },
+    { "name": "tilted", "knobs": { "tiltX": -0.6, "tiltY": -0.35 } }
+  ]
+}

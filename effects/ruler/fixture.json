@@ -1,0 +1,9 @@
+{
+  "times": [0, 0.08, 0.18, 0.35, 0.8, 2, 5],
+  "knobs": {},
+  "variants": [
+    { "name": "full-travel", "knobs": { "sliderValue": 1, "fromValue": 0 } },
+    { "name": "fine-ticks", "knobs": { "tickSpacing": 4 } },
+    { "name": "wide-lens", "knobs": { "lensWidth": 100, "magnification": 1.8 } }
+  ]
+}

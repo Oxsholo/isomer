@@ -1,0 +1,138 @@
+name: stencil
+kind: background
+poster: { t: 2.6 }
+settleAt: 4
+description: A sold-out headline sprayed through a stencil onto dark concrete. Powdery paint builds in passes, with a grainy overspray halo and two slow runs from the heaviest letters. One shot, then still.
+knobs:
+  accent: { type: color, default: "#B34B40", group: Colour, core: true }
+  spray: { type: float, default: 1.4, min: 0.6, max: 2.8, group: Motion, core: true }
+  overspray: { type: float, default: 2.2, min: 0.3, max: 5, group: Shape, core: true }
+  drips: { type: float, default: 0.7, min: 0, max: 1, group: Shape, core: true }
+  grain: { type: float, default: 0.55, min: 0.1, max: 1, group: Texture }
+  wall: { type: color, default: "#272725", group: Colour }
+  coverage: { type: float, default: 0.84, min: 0.55, max: 1, group: Texture }
+  softness: { type: float, default: 1.1, min: 0.2, max: 3.8, group: Shape }
+  letterScale: { type: float, default: 1, min: 0.75, max: 1.18, group: Shape }
+  wear: { type: float, default: 0.14, min: 0, max: 0.45, group: Texture }
+  light: { type: float, default: 0.65, min: 0.2, max: 1.2, group: Light }
+inputs: [time, size, image]
+text: { string: "Sold out", font: Mona Sans, sizePts: 102, weight: 800 }
+fixture:
+  times: [0, 0.3, 0.8, 1.4, 2, 2.6, 4, 6]
+  variants:
+    - { name: pale-wall, knobs: { accent: "#20211E", wall: "#D6D1C4" } }
+    - { name: slow-spray, knobs: { spray: 2.8 } }
+    - { name: dry-spray, knobs: { drips: 0, overspray: 5, coverage: 0.55 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // Integer lattice noise. Paint grains and the concrete stay still as the paint accumulates.
+    float stencil_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float stencil_noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        float a = stencil_hash(i);
+        float b = stencil_hash(i + vec2(1.0, 0.0));
+        float c = stencil_hash(i + vec2(0.0, 1.0));
+        float d = stencil_hash(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    }
+    // A paint run with a rounded tip. The coordinate stays polynomial and is fixed after the one shot.
+    float stencil_run(vec2 p, float x, float startY, float runLength, float width, float age) {
+        float grow = clamp(age / 1.2, 0.0, 1.0);
+        grow = grow * grow * (3.0 - 2.0 * grow);
+        float len = runLength * grow;
+        float down = startY - p.y;
+        float along = clamp(down / max(len, 0.1), 0.0, 1.0);
+        float bend = 0.6 * along * along;
+        float w = width * (1.0 - 0.62 * along) + 0.45 * smoothstep(0.8, 1.0, along);
+        float dx = abs(p.x - x - bend) - w;
+        float dy = abs(down - len * 0.5) - len * 0.5;
+        float d = length(max(vec2(dx, dy), vec2(0.0))) + min(max(dx, dy), 0.0);
+        return (1.0 - smoothstep(-0.25, 0.75, d)) * smoothstep(0.0, 0.15, age);
+    }
+    vec4 stencil(vec2 uv, vec2 size, float t, sampler2D image, vec3 accent, float spray, float overspray, float drips, float grain, vec3 wall, float coverage, float softness, float letterScale, float wear, float light) {
+        vec2 pt = uv * size;
+        vec4 b = isomer_text_bounds;
+        vec2 span = max(b.zw - b.xy, vec2(1.0));
+        float margin = max(24.0, size.x * 0.1);
+        float fit = min((size.x - 2.0 * margin) / span.x, (size.y - 100.0) / (span.y + 32.0));
+        fit = clamp(fit, 0.05, 1.5) * letterScale;
+        vec2 p = (pt - size * 0.5) / fit + (b.xy + b.zw) * 0.5;
+        float d = isomer_text(image, p);
+
+        // Concrete aggregate at four scales, with pits and a faint, nonrepeating trowel direction.
+        float cloud = stencil_noise(pt / 83.0 + vec2(4.0, 8.0));
+        float aggregate = stencil_noise(pt / 8.0 + vec2(13.0, 2.0));
+        float sand = stencil_noise(pt * 0.78 + vec2(31.0, 11.0));
+        float grit = stencil_hash(floor(pt * 1.8));
+        float pits = smoothstep(0.68, 0.9, stencil_noise(pt * 0.45 + vec2(7.0, 23.0)));
+        float trowel = stencil_noise(pt * vec2(0.018, 0.19) + vec2(20.0, 60.0));
+        float stone = 0.68 + 0.34 * cloud + 0.18 * aggregate + 0.1 * trowel;
+        stone += grain * (0.22 * (sand - 0.5) + 0.25 * (grit - 0.5) - 0.24 * pits);
+        float rake = 0.72 + light * (0.52 + 0.2 * uv.y - 0.12 * uv.x);
+        vec3 concrete = wall * stone * rake;
+
+        // Three diffuse passes sweep from left to right. A fixed powder field fills in rather than flickering.
+        float u = clamp((p.x - b.x) / span.x, 0.0, 1.0);
+        float arrive = spray * (0.03 + 0.68 * u + 0.08 * stencil_noise(p * 0.07));
+        float age = t - arrive;
+        float build = smoothstep(0.0, spray * 0.3, age);
+        float powder = stencil_hash(floor(pt * 2.4) + vec2(77.0, 29.0));
+        float clump = stencil_noise(p * 0.65 + vec2(5.0, 12.0));
+        float deposit = smoothstep(powder - 0.12, powder + 0.12, build * coverage * 1.18);
+        float edge = 1.0 - smoothstep(-softness, softness, d);
+        float centre = clamp(-d / 4.0, 0.0, 1.0);
+        float thin = 0.74 + 0.26 * centre;
+        float chips = smoothstep(0.44, 0.75, stencil_noise(p * 0.52 + vec2(50.0, 18.0)));
+        float film = edge * build * deposit * thin * (1.0 - wear * chips * 1.8);
+
+        // Small bridges keep the enclosed counters attached to the stencil sheet.
+        float bridgeY = abs(p.y - (b.y + 0.46 * span.y));
+        float bridgeBand = 1.0 - smoothstep(0.6, 1.2, bridgeY);
+        float bridgeO = smoothstep(b.x + 0.16 * span.x, b.x + 0.17 * span.x, p.x);
+        bridgeO *= 1.0 - smoothstep(b.x + 0.31 * span.x, b.x + 0.32 * span.x, p.x);
+        float bridgeD = smoothstep(b.x + 0.39 * span.x, b.x + 0.4 * span.x, p.x);
+        bridgeD *= 1.0 - smoothstep(b.x + 0.53 * span.x, b.x + 0.54 * span.x, p.x);
+        float bridgeLast = smoothstep(b.x + 0.6 * span.x, b.x + 0.61 * span.x, p.x);
+        bridgeLast *= 1.0 - smoothstep(b.x + 0.74 * span.x, b.x + 0.75 * span.x, p.x);
+        float bridgeLetters = max(bridgeO, max(bridgeD, bridgeLast));
+        film *= 1.0 - bridgeBand * bridgeLetters * 0.88;
+
+        // Powder outside the mask, tapered before the atlas's distance limit to keep the wall clean.
+        float outside = smoothstep(-0.4, 0.6, d);
+        float halo = exp(-max(d, 0.0) / (0.25 + overspray * 0.82));
+        halo *= 1.0 - smoothstep(isomer_text_spread - 2.0, isomer_text_spread - 0.2, d);
+        halo *= outside * build * (0.12 + 0.5 * overspray / 5.0);
+        halo *= smoothstep(0.3, 0.85, powder + 0.25 * clump);
+
+        // The o and the d hold the most paint. Their lower bowls feed two narrow, unequal runs.
+        float runA = stencil_run(p, b.x + span.x * 0.235, b.y + 1.4, 31.0 * drips, 1.2 * drips, t - spray);
+        float runB = stencil_run(p, b.x + span.x * 0.46, b.y + 1.6, 19.0 * drips, 0.85 * drips, t - spray);
+        float runs = max(runA, runB) * smoothstep(0.0, 0.12, drips) * coverage;
+        film = max(film, runs * 0.95);
+
+        vec3 paint = accent * (0.86 + 0.25 * light);
+        paint *= 0.88 + 0.17 * clump + grain * (0.32 * (grit - 0.5) + 0.12 * (sand - 0.5));
+        paint *= 1.0 - 0.13 * pits;
+        vec3 col = mix(concrete, paint * 0.85, halo);
+        col = mix(col, paint, clamp(film, 0.0, 1.0));
+        // The thickest paint catches a faint raking edge. It stays matte rather than glowing.
+        col += accent * 0.025 * light * runs;
+        float vignette = clamp(1.0 - 0.14 * dot(uv - 0.5, uv - 0.5), 0.0, 1.0);
+        col = clamp(col * vignette, vec3(0.0), vec3(1.0));
+        return vec4(col, 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#272725" }

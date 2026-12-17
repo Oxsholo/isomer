@@ -1,0 +1,18 @@
+{
+  "period": {
+    "group": "Shape",
+    "core": true
+  },
+  "baseColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "highlightColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "angle": {
+    "group": "Shape",
+    "core": true
+  }
+}

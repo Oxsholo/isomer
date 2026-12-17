@@ -1,0 +1,42 @@
+{
+  "gold": {
+    "group": "Colour",
+    "core": true
+  },
+  "leafSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "glint": {
+    "group": "Light",
+    "core": true
+  },
+  "outline": {
+    "group": "Shape",
+    "core": true
+  },
+  "warmth": {
+    "group": "Colour",
+    "core": false
+  },
+  "windowWidth": {
+    "group": "Light",
+    "core": false
+  },
+  "softGlow": {
+    "group": "Light",
+    "core": false
+  },
+  "sparkle": {
+    "group": "Light",
+    "core": false
+  },
+  "sway": {
+    "group": "Motion",
+    "core": false
+  },
+  "scatter": {
+    "group": "Texture",
+    "core": false
+  }
+}

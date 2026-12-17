@@ -1,0 +1,26 @@
+{
+  "paper": {
+    "group": "Colour",
+    "core": true
+  },
+  "shadow": {
+    "group": "Colour",
+    "core": true
+  },
+  "warmth": {
+    "group": "Shape",
+    "core": true
+  },
+  "leafDensity": {
+    "group": "Shape",
+    "core": true
+  },
+  "swaySpeed": {
+    "group": "Motion",
+    "core": false
+  },
+  "softness": {
+    "group": "Shape",
+    "core": false
+  }
+}

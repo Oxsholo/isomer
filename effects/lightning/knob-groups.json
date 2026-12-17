@@ -1,0 +1,22 @@
+{
+  "color": {
+    "group": "Colour",
+    "core": true
+  },
+  "glow": {
+    "group": "Light",
+    "core": true
+  },
+  "period": {
+    "group": "Shape",
+    "core": true
+  },
+  "jitter": {
+    "group": "Shape",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": false
+  }
+}

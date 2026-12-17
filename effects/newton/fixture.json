@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.1, 0.3, 0.8, 2],
+  "knobs": {},
+  "variants": [
+    { "name": "contact-moved", "knobs": { "px": 0.34, "py": 0.64 } },
+    { "name": "tighter-rings", "knobs": { "ringScale": 30 } }
+  ]
+}

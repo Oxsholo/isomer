@@ -1,0 +1,8 @@
+{
+  "name": "@isomerui/checker-web",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "scripts": { "gate": "node gate.mjs" },
+  "dependencies": { "playwright": "1.64.0" }
+}

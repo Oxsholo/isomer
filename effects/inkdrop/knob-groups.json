@@ -1,0 +1,46 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "period": {
+    "group": "Motion",
+    "core": true
+  },
+  "bloom": {
+    "group": "Shape",
+    "core": true
+  },
+  "fade": {
+    "group": "Motion",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "concentration": {
+    "group": "Colour",
+    "core": false
+  },
+  "spread": {
+    "group": "Shape",
+    "core": false
+  },
+  "rim": {
+    "group": "Shape",
+    "core": false
+  },
+  "tendrils": {
+    "group": "Shape",
+    "core": false
+  },
+  "current": {
+    "group": "Motion",
+    "core": false
+  },
+  "turbulence": {
+    "group": "Texture",
+    "core": false
+  }
+}

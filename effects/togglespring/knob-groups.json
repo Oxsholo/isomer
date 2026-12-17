@@ -1,0 +1,26 @@
+{
+  "offColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "onColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "width": {
+    "group": "Shape",
+    "core": true
+  },
+  "height": {
+    "group": "Shape",
+    "core": true
+  },
+  "moveStiffness": {
+    "group": "Shape",
+    "core": false
+  },
+  "moveDamping": {
+    "group": "Motion",
+    "core": false
+  }
+}

@@ -1,0 +1,371 @@
+name: dunes
+kind: background
+description: Wind-sculpted sand dunes at dusk. Long crests catch the last warm light on their windward faces and fall into blue shadow on the slip faces; fine ripples cover the windward slopes, a thin veil of sand blows off each crest, and the far dunes fade into haze under a dusk sky. Tilt or the pointer swings the low sun a little. A high sun and a pale sun colour give midday pale sand, the light treatment.
+poster: { t: 2 }
+knobs:
+  # Core: shown open in the knob panels.
+  # The sun, the one accent. A warm amber at dusk; a pale warm white with a high sun is midday.
+  sun:            { type: color, default: "#FFAA5E", group: Colour, core: true }
+  # The sky's light in the shade: the slip faces and the cast shadows take this colour.
+  shadow:         { type: color, default: "#5470B4", group: Colour, core: true }
+  # How high the sun stands, in degrees. Low is long shadows and a dusk sky; 50 is midday and a pale sky.
+  sunHeight:      { type: float, default: 7.0, min: 2.0, max: 50.0, group: Light, core: true }
+  # The size of the dunes, as a multiple of the default. Larger dunes stand closer to the eye.
+  duneScale:      { type: float, default: 1.0, min: 0.55, max: 1.8, group: Shape, core: true }
+  # The rest fold under their group.
+  # The sand itself, its colour under white light. Erg Chebbi orange by default; a pale cream is white gypsum sand.
+  sand:           { type: color, default: "#D89A62", group: Colour }
+  # Where the sun stands, in degrees right of straight ahead. Low values bring it into view on the horizon and
+  # backlight the crests; over 90 it is behind you and lights the windward faces flat on; negative puts it on the
+  # left, behind the slip faces.
+  sunAngle:       { type: float, default: 62.0, min: -60.0, max: 120.0, group: Light }
+  # Dust in the air. More haze swallows the far dunes and spreads the glow round the sun.
+  haze:           { type: float, default: 0.4, min: 0.0, max: 1.0, group: Light }
+  # How sharp the crests are. 0 is soft, rounded whalebacks; 1 is a knife edge between light and shade.
+  crestSharpness: { type: float, default: 0.8, min: 0.0, max: 1.0, group: Shape }
+  # How far the crests wander. 0 is straight ridges; 1 is crests that snake and hook.
+  meander:        { type: float, default: 0.55, min: 0.0, max: 1.0, group: Shape }
+  # The wind ripples on the windward slopes. 0 is smooth sand.
+  ripples:        { type: float, default: 0.6, min: 0.0, max: 1.0, group: Shape }
+  # The wind: how fast the sand spray streams off the crests, and how far down the slip faces it reaches.
+  wind:           { type: float, default: 0.5, min: 0.0, max: 1.0, group: Motion }
+  # How much sand blows off the crests. 0 is still air.
+  spray:          { type: float, default: 0.5, min: 0.0, max: 1.0, group: Motion }
+  # Film grain, 24 frames a second on physical pixels.
+  grain:          { type: float, default: 0.35, min: 0.0, max: 1.0, group: Texture }
+  # How far tilt or the pointer swings the sun: 1 is 30 degrees across and 4 degrees up at full tilt.
+  sunFollow:      { type: float, default: 1.0, min: 0.0, max: 2.0, group: Interaction }
+# tiltX, tiltY: -1..1, y up; the same sense as a pointer right of or above the centre.
+inputs: [time, size, { name: tiltX, default: 0.0 }, { name: tiltY, default: 0.0 }]
+live:
+  inputs: { tiltX: tilt.x, tiltY: tilt.y }
+fixture:
+  times: [0, 2, 5]
+  variants:
+    - { name: sun-replaced, knobs: { sun: "#FF7A8A" } }
+    - { name: sun-higher, knobs: { sunHeight: 14.0 } }
+    - { name: bigger-dunes, knobs: { duneScale: 1.3 } }
+    - { name: tilted, knobs: { tiltX: 0.8, tiltY: -0.5 } }
+shader:
+  lang: glsl
+  geometry: pixel
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Dunes (Isomer original). Body shared by the web and Metal versions; see dunes.metal for the port.
+    // Kind: background. Inputs: time, the physical pixel, tiltX and tiltY (-1..1, knob-shaped in test mode).
+    // Rules: highp only, integer hashes only, no derivatives or textures, uv is 0..1 with y up on both sides,
+    // returns premultiplied colour. No hardware trig on anything that places an edge (rule 17): the camera is
+    // built from normalised vectors and the sun from a short polynomial.
+    //
+    // A height field of transverse dunes, ray marched from a camera standing on a high dune. Each dune is a
+    // long ridge across the wind with an asymmetric profile: a gentle windward slope rising to a crest, then a
+    // steep slip face. The crests snake along value noise, and each dune has its own height and crest line.
+    // The sun lights the windward faces; the slip faces turn away from it and the crest's own cast shadow
+    // (closed form in the cross-section) falls across the next dune's foot. Ripples are a normal-only
+    // texture on the windward slopes. The spray is a lit veil gathered along the march, just downwind of each
+    // crest, its wisps carried downwind in closed form in t. Haze is distance fog toward the horizon colour.
+    const float CAMH = 2.4;        // the eye, standing on a high dune
+    const float FOCAL = 1.35;      // focal length in view heights: a short telephoto
+    const float FAR = 110.0;       // beyond this the haze has the ground
+    const vec2 CREST = vec2(0.2588, 0.9659);   // along the crests: 15 degrees right of straight ahead
+    const vec2 UPWIND = vec2(0.9659, -0.2588); // across them, toward the wind (and the sun's side)
+
+    float dunes_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // The same hash with a frame number mixed in, for grain that changes 24 times a second.
+    float dunes_hashf(vec2 p, uint f) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q.x += f * 747796405u; q.y += f * 2891336453u;
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    // 2D value noise with its gradient: vec3(value 0..1, d/dx, d/dy). Only integer lattice corners enter the hash.
+    vec3 dunes_noised(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        vec2 du = 6.0 * f * (1.0 - f);
+        float a = dunes_hash(i);
+        float b = dunes_hash(i + vec2(1.0, 0.0));
+        float c = dunes_hash(i + vec2(0.0, 1.0));
+        float d = dunes_hash(i + vec2(1.0, 1.0));
+        float k = a - b - c + d;
+        return vec3(a + (b - a) * u.x + (c - a) * u.y + k * u.x * u.y,
+                    du.x * ((b - a) + k * u.y),
+                    du.y * ((c - a) + k * u.x));
+    }
+    // 1D value noise along x on lattice row `row`: vec2(value 0..1, d/dx).
+    vec2 dunes_noise1(float x, float row) {
+        float i = floor(x);
+        float f = x - i;
+        float u = f * f * (3.0 - 2.0 * f);
+        float a = dunes_hash(vec2(i, row));
+        float b = dunes_hash(vec2(i + 1.0, row));
+        return vec2(mix(a, b, u), (b - a) * 6.0 * f * (1.0 - f));
+    }
+    // sin and cos of an angle within about 100 degrees of zero, as a short polynomial (rule 17).
+    vec2 dunes_sincos(float x) {
+        float x2 = x * x;
+        float s = x * (1.0 - x2 * (0.16666667 - x2 * (0.008333334 - x2 * (0.0001984127 - x2 * 0.0000027557))));
+        float c = 1.0 - x2 * (0.5 - x2 * (0.041666668 - x2 * (0.001388889 - x2 * 0.0000248016)));
+        return vec2(s, c);
+    }
+    // The same for any angle within about 200 degrees of zero: past a right angle, reflect it back first.
+    vec2 dunes_sincosWide(float x) {
+        float hx = x > 1.5707964 ? 3.1415927 - x : (x < -1.5707964 ? -3.1415927 - x : x);
+        vec2 sc = dunes_sincos(hx);
+        return vec2(sc.x, abs(x) > 1.5707964 ? -sc.y : sc.y);
+    }
+    // One dune's profile across the wind, f from 0 (the trough upwind) through the crest at fc to 1 (the next
+    // trough downwind): vec2(height 0..1, d height / d f). A cubic windward slope that leaves the trough flat,
+    // a parabolic slip face that lands flat, and a polynomial smooth minimum of the two at the crest, k wide.
+    vec2 dunes_profile(float f, float fc, float k) {
+        float x = f / fc;
+        float wv = x * x * (2.0 - x);
+        float wd = (4.0 * x - 3.0 * x * x) / fc;
+        float y = (1.0 - f) / (1.0 - fc);
+        float lv = y * y;
+        float ld = -2.0 * y / (1.0 - fc);
+        float hh = clamp(0.5 + 0.5 * (lv - wv) / k, 0.0, 1.0);
+        return vec2(mix(lv, wv, hh) - k * hh * (1.0 - hh), mix(ld, wd, hh));
+    }
+    // The dune field at ground point p, in world units. Returns vec4(height, beta, crest height, fc): beta is the
+    // position across the dunes, counted downwind in spacings, so floor(beta) names the dune and its fraction f
+    // runs from the upwind trough (0) over the crest (fc) to the next trough (1).
+    // lam is the spacing between crests; k the crest rounding.
+    vec4 dunes_field(vec2 p, float lam, float meander, float k) {
+        float a = dot(p, CREST) / lam;
+        float s = dot(p, UPWIND) / lam;
+        // The crests snake along value noise that is long along them and drifts slowly across them, so
+        // neighbouring crests are alike but never in step.
+        float m = meander * 1.1 * (dunes_noised(vec2(a * 0.45 + 7.0, s * 0.45 + 3.0)).x - 0.5);
+        float beta = m - s;
+        float i = floor(beta);
+        float f = beta - i;
+        float fc = 0.6 + 0.1 * dunes_hash(vec2(i, 5.0));
+        float amp = lam * (0.08 + 0.1 * dunes_noise1(a * 0.32 + 11.0, i).x);
+        return vec4(amp * dunes_profile(f, fc, k).x, beta, amp, fc);
+    }
+    // The same height with its world gradient, for the normal: vec4(height, dh/dx, dh/dz, f).
+    vec4 dunes_fieldD(vec2 p, float lam, float meander, float k) {
+        float a = dot(p, CREST) / lam;
+        float s = dot(p, UPWIND) / lam;
+        vec3 mn = dunes_noised(vec2(a * 0.45 + 7.0, s * 0.45 + 3.0));
+        float m = meander * 1.1 * (mn.x - 0.5);
+        vec2 dm = meander * 1.1 * (mn.y * 0.45 * CREST + mn.z * 0.45 * UPWIND) / lam;
+        float beta = m - s;
+        float i = floor(beta);
+        float f = beta - i;
+        float fc = 0.6 + 0.1 * dunes_hash(vec2(i, 5.0));
+        vec2 an = dunes_noise1(a * 0.32 + 11.0, i);
+        float amp = lam * (0.08 + 0.1 * an.x);
+        vec2 damp = 0.1 * an.y * 0.32 * CREST;
+        vec2 pr = dunes_profile(f, fc, k);
+        vec2 dbeta = dm - UPWIND / lam;
+        vec2 g = damp * pr.x + amp * pr.y * dbeta;
+        return vec4(amp * pr.x, g, f);
+    }
+    // Dune i's crest at along-crest position a (in spacings): vec2(height, fc).
+    vec2 dunes_crest(float i, float a, float lam) {
+        return vec2(lam * (0.08 + 0.1 * dunes_noise1(a * 0.32 + 11.0, i).x), 0.6 + 0.1 * dunes_hash(vec2(i, 5.0)));
+    }
+
+    vec4 dunes(vec2 uv, vec2 pixel, float t, float tiltX, float tiltY, vec3 sun, vec3 shadow, float sunHeight, float duneScale, vec3 sand, float sunAngle, float haze, float crestSharpness, float meander, float ripples, float wind, float spray, float grain, float sunFollow) {
+        vec2 r = pixel / max(uv, vec2(0.000001));
+        vec2 q = (pixel - 0.5 * r) / r.y;
+        float aspect = r.x / r.y;
+        float lam = 3.6 * clamp(duneScale, 0.4, 2.2);
+        float sharp = clamp(crestSharpness, 0.0, 1.0);
+        float mea = clamp(meander, 0.0, 1.0);
+        float hz = clamp(haze, 0.0, 1.0);
+        float v = clamp(wind, 0.0, 1.0) * 1.6 + 0.08;
+
+        // The camera: the horizon sits a fifth of the height above the middle on a phone, a little lower on a
+        // wide screen. Pitched down by vectors, not angles.
+        float h0 = mix(0.13, 0.2, clamp((1.0 - aspect) * 1.6, 0.0, 1.0));
+        vec3 fwd = normalize(vec3(0.0, -h0, FOCAL));
+        vec3 up = normalize(vec3(0.0, FOCAL, h0));
+        vec3 d = normalize(vec3(q.x, 0.0, 0.0) + up * q.y + fwd * FOCAL); // isomer: checked up and fwd are perpendicular unit vectors, so the part of this vector along fwd is FOCAL = 1.35, never zero
+        // One view pixel, in radians, for the anti-aliasing widths below.
+        float pixA = 1.0 / (FOCAL * r.y);
+
+        // The sun. tiltX swings it across, tiltY lifts it a little.
+        vec2 tilt = clamp(vec2(tiltX, tiltY), vec2(-1.0), vec2(1.0)) * clamp(sunFollow, 0.0, 2.0);
+        float az = clamp(sunAngle + 30.0 * tilt.x, -190.0, 190.0) * 0.017453292;
+        float el = clamp(sunHeight + 4.0 * tilt.y, 0.5, 60.0) * 0.017453292;
+        vec2 sa = dunes_sincosWide(az);
+        vec2 se = dunes_sincos(el);
+        vec3 L = vec3(sa.x * se.y, se.x, sa.y * se.y);
+        float day = smoothstep(0.08, 0.75, se.x);   // 0 at dusk, 1 by midday
+
+        // Linear colours from the sRGB knobs.
+        vec3 sunL = sun * sun;
+        vec3 shL = shadow * shadow;
+        vec3 sandL = sand * sand;
+
+        // The sky: a warm band on the horizon, warmest under the sun, a dusky band above it and a deep blue-black
+        // overhead at dusk; pale blue by midday. A forward glow round the sun, wider with haze.
+        float e = max(d.y, 0.0);
+        vec2 dh = normalize(vec2(d.x, d.z) + vec2(0.00001, 0.0)); // isomer: checked d.z is positive: before normalising its z is FOCAL fwd.z (about 1.33) plus q.y up.z (under 0.08 in size), so this y is never zero
+        float toward = 0.5 + 0.5 * dot(dh, vec2(sa.x, sa.y));
+        vec3 zen = mix(vec3(0.0015, 0.003, 0.011), vec3(0.16, 0.3, 0.62), day);
+        vec3 mid = mix(shL * 0.15 + sunL * 0.004, vec3(0.38, 0.52, 0.72), day);
+        float tw = toward * toward;
+        vec3 hor = mix(sunL * mix(0.16, 1.3, tw * tw) + shL * 0.05, vec3(0.5, 0.58, 0.68), day);
+        float skyHigh = exp(-e / mix(0.16, 0.5, day)); // isomer: checked day is a smoothstep in 0..1, so this mix is at least 0.16
+        float skyLow = exp(-e / mix(0.022, 0.15, day)); // isomer: checked day is a smoothstep in 0..1, so this mix is at least 0.022
+        vec3 sky = zen + (mid - zen) * skyHigh + (hor - mid) * skyLow;
+        float mu = dot(d, L);
+        float g = 1.0 - mu;
+        float glow = exp(-g / mix(0.002, 0.006, hz)) * 1.4 + exp(-g / mix(0.02, 0.09, hz)) * 0.35;
+        sky += sunL * glow * mix(0.9, 0.4, day) * exp(-e / 0.25);
+        float disc = smoothstep(0.99996, 0.99999, mu);
+        sky += sunL * disc * 6.0;
+        // What the haze turns everything into: the sky just above the horizon in this direction, so the far
+        // dunes melt into it with no line.
+        vec3 fogC = hor + sunL * glow * mix(0.9, 0.4, day);
+
+        // March the dune slab, from where the ray drops under the highest crest to where it meets the ground or
+        // the haze. Forty even steps, then three secant refinements.
+        vec3 o = vec3(0.0, CAMH, 0.0);
+        float topY = lam * 0.18 + 0.02;
+        vec3 col = sky;
+        float k = mix(0.6, 0.004, sharp);
+        float hitT = -1.0;
+        float ta = max((CAMH - topY) / max(-d.y, 0.00001), 0.0);
+        if (d.y < -0.0004 && ta < FAR * 0.98) {
+            // The march ends a little under the ground, so a ray that lands in a trough (height 0) always hits.
+            float tb = min((CAMH + 0.05) / -d.y, FAR); // isomer: checked this runs only when d.y < -0.0004, the test above, so -d.y is at least 0.0004
+            float dt = (tb - ta) / 40.0;
+            float t0 = ta;
+            float y0 = CAMH + d.y * ta - dunes_field(o.xz + d.xz * ta, lam, mea, k).x;
+            float t1 = ta;
+            float y1 = y0;
+            bool found = false;
+            for (int i = 1; i <= 40; i++) {
+                t1 = ta + dt * float(i);
+                vec3 p = o + d * t1;
+                y1 = p.y - dunes_field(p.xz, lam, mea, k).x;
+                if (y1 < 0.0) { found = true; break; }
+                t0 = t1;
+                y0 = y1;
+            }
+            if (found) {
+                for (int j = 0; j < 3; j++) {
+                    float tm = y0 > y1 ? t0 + (t1 - t0) * y0 / (y0 - y1) : t0; // isomer: checked the division runs only when y0 > y1, the test on this line
+                    vec3 pm = o + d * tm;
+                    float ym = pm.y - dunes_field(pm.xz, lam, mea, k).x;
+                    if (ym < 0.0) { t1 = tm; y1 = ym; } else { t0 = tm; y0 = ym; }
+                }
+                hitT = y0 > y1 ? t0 + (t1 - t0) * y0 / (y0 - y1) : t0; // isomer: checked the division runs only when y0 > y1, the test on this line
+            }
+        }
+
+        if (hitT > 0.0) {
+            vec3 p = o + d * hitT;
+            // The crest rounding widens to about a pixel at this distance, which is the anti-aliasing.
+            float foot = hitT * pixA;
+            vec4 fd = dunes_fieldD(p.xz, lam, mea, k + foot * 2.0 / lam);
+            vec2 grad = fd.yz;
+            vec4 fc4 = dunes_field(p.xz, lam, mea, k);
+            float di = floor(fc4.y);
+            float f = fc4.y - di;
+            float fc = fc4.w;
+            float ra = dot(p.xz, CREST);
+            float rs = dot(p.xz, UPWIND);
+
+            // Ripples: a normal texture on the windward slope only, a hand span apart, crests across the wind with
+            // a slow wobble, coming and going in patches. Faded out before they are smaller than a pixel.
+            // Polynomial, not sine.
+            float rw = 0.05;
+            float fadeR = 1.0 - smoothstep(0.25, 0.6, foot / rw);
+            float wind01 = smoothstep(0.02, 0.12, f) * (1.0 - smoothstep(fc - 0.12, fc - 0.02, f));
+            // Two noises warp the phase: one bends the ripples along their length, one squeezes and stretches their
+            // spacing across it, so no two neighbours are quite the same distance apart.
+            float wob = dunes_noised(vec2(ra * 0.55, rs * 0.4)).x;
+            float squeeze = dunes_noised(vec2(ra * 0.3 + 5.0, rs * 0.9 + 2.0)).x;
+            float rp = -rs / rw + 4.0 * wob + 2.2 * squeeze + 0.6 * dunes_noised(vec2(ra * 3.5, rs * 2.0 + 9.0)).x;
+            float gust = smoothstep(0.25, 0.75, dunes_noised(vec2(ra * 0.6 + 3.0, rs * 0.6 + 1.0)).x);
+            float rf = rp - floor(rp);
+            // An asymmetric ripple, as slope along the wind: a long gentle stoss side (0 to 0.7) and a short
+            // steep lee; the two bumps have equal area, so the ripple closes on itself.
+            float rx = rf / 0.7;
+            float ry = (rf - 0.7) / 0.3;
+            float slopeR = rf < 0.7 ? (1.0 - rx) * rx * 4.0 * 0.6 : -(1.0 - ry) * ry * 4.0 * 1.4;
+            // Each ripple has its own height, which swells and fades along its length, so ripples seem to end and
+            // merge. The slope is zero where one ripple hands over to the next, so the change never shows as a seam.
+            float own = dunes_noise1(ra * 2.2, floor(rp)).x;
+            float rAmp = clamp(ripples, 0.0, 1.0) * 0.2 * fadeR * wind01 * (0.12 + 0.88 * gust) * (0.15 + 1.1 * own);
+            grad += -UPWIND * slopeR * rAmp;
+            // Up close the sand has a fine, smooth grain of its own (value noise in world space, so a hair's shift in
+            // the hit point never flips it), faded out long before it would shimmer.
+            vec3 sg1 = dunes_noised(p.xz * 140.0);
+            vec3 sg2 = dunes_noised(p.xz * 47.0 + vec2(3.0, 9.0));
+            float fadeS = 1.0 - smoothstep(0.002, 0.006, foot);
+            grad += (sg1.yz * 140.0 * 0.0003 + sg2.yz * 47.0 * 0.0008) * fadeS;
+            vec3 n = normalize(vec3(-grad.x, 1.0, -grad.y));
+
+            // The cast shadow, in the cross-section: a point sees the sun over the nearest crest upwind of it unless
+            // that crest stands higher than the sun's ray. On the slip face that is this dune's crest; before the
+            // crest it is the previous dune's, so the shadow runs on unbroken across the trough.
+            float lee = f > fc ? 1.0 : 0.0;
+            vec2 cr = lee > 0.5 ? vec2(fc4.z, fc) : dunes_crest(di - 1.0, ra / lam, lam);
+            float lAcross = dot(vec2(L.x, L.z), UPWIND);
+            float tanE = L.y / max(lAcross, 0.02);
+            float downwind = (f - cr.y + 1.0 - lee) * lam;
+            float above = cr.x - downwind * tanE - fd.x;
+            float lit = lAcross > 0.0 ? 1.0 - smoothstep(-0.03, 0.03 + 0.02 * downwind, above) : 1.0;
+            float ndl = max(dot(n, L), 0.0);
+            // Sand is a little brighter toward the grazing light than Lambert says, so the lit faces glow evenly.
+            float direct = ndl * (1.0 + 0.4 * (1.0 - ndl)) * lit;
+            float skyV = 0.55 + 0.45 * n.y;
+            // The sky's light reaches the shade after many grains, so it keeps more of its own colour than the sun's.
+            vec3 sandSky = mix(sandL, vec3(dot(sandL, vec3(0.2126, 0.7152, 0.0722))), 0.7);
+            vec3 ground = sandL * sunL * (direct * mix(3.4, 1.05, day) + sandL * 0.18 * (1.0 - n.y) * mix(0.5, 0.4, day))
+                        + sandSky * shL * skyV * mix(0.3, 0.3, day);
+
+            // The spray: a lit veil just past each brink, carried downwind as streaks that travel with the wind.
+            float u = f - fc;
+            // A stronger wind carries the streamers further down the slip face.
+            float wd = clamp(wind, 0.0, 1.0);
+            float smask = smoothstep(-0.012, 0.012, u) * (1.0 - smoothstep(0.03 + 0.1 * wd, 0.1 + 0.24 * wd, u));
+            float dd = max(u, 0.0) * lam;
+            float w = dunes_noised(vec2(ra * 6.0 + di * 17.0, (dd - v * t) * 1.6)).x;
+            float spr = smask * exp(-dd / (0.15 + 0.5 * wd)) * (0.15 + 1.6 * w * w) * clamp(spray, 0.0, 1.0);
+            vec3 sprayC = sunL * (0.35 + 1.2 * exp(-g / 0.1)) + shL * 0.12;
+            ground = mix(ground, sprayC, clamp(spr * 0.9, 0.0, 1.0));
+
+            // Haze: distance fog toward the horizon colour, and the far edge of the march fades in fully.
+            float fog = 1.0 - exp(-hitT * mix(0.004, 0.06, hz * hz + 0.05));
+            fog = max(fog, smoothstep(FAR * 0.55, FAR, hitT));
+            col = mix(ground, fogC, fog);
+        } else if (d.y < 0.0) {
+            col = fogC;
+        }
+
+        // Display colour: a filmic curve (Hejl and Burgess-Dawson, gamma included), a soft vignette, grain.
+        vec3 x = max(col - 0.004, vec3(0.0));
+        col = (x * (6.2 * x + 0.5)) / (x * (6.2 * x + 1.7) + 0.06);
+        vec2 vc = uv - vec2(0.5, 0.55);
+        col *= 1.0 - 0.28 * dot(vc, vc);
+        float gr = dunes_hashf(floor(pixel), uint(floor(max(t, 0.0) * 24.0))) - 0.5;
+        float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        col += vec3(gr) * clamp(grain, 0.0, 1.0) * (0.02 + 0.09 * lum);
+        col = clamp(col, vec3(0.0), vec3(1.0));
+        float al = 1.0;
+        return vec4(col * al, al);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#835E47" }   # hand-written page demo, never shipped

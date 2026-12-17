@@ -1,0 +1,115 @@
+name: embers
+kind: surface
+description: A favourite button releases a small cloud of incandescent embers, each lifting, cooling and disappearing on its own path. One shot, then still, transparent over the host icon.
+surface: { transparent: true }
+# The site note chooses the cloud at 0.65 for its preview. Without an explicit poster,
+# installed reduced-motion views draw the finished state at settleAt.
+# The compiler accepts a fixed clock limit. Four seconds is the longest supported life.
+# The demo stops at the selected life plus 0.5; every installed variant is still by 4.5.
+settleAt: 4.5
+knobs:
+  accent: { type: color, default: "#FF7A3D", group: Colour, core: true }
+  count:  { type: float, default: 50.0, min: 0, max: 60, group: Shape, core: true }
+  lift:   { type: float, default: 1.0, min: 0.25, max: 2.5, group: Motion, core: true }
+  life:   { type: float, default: 2.4, min: 0.6, max: 4, group: Motion, core: true }
+  grain:  { type: float, default: 0.3, min: 0, max: 1, group: Texture, core: false }
+  # How white-hot fresh embers burn before they cool into the accent. 0 keeps every ember the pure accent colour; 1 gives near-white cores.
+  heat: { type: float, default: 0.68, min: 0.0, max: 1.0, group: Colour, core: false }
+  # The soft glow around each ember. 0 gives crisp sparks; high gives smouldering, blooming embers.
+  halo: { type: float, default: 0.22, min: 0.0, max: 0.6, group: Light, core: false }
+  # How wide the cloud fans out as it rises, in points per second of sideways drift. Low is a tight column; high is a wide burst.
+  spread: { type: float, default: 75, min: 20, max: 150, group: Shape, core: false }
+  # How much the air wobbles each ember off its path. 0 gives smooth arcs; high gives jittery, swirling paths.
+  eddies: { type: float, default: 17, min: 0, max: 34, group: Motion, core: false }
+inputs: [time, size, { name: px, default: 0.5 }, { name: py, default: 0.34 }]
+live:
+  event: { trigger: press }
+fixture:
+  times: [0, 0.12, 0.3, 0.65, 1.2, 2.9, 4.5]
+  variants:
+    - { name: cold-embers, knobs: { accent: "#659DFF" } }
+    - { name: extinguished, knobs: { count: 0.0 } }
+    - { name: rising-high, knobs: { lift: 2.5 } }
+    - { name: short-lived, knobs: { life: 0.6 } }
+    - { name: white-hot, knobs: { heat: 1.0, halo: 0.6 } }
+    - { name: wide-fan, knobs: { spread: 150 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    float embers_hash(vec2 p) {
+      uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+      q = q * 1664525u + 1013904223u;
+      q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+      q = q ^ (q >> 16u);
+      q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+      q = q ^ (q >> 16u);
+      return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float embers_noise(float p, float row) {
+      float i = floor(p), f = p - i;
+      float u = f * f * (3.0 - 2.0 * f);
+      return mix(embers_hash(vec2(i, row)), embers_hash(vec2(i + 1.0, row)), u);
+    }
+    vec4 embers(vec2 uv, vec2 sizePts, float t, vec3 accent, float count, float lift,
+                float life, float grain, float heat, float halo, float spread, float eddies, float px, float py) {
+      vec2 p = uv * sizePts;
+      vec2 origin = clamp(vec2(px, py), vec2(0.0), vec2(1.0)) * sizePts;
+      float clock = max(t, 0.0);
+      float duration = clamp(life, 0.6, 4.0);
+      float rise = clamp(lift, 0.25, 2.5);
+      float scale = min(max(sizePts.x / 402.0, 0.6), 1.0);
+      // Conservative bounds include every trajectory and every glow. Most of a host
+      // card is empty: do not run sixty particle schedules there, or after the last death.
+      if (clock > duration + 0.13 || count < 0.2) return vec4(0.0);
+      vec2 relative = p - origin;
+      float ceiling = rise * (150.0 * (1.0 - exp(-clock * 1.1)) + 12.0 * clock) * scale;
+      if (relative.y < -24.0 * scale || relative.y > ceiling + 24.0 * scale ||
+          abs(relative.x) > (50.0 + max(45.0, spread * 0.5) * clock) * scale) return vec4(0.0);
+      vec3 radiance = vec3(0.0);
+      float density = 0.0;
+      for (int i = 0; i < 60; i++) {
+        // A quarter-particle margin keeps an integral count off an equality boundary.
+        if (float(i) + 0.25 < clamp(count, 0.0, 60.0)) {
+          float id = float(i);
+          float a = embers_hash(vec2(id, 11.0));
+          float b = embers_hash(vec2(id, 29.0));
+          float c = embers_hash(vec2(id, 47.0));
+          float d = embers_hash(vec2(id, 83.0));
+          float birth = a * 0.12;
+          float age = max(clock - birth, 0.0);
+          float lifetime = duration * (0.52 + 0.48 * b);
+          float u = age / lifetime;
+          float alive = smoothstep(0.0, 0.035, clock - birth) * (1.0 - smoothstep(0.60, 1.0, u));
+          // Buoyant sparks slow as they cool. Different speeds, lifetimes and hash-noise
+          // eddies keep the paths independent without a simulation or a tiled schedule.
+          float buoyancy = rise * ((55.0 + 95.0 * b) * (1.0 - exp(-age * 1.1)) + 12.0 * age);
+          float turbulence = (embers_noise(age * (0.65 + c) + a * 9.0, id + 101.0) - 0.5) * eddies;
+          float wind = (c - 0.5) * (16.0 + spread * age) + turbulence * min(age * 2.0, 1.0);
+          vec2 centre = origin + vec2((a - 0.5) * 18.0 + wind, buoyancy + (d - 0.5) * 13.0) * scale;
+          float radius = (1.05 + 1.8 * d) * scale * (1.0 - 0.38 * clamp(u, 0.0, 1.0));
+          vec2 q = p - centre;
+          float bound = radius * 5.0;
+          // The glow is local to each ember. Skip expensive exponentials elsewhere.
+          if (abs(q.x) < bound && abs(q.y) < bound && alive > 0.00001) {
+            float r2 = dot(q, q) / (radius * radius);
+            float core = exp(-r2 * 1.8);
+            float glow = exp(-r2 / 5.5) * halo;
+            float temperature = clamp(1.0 - u, 0.0, 1.0);
+            vec3 hot = mix(accent, vec3(1.0, 0.96, 0.86), heat * temperature * temperature);
+            vec3 cool = accent * accent * 0.6;
+            vec3 colour = mix(cool, hot, smoothstep(0.08, 0.9, temperature));
+            float roughness = (embers_hash(floor(p * 3.0) + vec2(id, 0.0)) - 0.5) * clamp(grain, 0.0, 1.0) * 0.18;
+            float weight = (core + glow) * alive * (0.8 + 0.45 * c) * (1.0 + roughness);
+            radiance += colour * core * alive * (1.1 + 0.3 * c) + accent * glow * alive;
+            density += weight;
+          }
+        }
+      }
+      float alpha = 1.0 - exp(-density * 1.65);
+      vec3 colour = clamp(radiance / max(density, 0.0001), vec3(0.0), vec3(1.0));
+      return vec4(colour * alpha, alpha);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js }

@@ -1,0 +1,46 @@
+{
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "spray": {
+    "group": "Motion",
+    "core": true
+  },
+  "overspray": {
+    "group": "Shape",
+    "core": true
+  },
+  "drips": {
+    "group": "Shape",
+    "core": true
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "wall": {
+    "group": "Colour",
+    "core": false
+  },
+  "coverage": {
+    "group": "Texture",
+    "core": false
+  },
+  "softness": {
+    "group": "Shape",
+    "core": false
+  },
+  "letterScale": {
+    "group": "Shape",
+    "core": false
+  },
+  "wear": {
+    "group": "Texture",
+    "core": false
+  },
+  "light": {
+    "group": "Light",
+    "core": false
+  }
+}

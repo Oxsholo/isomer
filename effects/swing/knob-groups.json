@@ -1,0 +1,46 @@
+{
+  "ink": {
+    "group": "Colour",
+    "core": true
+  },
+  "weight": {
+    "group": "Motion",
+    "core": true
+  },
+  "damping": {
+    "group": "Motion",
+    "core": true
+  },
+  "kick": {
+    "group": "Interaction",
+    "core": true
+  },
+  "wall": {
+    "group": "Colour",
+    "core": false
+  },
+  "metal": {
+    "group": "Colour",
+    "core": false
+  },
+  "letterSize": {
+    "group": "Shape",
+    "core": false
+  },
+  "spacing": {
+    "group": "Shape",
+    "core": false
+  },
+  "chainLength": {
+    "group": "Shape",
+    "core": false
+  },
+  "chainWidth": {
+    "group": "Shape",
+    "core": false
+  },
+  "scrollInfluence": {
+    "group": "Interaction",
+    "core": false
+  }
+}

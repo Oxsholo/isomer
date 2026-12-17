@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.5, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "pointer-moved", "knobs": { "px": 0.25, "py": 0.78 } },
+    { "name": "corners-rounder", "knobs": { "cornerRadius": 70 } }
+  ]
+}

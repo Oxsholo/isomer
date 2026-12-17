@@ -1,0 +1,50 @@
+{
+  "base": {
+    "group": "Colour",
+    "core": true
+  },
+  "flakeColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "hueSpread": {
+    "group": "Colour",
+    "core": false
+  },
+  "lampStrength": {
+    "group": "Light",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": false
+  },
+  "glint": {
+    "group": "Light",
+    "core": false
+  },
+  "flakeSize": {
+    "group": "Shape",
+    "core": true
+  },
+  "density": {
+    "group": "Shape",
+    "core": false
+  },
+  "lobeTightness": {
+    "group": "Shape",
+    "core": false
+  },
+  "twinkle": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "tiltDepth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

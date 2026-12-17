@@ -1,0 +1,7 @@
+{
+  "times": [0, 0.16, 0.3, 1.0],
+  "knobs": {},
+  "variants": [],
+  "ios_only": true,
+  "web_fallback": "glassglow"
+}

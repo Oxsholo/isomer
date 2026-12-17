@@ -1,0 +1,161 @@
+{
+  "effect": "holo",
+  "date": "2026-10-14",
+  "device": "iPhone 17 Pro simulator, iOS 26.3.1",
+  "web": "Chromium headless + SwiftShader",
+  "frames": [
+    {
+      "t": 0,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0.002,
+      "headline": 100
+    },
+    {
+      "t": 0.5,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0.002,
+      "headline": 100
+    },
+    {
+      "t": 1,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0.001,
+      "headline": 100
+    },
+    {
+      "t": 2,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0.002,
+      "headline": 100
+    },
+    {
+      "t": 4,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0.002,
+      "headline": 100
+    },
+    {
+      "t": 0,
+      "variant": "tilt-flipped",
+      "pixelRatio": 0.86731,
+      "chanP99": 183,
+      "chanMax": 200,
+      "regionDEmax": 47.862,
+      "headline": 0
+    },
+    {
+      "t": 0.5,
+      "variant": "tilt-flipped",
+      "pixelRatio": 0.8681,
+      "chanP99": 185,
+      "chanMax": 204,
+      "regionDEmax": 47.782,
+      "headline": 0
+    },
+    {
+      "t": 1,
+      "variant": "tilt-flipped",
+      "pixelRatio": 0.86933,
+      "chanP99": 189,
+      "chanMax": 205,
+      "regionDEmax": 46.369,
+      "headline": 0
+    },
+    {
+      "t": 2,
+      "variant": "tilt-flipped",
+      "pixelRatio": 0.86821,
+      "chanP99": 191,
+      "chanMax": 206,
+      "regionDEmax": 42.723,
+      "headline": 0
+    },
+    {
+      "t": 4,
+      "variant": "tilt-flipped",
+      "pixelRatio": 0.86916,
+      "chanP99": 193,
+      "chanMax": 208,
+      "regionDEmax": 50.447,
+      "headline": 0
+    },
+    {
+      "t": 0,
+      "variant": "hue-shift",
+      "pixelRatio": 0.73599,
+      "chanP99": 140,
+      "chanMax": 143,
+      "regionDEmax": 73.171,
+      "headline": 0
+    },
+    {
+      "t": 0.5,
+      "variant": "hue-shift",
+      "pixelRatio": 0.73827,
+      "chanP99": 140,
+      "chanMax": 143,
+      "regionDEmax": 72.508,
+      "headline": 0
+    },
+    {
+      "t": 1,
+      "variant": "hue-shift",
+      "pixelRatio": 0.74276,
+      "chanP99": 140,
+      "chanMax": 143,
+      "regionDEmax": 72.573,
+      "headline": 0
+    },
+    {
+      "t": 2,
+      "variant": "hue-shift",
+      "pixelRatio": 0.7468,
+      "chanP99": 140,
+      "chanMax": 143,
+      "regionDEmax": 69.814,
+      "headline": 0
+    },
+    {
+      "t": 4,
+      "variant": "hue-shift",
+      "pixelRatio": 0.74575,
+      "chanP99": 140,
+      "chanMax": 143,
+      "regionDEmax": 61.395,
+      "headline": 0
+    }
+  ],
+  "summary": {
+    "minHeadline": 100,
+    "meanHeadline": 100,
+    "pass": true,
+    "passLine": 95
+  },
+  "variants": {
+    "tilt-flipped": {
+      "minHeadline": 0,
+      "expectedToFail": true,
+      "fails": true
+    },
+    "hue-shift": {
+      "minHeadline": 0,
+      "expectedToFail": true,
+      "fails": true
+    }
+  }
+}

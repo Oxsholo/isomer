@@ -1,0 +1,50 @@
+{
+  "ink": {
+    "group": "Colour",
+    "core": true
+  },
+  "paper": {
+    "group": "Colour",
+    "core": true
+  },
+  "sizeScale": {
+    "group": "Shape",
+    "core": false
+  },
+  "jitter": {
+    "group": "Shape",
+    "core": false
+  },
+  "wear": {
+    "group": "Texture",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": true
+  },
+  "rhythm": {
+    "group": "Motion",
+    "core": false
+  },
+  "unevenness": {
+    "group": "Texture",
+    "core": false
+  },
+  "paperGrain": {
+    "group": "Texture",
+    "core": false
+  },
+  "impression": {
+    "group": "Light",
+    "core": false
+  },
+  "strike": {
+    "group": "Motion",
+    "core": false
+  },
+  "smudge": {
+    "group": "Texture",
+    "core": false
+  }
+}

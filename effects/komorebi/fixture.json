@@ -1,0 +1,8 @@
+{
+  "times": [0, 2, 5],
+  "knobs": {},
+  "variants": [
+    { "name": "moonlight", "knobs": { "paper": "#3B4048", "shadow": "#1B1E23", "warmth": 0 } },
+    { "name": "dense-canopy", "knobs": { "leafDensity": 0.9 } }
+  ]
+}

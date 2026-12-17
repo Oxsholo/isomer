@@ -1,0 +1,46 @@
+{
+  "glassTint": {
+    "group": "Colour",
+    "core": true
+  },
+  "edgeGlow": {
+    "group": "Colour",
+    "core": false
+  },
+  "sharpness": {
+    "group": "Light",
+    "core": true
+  },
+  "reflection": {
+    "group": "Light",
+    "core": true
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "rippleCount": {
+    "group": "Shape",
+    "core": true
+  },
+  "rippleSpacing": {
+    "group": "Shape",
+    "core": false
+  },
+  "centres": {
+    "group": "Shape",
+    "core": false
+  },
+  "relief": {
+    "group": "Shape",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "tiltDepth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

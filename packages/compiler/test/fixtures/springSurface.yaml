@@ -1,0 +1,23 @@
+name: springSurface
+kind: surface
+surface: { transparent: true }
+knobs:
+  tint: { type: color, default: "#FF0000" }
+  stiffness: { type: float, default: 220, min: 1, max: 2000 }
+  dampingRatio: { type: float, default: 0.5, min: 0, max: 3 }
+inputs: [time, size]
+shader:
+  lang: glsl
+  helpers: [spring]
+  source: |
+    vec4 springSurface(vec2 uv, float t, vec3 tint, float stiffness, float dampingRatio) {
+        float progress = isomer_spring(t, stiffness, dampingRatio);
+        float a = uv.x < 0.25 ? 0.0 : 0.5 * clamp(progress, 0.0, 1.0);
+        return vec4(tint * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas }
+fixture:
+  times: [0, 0.08, 0.2, 1]
+  variants: [{ name: critical, knobs: { dampingRatio: 1 } }]

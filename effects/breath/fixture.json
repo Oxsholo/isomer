@@ -1,0 +1,12 @@
+{
+  "times": [0, 1.45, 2.4, 4.2, 8.2],
+  "knobs": {},
+  "variants": [
+    { "name": "cold-lights", "knobs": { "accent": "#8EBACB" } },
+    { "name": "thin-fog", "knobs": { "fog": 0.28 } },
+    { "name": "quick-regrowth", "knobs": { "regrow": 1.2 } },
+    { "name": "daylight", "knobs": { "accent": "#E1E9EB" } },
+    { "name": "bright-fog", "knobs": { "fogLight": 1.3, "mottle": 0.55 } },
+    { "name": "wide-finger", "knobs": { "fingerWidth": 2, "bloom": 0.9 } }
+  ]
+}

@@ -1,0 +1,43 @@
+name: liveCard
+kind: surface
+description: Test fixture for live inputs (G9) and the replayable press (G2). Not an effect.
+knobs:
+  tint:         { type: color, default: "#FF7A3D" }
+  weight:       { type: float, default: 1.25, min: 0.5, max: 3.0 }
+  dampingRatio: { type: float, default: 0.5, min: 0.3, max: 1.2 }
+# tiltX, tiltY: tilt, -1..1 added to the rest value. px, py: the pointer, 0..1 with y up like uv.
+# pressure: 0..1 while pressed. on: the target state; onFrom: where the shader's spring starts.
+inputs:
+  - time
+  - size
+  - { name: tiltX, default: 0.2 }
+  - { name: tiltY, default: -0.1 }
+  - { name: px, default: 0.5 }
+  - { name: py, default: 0.5 }
+  - { name: pressure, default: 1.0 }
+  - { name: on, default: 1.0 }
+  - { name: onFrom, default: 0.0 }
+live:
+  inputs: { tiltX: tilt.x, tiltY: tilt.y, px: pointer.x, py: pointer.y, pressure: press }
+  event:
+    trigger: press
+    state: on
+    from: onFrom
+    spring: { stiffness: 320 / weight, dampingRatio: dampingRatio }
+fixture:
+  times: [0, 0.1, 0.5]
+  variants: [{ name: off, knobs: { on: 0.0, onFrom: 1.0 } }]
+shader:
+  lang: glsl
+  helpers: [spring]
+  source: |
+    vec4 liveCard(vec2 uv, float t, float tiltX, float tiltY, float px, float py, float pressure, float on, float onFrom, vec3 tint, float weight, float dampingRatio) {
+        float x = mix(onFrom, on, isomer_spring(t, 320.0 / weight, dampingRatio));
+        float d = length(uv - vec2(px, py));
+        float glow = pressure * (1.0 - smoothstep(0.0, 0.3, d));
+        float a = clamp(0.25 + 0.25 * (tiltX + tiltY) + 0.5 * glow, 0.0, 1.0) * mix(0.4, 1.0, x);
+        return vec4(tint * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas }

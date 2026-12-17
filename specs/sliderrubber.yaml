@@ -1,0 +1,34 @@
+name: sliderrubber
+kind: micro
+# A 300x8 point slider track centred on a black screen. The target value jumps from `from` to `to` at t=0
+# and the thumb follows it on a spring. The fill follows the thumb; the thumb stretches with speed (rubber).
+knobs:
+  stiffness:    { type: float, default: 170, min: 1, max: 2000 }         # = motion.follow.stiffness
+  dampingRatio: { type: float, default: 0.5, min: 0, max: 2 }            # = motion.follow.dampingRatio (a ratio, not SwiftUI's damping)
+  from:         { type: float, default: 0.2, min: 0, max: 1 }            # value at t=0
+  to:           { type: float, default: 0.8, min: 0, max: 1 }            # target value
+  thumbColor:   { type: color, default: "#FFFFFF" }
+  fillColor:    { type: color, default: "#7C4DFF" }
+inputs: [time, pointer]   # pointer: the target jumps at t=0; in test mode that is fixed by from/to
+motion:
+  follow: { stiffness: stiffness, dampingRatio: dampingRatio }
+# current.velocity is in value units per second; the stretch is a horizontal scale about the thumb centre.
+animations:
+  current:
+    - { spring: follow, from: from, to: to }
+scene:   # expressions with commas are quoted, or YAML splits them
+  - rect: { id: track, w: 300, h: 8, radius: 4, fill: "#2A2A33" }
+  - rect: { id: fill, w: "max(0, 300 * current)", h: 8, radius: 4, x: "-150 + max(0, 300 * current) / 2", fill: fillColor }
+  - circle: { id: thumb, d: 28, x: -150, offsetX: 300 * current, scaleX: "min(1.35, 1 + 0.6 * abs(current.velocity) / 10)", fill: thumbColor }
+fixture:
+  times: [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.9, 1.5]
+  variants:
+    - { name: softer, knobs: { stiffness: 100 } }
+    - { name: less-bounce, knobs: { dampingRatio: 0.8 } }
+rules:
+  - "Corners: SwiftUI RoundedRectangle uses style: .circular. CSS border-radius is a circular arc."
+  - "Stretch anchor is the thumb centre on both sides (scaleEffect default anchor, CSS transform-origin 50% 50%); the thumb is the last layer and is not clipped."
+  - "No shadow, no text. The fill is drawn under the thumb."
+platforms:
+  ios: { view: SliderRubberView }
+  web: { mount: dom }

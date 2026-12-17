@@ -1,0 +1,11 @@
+{
+  "times": [0, 4, 8, 14],
+  "knobs": {},
+  "variants": [
+    { "name": "accent-replaced", "knobs": { "accent": "#B79CFF" } },
+    { "name": "curtains-wrong", "knobs": { "curtains": 5 } },
+    { "name": "height-wrong", "knobs": { "height": 0.15 } },
+    { "name": "low-flat-hems", "knobs": { "hemHeight": 0.24, "foldDepth": 0.05 } },
+    { "name": "bright-veil", "knobs": { "intensity": 2.8, "haze": 0.75 } }
+  ]
+}

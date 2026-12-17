@@ -1,0 +1,11 @@
+{
+  "times": [0, 2, 5, 9],
+  "knobs": {},
+  "variants": [
+    { "name": "cool-foam", "knobs": { "accent": "#76B9E8" } },
+    { "name": "short-reach", "knobs": { "reach": 0.32 } },
+    { "name": "fast-drying", "knobs": { "dry": 4 } },
+    { "name": "even-waves-left-light", "knobs": { "waveVariety": 0, "lightPosition": 0.22 } },
+    { "name": "ridged-no-lines", "knobs": { "sandRidges": 6, "tideLines": 0 } }
+  ]
+}

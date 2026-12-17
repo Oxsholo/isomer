@@ -1,0 +1,58 @@
+{
+  "pigment": {
+    "group": "Colour",
+    "core": true
+  },
+  "secondPigment": {
+    "group": "Colour",
+    "core": false
+  },
+  "paper": {
+    "group": "Colour",
+    "core": false
+  },
+  "bleed": {
+    "group": "Shape",
+    "core": false
+  },
+  "edgeRing": {
+    "group": "Shape",
+    "core": true
+  },
+  "edgeWidth": {
+    "group": "Shape",
+    "core": false
+  },
+  "flowSpeed": {
+    "group": "Motion",
+    "core": true
+  },
+  "dryTime": {
+    "group": "Motion",
+    "core": false
+  },
+  "granulation": {
+    "group": "Texture",
+    "core": false
+  },
+  "paperTooth": {
+    "group": "Texture",
+    "core": false
+  },
+  "pigmentLoad": {
+    "group": "Colour",
+    "core": false
+  },
+  "bloom": {
+    "group": "Texture",
+    "core": false
+  },
+  "washVariation": {
+    "group": "Texture",
+    "core": true
+  },
+  "sizeScale": {
+    "group": "Shape",
+    "core": false
+  }
+}

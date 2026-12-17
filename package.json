@@ -1,0 +1,20 @@
+{
+  "name": "isomer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "One effect, SwiftUI and React, scored at fixed moments in Chromium and iOS Simulator.",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "workspaces": ["packages/*", "packages/checker/web", "packages/checker/score"],
+  "bin": { "isomer": "packages/cli/bin/isomer.mjs" },
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "test:stress": "npm run test:stress --workspaces --if-present",
+    "test:speed": "npm run test:speed --workspaces --if-present",
+    "check": "npm test && npm run test:stress",
+    "registry": "node packages/cli/bin/isomer.mjs registry",
+    "release:build": "node scripts/release/build.mjs",
+    "release:tag": "node scripts/release/tag.mjs"
+  }
+}

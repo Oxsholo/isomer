@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.5, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "tilt-flipped", "knobs": { "tiltX": -0.6, "tiltY": 0.5 } },
+    { "name": "hue-shift", "knobs": { "hue": 0.33 } }
+  ]
+}

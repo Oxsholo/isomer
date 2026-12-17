@@ -1,0 +1,12 @@
+{
+  "times": [0, 0.5, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "jade-stone", "knobs": { "accent": "#739C8E" } },
+    { "name": "large-chips", "knobs": { "chipSize": 80, "density": 0.94 } },
+    { "name": "tilted", "knobs": { "tiltX": 0.8, "tiltY": -0.45 } },
+    { "name": "pale-binder", "knobs": { "accent": "#E6DFD2" } },
+    { "name": "grey-cement", "knobs": { "binderTone": 7, "chipShade": 0.2 } },
+    { "name": "big-aggregate", "knobs": { "largeChips": 0.55, "ambient": 1.05 } }
+  ]
+}

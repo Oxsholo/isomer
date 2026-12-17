@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.5, 1, 2, 4],
+  "knobs": {},
+  "variants": [
+    { "name": "blue-film", "knobs": { "oxideThickness": 66 } },
+    { "name": "tilted", "knobs": { "tiltX": 0.7, "tiltY": -0.4 } },
+    { "name": "faded-broad-glow", "knobs": { "fade": 0.7, "bandFocus": 0.5 } },
+    { "name": "key-right", "knobs": { "keyPosition": 0.35 } }
+  ]
+}

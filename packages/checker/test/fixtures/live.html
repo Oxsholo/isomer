@@ -1,0 +1,53 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#151515}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas width="402" height="874"></canvas><script>
+const q = new URLSearchParams(location.search), mode = q.get('mode') || 'animate';
+const canvas = document.querySelector('canvas'), ctx = mode.startsWith('gl-') ? null : canvas.getContext('2d');
+let input = 0, pressure = 0;
+const start = performance.now();
+function draw(t) {
+  let value = (mode === 'static' || mode === 'overlay') ? 21 : 21 + (Math.floor(t * 10) % 20) * 3;
+  if (mode === 'inputs' || mode === 'toggle') value = 21 + input;
+  if (mode === 'skeleton') value = t > 2.5 ? 60 : 21 + input;
+  if (mode === 'conditional') value = JSON.parse(q.get('knobs') || '{}').enabled ? 21 + (Math.floor(t * 10) % 20) * 3 : 21;
+  if (mode === 'flash') value = t > 0.15 && t < 0.45 ? 255 : 21;
+  if (mode === 'burst') value = 21;
+  if (mode === 'oneshot') value = 21 + Math.floor(Math.min(t, 0.8) * 10) * 3;
+  ctx.fillStyle = `rgb(${value},${value},${value})`; ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+if (mode.startsWith('gl-')) {
+  const gl = canvas.getContext('webgl2');
+  const shader = (kind, source) => { const s = gl.createShader(kind); gl.shaderSource(s, source); gl.compileShader(s); return s; };
+  const program = gl.createProgram();
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;uniform float t;uniform float pressure;out vec4 o;void main(){o=vec4(vec3(.15+.08*sin(t*4.)' + (mode === 'gl-press' ? '+.2*pressure' : '') + '),1.);}'));
+  gl.linkProgram(program); gl.useProgram(program);
+  const buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  const p = gl.getAttribLocation(program, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
+  const time = gl.getUniformLocation(program, 't'), press = gl.getUniformLocation(program, 'pressure');
+  if (mode === 'gl-lost') setTimeout(() => gl.getExtension('WEBGL_lose_context').loseContext(), 500);
+  draw = t => { gl.uniform1f(time, t); gl.uniform1f(press, pressure); gl.drawArrays(gl.TRIANGLES,0,3); };
+}
+window.__isomer = { render: (t, knobs = {}) => {
+  if (mode === 'burst') { ctx.fillStyle = `rgb(${t > 0.6 && t < 0.7 ? Math.round(80 + (knobs.px || 0) * 50) : 21},${t > 0.6 && t < 0.7 ? Math.round(80 + (knobs.py || 0) * 50) : 21},21)`; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+  else if (mode === 'springstate') { const from = knobs.fromProgress ?? 0.12, target = knobs.progress ?? 0.68, value = Math.round(20 + 100 * (from + (target - from) * (1 - Math.exp(-100 * t)))); ctx.fillStyle = `rgb(${value},21,21)`; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+  else if (mode === 'coupled') { const v = Math.round(80 + (knobs.tiltX || 0) * 50 * Math.exp(-(knobs.moveT ?? 4))); ctx.fillStyle = `rgb(${v},21,21)`; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+  else if (mode === 'numeric') { ctx.fillStyle = `rgb(${Math.round(80 + (knobs.tiltX || 0) * 50)},${Math.round(80 + (knobs.tiltY || 0) * 50)},21)`; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+  else draw(t);
+} };
+if (mode === 'gl-press') { addEventListener('pointerdown', () => { pressure = 1; }); addEventListener('pointerup', () => { pressure = 0; }); }
+if (mode === 'inputs') addEventListener('pointermove', e => { input = Math.floor(e.clientX / 4); draw(0); });
+// A loading skeleton: takes the pointer while loading, then finishes and ignores it.
+if (mode === 'skeleton') addEventListener('pointermove', e => { const t = (performance.now() - start) / 1000; if (t > 2.5) return; input = Math.floor(e.clientX / 4); draw(t); });
+if (q.has('t')) draw(Number(q.get('t')));
+else requestAnimationFrame(function frame(now) { const t = (now - start) / 1000; draw(t); if (mode !== 'skeleton' || t <= 2.5) requestAnimationFrame(frame); });
+if (mode === 'toggle') {
+  const button = document.createElement('button'); button.setAttribute('role', 'switch'); button.textContent = 'Toggle'; button.style.cssText = 'position:fixed;left:20px;top:20px;width:120px;height:40px';
+  button.addEventListener('click', () => { input = input ? 0 : 80; }); document.body.appendChild(button);
+}
+if (mode === 'overlay') {
+  const label = document.createElement('div'); label.style.cssText = 'position:fixed;inset:20px;color:white;font-size:40px'; document.body.appendChild(label);
+  let tick = 0; setInterval(() => { label.textContent = `Clock ${++tick}`; }, 50);
+}
+if (mode === 'warning') console.warn('Too many active WebGL contexts. Oldest context will be lost.');
+if (mode === 'error') { console.error('fixture console failure'); setTimeout(() => { throw new Error('fixture page failure'); }, 50); fetch('./missing.json'); }
+document.title = 'ready';
+</script></body></html>

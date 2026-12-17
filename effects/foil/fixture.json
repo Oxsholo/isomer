@@ -1,0 +1,10 @@
+{
+  "times": [0, 2, 5],
+  "knobs": {},
+  "variants": [
+    { "name": "pale-gold", "knobs": { "foilColor": "#D4C8A5", "bandHue": 0.1 } },
+    { "name": "raking-light", "knobs": { "tiltX": -0.65, "tiltY": 0.35 } },
+    { "name": "fine-rays", "knobs": { "ringsVsRays": 0.85, "lineDensity": 1.5 } },
+    { "name": "wide-band", "knobs": { "bandWidth": 0.14 } }
+  ]
+}

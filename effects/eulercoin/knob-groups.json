@@ -1,0 +1,50 @@
+{
+  "metalColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "diameter": {
+    "group": "Shape",
+    "core": true
+  },
+  "settle": {
+    "group": "Motion",
+    "core": true
+  },
+  "wobble": {
+    "group": "Motion",
+    "core": true
+  },
+  "gloss": {
+    "group": "Light",
+    "core": false
+  },
+  "mark": {
+    "group": "Shape",
+    "core": false
+  },
+  "keyAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "fillLight": {
+    "group": "Light",
+    "core": false
+  },
+  "thickness": {
+    "group": "Shape",
+    "core": false
+  },
+  "fieldRadius": {
+    "group": "Shape",
+    "core": false
+  },
+  "dropHeight": {
+    "group": "Motion",
+    "core": false
+  },
+  "frost": {
+    "group": "Texture",
+    "core": false
+  }
+}

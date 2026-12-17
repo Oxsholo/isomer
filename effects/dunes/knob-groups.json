@@ -1,0 +1,58 @@
+{
+  "sun": {
+    "group": "Colour",
+    "core": true
+  },
+  "shadow": {
+    "group": "Colour",
+    "core": true
+  },
+  "sunHeight": {
+    "group": "Light",
+    "core": true
+  },
+  "duneScale": {
+    "group": "Shape",
+    "core": true
+  },
+  "sand": {
+    "group": "Colour",
+    "core": false
+  },
+  "sunAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "haze": {
+    "group": "Light",
+    "core": false
+  },
+  "crestSharpness": {
+    "group": "Shape",
+    "core": false
+  },
+  "meander": {
+    "group": "Shape",
+    "core": false
+  },
+  "ripples": {
+    "group": "Shape",
+    "core": false
+  },
+  "wind": {
+    "group": "Motion",
+    "core": false
+  },
+  "spray": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "sunFollow": {
+    "group": "Interaction",
+    "core": false
+  }
+}

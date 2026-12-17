@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.1, 0.3, 0.8, 2],
+  "knobs": {},
+  "variants": [
+    { "name": "brass", "knobs": { "metalColor": "#C9A15E" } },
+    { "name": "shallow-knurl", "knobs": { "knurl": 0.15 } }
+  ]
+}

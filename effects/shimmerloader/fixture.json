@@ -1,0 +1,8 @@
+{
+  "times": [0, 0.2, 0.5, 0.7, 1, 1.3, 1.4, 1.7],
+  "knobs": {},
+  "variants": [
+    { "name": "fast", "knobs": { "period": 0.8 } },
+    { "name": "steeper", "knobs": { "angle": 35 } }
+  ]
+}

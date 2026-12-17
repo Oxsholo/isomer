@@ -1,0 +1,46 @@
+{
+  "rubberColour": {
+    "group": "Colour",
+    "core": true
+  },
+  "highlight": {
+    "group": "Colour",
+    "core": false
+  },
+  "sheen": {
+    "group": "Light",
+    "core": false
+  },
+  "shadow": {
+    "group": "Light",
+    "core": false
+  },
+  "cornerRadius": {
+    "group": "Shape",
+    "core": true
+  },
+  "dentDepth": {
+    "group": "Shape",
+    "core": true
+  },
+  "bulge": {
+    "group": "Shape",
+    "core": false
+  },
+  "weight": {
+    "group": "Motion",
+    "core": true
+  },
+  "dampingRatio": {
+    "group": "Motion",
+    "core": false
+  },
+  "wobble": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

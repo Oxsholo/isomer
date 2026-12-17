@@ -1,0 +1,18 @@
+{
+  "glowColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "glowRadius": {
+    "group": "Light",
+    "core": true
+  },
+  "cornerRadius": {
+    "group": "Shape",
+    "core": true
+  },
+  "speed": {
+    "group": "Motion",
+    "core": true
+  }
+}

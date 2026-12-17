@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.15, 0.6, 1.2, 2, 3],
+  "knobs": {},
+  "variants": [
+    { "name": "silver", "knobs": { "metalColor": "#C9CDD3" } },
+    { "name": "steeper-landing", "knobs": { "wobble": 0.85 } },
+    { "name": "thick-wide-border", "knobs": { "thickness": 0.2, "fieldRadius": 0.66 } },
+    { "name": "key-from-right", "knobs": { "keyAngle": 150, "frost": 0 } }
+  ]
+}

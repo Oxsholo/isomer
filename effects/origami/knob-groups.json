@@ -1,0 +1,50 @@
+{
+  "paper": {
+    "group": "Colour",
+    "core": true
+  },
+  "shadowTint": {
+    "group": "Colour",
+    "core": false
+  },
+  "contrast": {
+    "group": "Light",
+    "core": true
+  },
+  "lightAngle": {
+    "group": "Light",
+    "core": false
+  },
+  "creaseLine": {
+    "group": "Light",
+    "core": false
+  },
+  "creaseCount": {
+    "group": "Shape",
+    "core": true
+  },
+  "foldDepth": {
+    "group": "Shape",
+    "core": true
+  },
+  "pattern": {
+    "group": "Shape",
+    "core": false
+  },
+  "softness": {
+    "group": "Shape",
+    "core": false
+  },
+  "fibre": {
+    "group": "Texture",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "tiltDepth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

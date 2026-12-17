@@ -1,0 +1,10 @@
+{
+  "times": [0, 0.08, 0.18, 0.3, 0.6, 1.5],
+  "knobs": {},
+  "variants": [
+    { "name": "blue-accent", "knobs": { "accent": "#3D8BFF" } },
+    { "name": "off", "knobs": { "on": 0 } },
+    { "name": "anodised-ball", "knobs": { "ballTint": 1 } },
+    { "name": "bright-groove", "knobs": { "trackGlow": 1.5, "wallShadow": 0 } }
+  ]
+}

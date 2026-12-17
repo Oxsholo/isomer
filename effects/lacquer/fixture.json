@@ -1,0 +1,12 @@
+{
+  "times": [0, 2, 5],
+  "knobs": { "tiltX": 0.25, "tiltY": 0.1 },
+  "variants": [
+    { "name": "silver-flecks", "knobs": { "accent": "#D6DAE4" } },
+    { "name": "cinnabar", "knobs": { "lacquerColor": "#6E1A12" } },
+    { "name": "density-doubled", "knobs": { "density": 1 } },
+    { "name": "no-reflection", "knobs": { "reflection": 0 } },
+    { "name": "gold-deep", "knobs": { "depth": 1 } },
+    { "name": "tilted", "knobs": { "tiltX": -0.6, "tiltY": -0.35 } }
+  ]
+}

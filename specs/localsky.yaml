@@ -1,0 +1,267 @@
+name: localsky
+kind: background
+redraw: { clockWhile: drift }
+description: The colour of the sky at a given hour, from real single scattering. Blue at noon, honey at 18:40, violet after sunset, deep blue-black at night. The app passes the hour; the physics is the palette.
+knobs:
+  hour:           { type: float, default: 18.6, min: 0, max: 24, group: Colour, core: true }
+  haze:           { type: float, default: 0.3, min: 0, max: 1, group: Light, core: true }
+  sunSize:        { type: float, default: 2.2, min: 0.3, max: 6, group: Shape, core: true }
+  horizonHeight:  { type: float, default: 0.26, min: 0.05, max: 0.7, group: Shape, core: true }
+  exposure:       { type: float, default: 0, min: -3, max: 3, group: Light, core: false }
+  drift:          { type: float, default: 0, min: 0, max: 4, group: Motion, core: false }
+  # How much blue light the sky bounces back onto itself. Low is a darker, warmer dusk; high keeps the upper sky blue and violet after sunset.
+  afterglow:      { type: float, default: 1.0, min: 0.0, max: 3.0, group: Colour, core: false }
+  # How bright the land below the horizon is. 0 is a black silhouette; high shows dim lit ground.
+  groundLight:    { type: float, default: 0.3, min: 0.0, max: 1.2, group: Colour, core: false }
+  # How bright the sun's own disc is. Low is a dim, coloured disc in its glow, like a sun behind thin cloud.
+  discBrightness: { type: float, default: 4.0, min: 0.2, max: 4.0, group: Light, core: false }
+  # The bloom right round the sun's disc, as the eye sees it. 0 is a clean disc; high makes the sun blaze.
+  glareStrength:  { type: float, default: 1.2, min: 0.0, max: 3.0, group: Light, core: false }
+  # Where across the screen the sun rises and sets, as a share of the width from the left.
+  sunX:           { type: float, default: 0.64, min: 0.15, max: 0.85, group: Shape, core: false }
+inputs: [time, size]
+fixture:
+  # drift 0.5 moves the hour on half an hour a minute, so 768 s is 18.6 + 6.4 = 25.0, one in the morning:
+  # the night frame, where the stars are checked. 0, 1 and 4 s stay in the dusk (4 s is two minutes on).
+  knobs: { drift: 0.5 }
+  times: [0, 1, 4, 768]
+  variants:
+    - { name: noon-not-dusk, knobs: { hour: 12 } }
+    - { name: exposure-up, knobs: { exposure: 0.6 } }
+    # An hour later: the night sky is the same colour, but the stars have turned 15 degrees about the pole.
+    - { name: stars-turned, knobs: { hour: 19.6 } }
+    - { name: sun-left, knobs: { sunX: 0.2 } }
+    - { name: veiled-sun, knobs: { discBrightness: 0.2, glareStrength: 0.0 } }
+shader:
+  lang: glsl
+  geometry: pixel
+  # highp only, integer hashes only, no derivatives, uv is 0..1 with y up, returns premultiplied colour. See docs/AGENTS.md.
+  source: |
+    // Local Sky (Isomer original). The sky at a given hour, from single scattering: air (Rayleigh), a
+    // little haze (Mie) and ozone, which absorbs orange and keeps the twilight sky blue and violet.
+    // Ten steps along the view ray; the sunlight reaching each step uses Schuler's closed-form Chapman
+    // approximation, which also casts the Earth's shadow after sunset. There is no palette anywhere:
+    // the colours are what the numbers give. Units are kilometres.
+    // Rules: highp only, the integer hash only for the dither, no derivatives, y up, premultiplied out.
+    const float R0 = 6360.0;   // ground radius
+    const float CAM = 0.4;     // eye height
+    const float GROUND2 = 5088.16;   // (R0 + CAM)^2 - R0^2, written out so neither side rounds a 4e7 square
+    const float TOP2 = 761711.84;    // 6420^2 - (R0 + CAM)^2: the top of the atmosphere is at 6420
+    const float DIP = 0.0112149; // how far the sea-level horizon sits below eye level from CAM, radians
+    const float HR = 8.0;      // scale heights: air, haze, ozone (spread high, where ozone lives)
+    const float HM = 1.2;
+    const float HO = 20.0;
+    const float LN2 = 0.6931472;
+    const vec3 BR = vec3(5.802e-3, 13.558e-3, 33.1e-3);            // air scattering at 680, 550, 440 nm, per km
+    const vec3 BO = vec3(0.4875e-3, 1.41075e-3, 0.06375e-3);       // ozone absorption at the ground, per km (0.75 of the peak)
+    const float SUN = 20.0;    // sunlight
+    const float LAT = 0.7660444; // cos(40 degrees north) at the equinox: sin(elevation) = LAT * cos(hour angle)
+    const float NOON = 12.9;   // solar noon on the clock
+    const float FOCAL = 0.95;  // focal length in screen heights
+    const vec3 MS = vec3(0.05436, 0.12336, 0.27912); // the sky's own light on the air: 1.2 * (1 - exp(-BR * HR)), blue
+    const float MSUP = 6.0;    // that light comes from the air above a step ...
+    const float MSTILT = 0.03; // ... and from a sun a little higher than the step sees
+    const vec3 POLE = vec3(0.7660444, 0.6427876, 0.0); // the celestial pole: north, 40 degrees up (the camera faces west)
+    const vec3 GALAXY = vec3(-0.73029, 0.49544, -0.47034); // the Milky Way's own pole, on the turning sky: at 01:00 it runs corner to corner
+    const float STARCELLS = 56.0; // star cells along each edge of a cube face, about 1.6 degrees each
+
+    // Integer pcg2d, only for a still dither of half a step on the physical pixel grid against banding.
+    float localsky_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+
+    // Schuler's Chapman approximation, times the density at the start: the slant column toward
+    // direction mu, per unit of vertical column. X is the ground radius and h the height, both in
+    // half-heights. Below the local horizon it uses the identity through the lowest point of the path,
+    // which grows without bound once that point is under the ground: the Earth's shadow. The two
+    // branches agree at mu = 0 in value and slope, so which side a tie falls on does not matter.
+    float localsky_chapman(float X, float h, float mu) {
+        float c = sqrt(max(X + h, 0.0)); // the floor keeps it defined whatever a caller passes
+        float above = c / (c * abs(mu) + 1.0) * exp2(-h);
+        float x0 = sqrt(max(1.0 - mu * mu, 0.0)) * (X + h);
+        float below = 2.0 * sqrt(max(x0, 0.0)) * exp2(min(X - x0, 40.0)) - above; // the floor keeps it defined whatever a caller passes
+        return mu >= 0.0 ? above : below;
+    }
+
+    // Optical depth toward the sun from height alt: air, haze, ozone, each in km of ground-density air.
+    vec3 localsky_sunDepth(float alt, float mu) {
+        return vec3(HR * localsky_chapman(R0 / (HR * LN2), alt / (HR * LN2), mu),
+                    HM * localsky_chapman(R0 / (HM * LN2), alt / (HM * LN2), mu),
+                    HO * localsky_chapman(R0 / (HO * LN2), alt / (HO * LN2), mu));
+    }
+
+    // One star cell of a cube map on the turning sky. cel is a unit direction; cells is the grid size on
+    // each face; seed separates layers. A cell holds a star with chance base, plus more along the Milky Way,
+    // judged at the star itself so a star is never cut in half. Returns its light in display units here.
+    // Every star sits in the middle half of its cell and is far smaller than one, so only its own cell
+    // can reach a pixel, and a face or cell boundary never cuts a star (the two sides may round a
+    // boundary pixel differently; nothing is drawn there).
+    float localsky_star(vec3 cel, float cells, float seed, float base, float milky, float pixAngle, float sizePx, float t, float faint) {
+        vec3 a = abs(cel);
+        vec3 ex = vec3(0.0, 1.0, 0.0);
+        vec3 ey = vec3(0.0, 0.0, 1.0);
+        float major = a.x;
+        float face = cel.x > 0.0 ? 0.0 : 1.0;
+        if (a.y > a.x && a.y >= a.z) { ex = vec3(1.0, 0.0, 0.0); ey = vec3(0.0, 0.0, 1.0); major = a.y; face = cel.y > 0.0 ? 2.0 : 3.0; }
+        else if (a.z > a.x && a.z > a.y) { ex = vec3(1.0, 0.0, 0.0); ey = vec3(0.0, 1.0, 0.0); major = a.z; face = cel.z > 0.0 ? 4.0 : 5.0; }
+        vec3 w = cel / max(major, 1e-30); // the floor keeps it defined whatever a caller passes
+        vec2 uv = vec2(dot(w, ex), dot(w, ey));
+        vec2 g = (uv * 0.5 + 0.5) * cells;
+        vec2 cell = floor(g);
+        vec2 id = cell + vec2(seed, face * 211.0);
+        float present = localsky_hash(id);
+        float kind = localsky_hash(id + vec2(17.0, 3.0));
+        float hx = localsky_hash(id + vec2(5.0, 29.0));
+        float hy = localsky_hash(id + vec2(41.0, 11.0));
+        float hp = localsky_hash(id + vec2(23.0, 59.0));
+        // Where the star is, as an offset in face units, and so its own direction.
+        vec2 off = (cell + vec2(0.25 + 0.5 * hx, 0.25 + 0.5 * hy)) / cells * 2.0 - 1.0 - uv;
+        vec3 sdv = w + ex * off.x + ey * off.y;
+        vec3 sd = sdv * inversesqrt(max(dot(sdv, sdv), 1e-30)); // the floor keeps it defined whatever a caller passes
+        float px = length(sd - cel) / max(pixAngle, 1e-30);
+        // Three brightness classes: many faint, some medium, a few bright. Brighter stars look bigger.
+        float bright = 0.22 + 0.3 * step(0.8, kind) + 0.48 * step(0.965, kind);
+        float size = sizePx * (0.9 + 0.3 * step(0.8, kind) + 0.4 * step(0.965, kind));
+        bright = mix(bright, 0.13, faint);
+        // A slow twinkle: each star breathes on its own phase and rate, a few seconds a cycle, never a flicker.
+        float twinkle = 1.0 + 0.28 * sin(t * (0.5 + 0.9 * hp) + hx * 6.2831853);
+        float lane = dot(sd, GALAXY);
+        float on = step(present, base + milky * exp(-lane * lane / 0.045));
+        return on * bright * twinkle * exp(-0.5 * px * px / (size * size));
+    }
+
+    vec3 localsky_extinction(vec3 depth, float bm) {
+        vec3 tau = BR * depth.x + vec3(bm * 1.11 * depth.y) + BO * depth.z;
+        return exp(-min(tau, vec3(80.0)));
+    }
+
+    vec4 localsky(vec2 uv, vec2 pixel, float t, float hour, float haze, float sunSize, float horizonHeight, float exposure, float drift, float afterglow, float groundLight, float discBrightness, float glareStrength, float sunX) {
+        // Pixel geometry: the dither sits on physical pixels on both platforms. uv and pixel are the same
+        // pixel centre in two units, so their ratio is the drawable size.
+        vec2 r = pixel / max(uv, vec2(0.000001));
+        vec2 q = (pixel - 0.5 * r) / r.y;
+        float aspect = r.x / r.y;
+
+        // The sun. drift moves the hour on (hours per minute); at 0 the clock never changes the sky.
+        float h = hour + max(drift, 0.0) * max(t, 0.0) / 60.0;
+        float sinE = LAT * cos((h - NOON) * 0.2617994);
+        float cosE = sqrt(max(1.0 - sinE * sinE, 0.0));
+        // The camera turns with the sun, so it rises and sets at sunX on every screen shape.
+        vec2 az = vec2((sunX - 0.5) * aspect, FOCAL);
+        az /= length(az); // isomer: checked az has y = FOCAL, a positive constant, so its length is never zero
+        vec3 s = vec3(az.x * cosE, sinE, az.y * cosE);
+
+        // A pinhole camera tilted up so the sea horizon lands on horizonHeight.
+        float tilt = atan((0.5 - clamp(horizonHeight, 0.05, 0.7)) / FOCAL) - DIP;
+        vec3 c = normalize(vec3(q, FOCAL));
+        vec3 d = vec3(c.x, c.y * cos(tilt) + c.z * sin(tilt), c.z * cos(tilt) - c.y * sin(tilt));
+
+        // Where the ray leaves the air, or meets the ground. One pixel of blend at the horizon line.
+        float rc = R0 + CAM;
+        float b = rc * d.y;
+        float tTop = -b + sqrt(max(b * b + TOP2, 0.0));
+        float tGround = -b - sqrt(max(b * b - GROUND2, 0.0));
+        float aa = 0.6 / (FOCAL * r.y);
+        float ground = smoothstep(-aa, aa, -d.y - DIP);
+        float len = mix(tTop, tGround, ground);
+
+        float hz = clamp(haze, 0.0, 1.0);
+        float bm = 0.002 + 0.038 * hz * hz;      // haze scattering per km
+        float mu = dot(d, s);
+        float pr = 0.0596831 * (1.0 + mu * mu);  // Rayleigh phase, 3 / (16 pi)
+        float g = 0.76;                          // haze scatters forward: the glow round the sun
+        float hg = pow(1.0 + g * g - 2.0 * g * mu, 1.5); // isomer: checked g is 0.76 and mu is a dot of unit vectors in -1..1, so the base is at least (1 - g)^2 = 0.0576
+        float pm = 0.1193662 * (1.0 - g * g) * (1.0 + mu * mu) / ((2.0 + g * g) * hg); // isomer: checked hg is at least 0.0576^1.5, about 0.014, so the divisor is positive
+
+        // Single scattering, plus a cheap second bounce: each step is also lit by the sky above it, which
+        // is blue and still lit for a while after the sun has gone. Steps crowd toward the eye, where the
+        // air is dense.
+        vec3 depth = vec3(0.0);
+        vec3 sky = vec3(0.0);
+        vec3 ms = MS * afterglow;
+        for (int i = 0; i < 10; i++) {
+            float u = (float(i) + 0.5) / 10.0;
+            float ds = len * 2.0 * u / 10.0;
+            vec3 p = d * (len * u * u) + vec3(0.0, rc, 0.0);
+            float rp = length(p);
+            float alt = rp - R0;
+            float mus = dot(p, s) / rp; // isomer: checked p is within len of the eye, at radius 6360.4, and len is at most about 873 (the top of the air, or the nearer ground), so rp stays above 5400
+            vec3 dens = exp(-alt / vec3(HR, HM, HO));
+            vec3 eye = localsky_extinction(depth + dens * ds * 0.5, bm);
+            depth += dens * ds;
+            vec3 sun = localsky_extinction(localsky_sunDepth(alt, mus), bm);
+            float up = alt + MSUP;
+            float mup = min(mus + MSTILT, 1.0);
+            vec3 high = localsky_extinction(vec3(HR * localsky_chapman(R0 / (HR * LN2), up / (HR * LN2), mup), 0.0,
+                                                 HO * localsky_chapman(R0 / (HO * LN2), up / (HO * LN2), mup)), bm);
+            vec3 scatter = BR * dens.x + vec3(bm * dens.y);
+            sky += eye * (sun * (BR * (dens.x * pr) + vec3(bm * dens.y * pm)) + high * ms * scatter * 0.0795775) * ds;
+        }
+        vec3 view = localsky_extinction(depth, bm);
+        sky *= SUN;
+
+        // The sun's disc, seen through the whole path, with a darker, softer limb.
+        float sr = clamp(sunSize, 0.3, 6.0) * 0.0087266;
+        float ang = length(d - s);
+        float x = clamp(ang / sr, 0.0, 1.0);
+        float disc = (1.0 - smoothstep(0.8, 1.2, ang / sr)) * (0.4 + 0.6 * sqrt(1.0 - x * x));
+        // Glare: the eye's own scatter round anything this bright. A bloom that starts at the rim and a
+        // wider haze a few disc widths across, so the disc sits in its light instead of on top of it.
+        float glare = exp(-2.0 * ang / sr) * glareStrength + exp(-4.0 * max(ang / sr - 1.0, 0.0)) * 0.5;
+        sky += view * (disc * discBrightness + glare) * SUN * (1.0 - ground);
+
+        // The ground: dark land (a few percent albedo, so text can sit on it), lit by the sun and the sky
+        // above it, seen through the air in front.
+        float lit = max(sinE, 0.0);
+        vec3 sunGround = localsky_extinction(localsky_sunDepth(CAM, sinE), bm) * lit;
+        vec3 skyGround = vec3(0.32, 0.56, 1.0) * 0.12 * smoothstep(-0.06, 0.4, sinE);
+        sky += view * vec3(0.016, 0.014, 0.011) * (sunGround + skyGround) * SUN * groundLight * ground;
+
+        // Night: airglow and starlight, brightest a little above the horizon, so the horizon at night is a
+        // deep blue band rather than black.
+        vec3 night = vec3(0.24, 0.4, 1.0) * 3.0e-5 * (1.0 + 2.8 * exp(-max(d.y, 0.0) * 7.0)) * mix(1.0, 0.3, ground);
+
+        // The eye adapts: up to about 250 times more exposure in the dark, so twilight reads and
+        // night is deep blue-black rather than nothing.
+        float e = asin(clamp(sinE, -1.0, 1.0)) * 57.29578;
+        float dark = 3.0 - min(e, 3.0);
+        float adapt = 1.2 / (exp(-dark * (0.225 + 0.0237 * dark)) + 0.004);
+        vec3 col = (sky + night) * adapt * exp2(clamp(exposure, -3.0, 3.0));
+        // The tone curve mostly keeps hue, so the sky stays deep, and partly runs per channel, so a glow
+        // over white turns honey rather than orange and the sun's core burns toward white as on film.
+        float peak = max(col.r, max(col.g, col.b));
+        col = mix(col * ((1.0 - exp(-peak)) / max(peak, 0.000001)), vec3(1.0) - exp(-col), 0.4 + 0.6 * smoothstep(3.0, 40.0, peak));
+        col = pow(max(col, vec3(0.0000001)), vec3(1.0 / 2.2));
+
+        // Stars, once the sky is dark enough: they come in as the sun passes 8 degrees below the horizon and
+        // are all out by 14, and leave the same way at dawn. They sit on the turning sky (15 degrees an
+        // hour about the pole), dim toward the horizon, and never show on the ground. The Milky Way is a soft
+        // band where faint stars crowd, over a very low haze.
+        float starFade = (1.0 - smoothstep(-14.0, -8.0, e)) * (1.0 - ground) * smoothstep(0.0, 0.12, d.y + DIP);
+        if (starFade > 0.0) {
+            float turn = -h * 0.2617994;
+            vec3 cel = d * cos(turn) + cross(POLE, d) * sin(turn) + POLE * dot(POLE, d) * (1.0 - cos(turn));
+            float lane = dot(cel, GALAXY);
+            float band = exp(-lane * lane / 0.045);
+            float core = exp(-(lane - 0.05) * (lane - 0.05) / 0.01);
+            float pixAngle = 1.0 / (FOCAL * r.y);
+            float sizePx = max(0.75, r.y * 0.0006);
+            float stars = localsky_star(cel, STARCELLS, 0.0, 0.4, 0.25, pixAngle, sizePx, t, 0.0);
+            stars += localsky_star(cel, STARCELLS * 2.0, 4099.0, 0.0, 0.7, pixAngle, sizePx * 0.85, t, 1.0);
+            vec3 tint = vec3(0.86, 0.9, 1.0);
+            col += (tint * stars + vec3(0.3, 0.36, 0.58) * (0.07 * band + 0.05 * core)) * starFade;
+        }
+        col += vec3(localsky_hash(floor(pixel)) - 0.5) / 255.0;
+        col = clamp(col, vec3(0.0), vec3(1.0));
+        float a = 1.0;
+        return vec4(col * a, a);
+    }
+platforms:
+  ios: { effect: colorEffect, view: LocalSkyView }
+  web: { mount: canvas, demo: demo.js, background: "#93878A" }   # hand-written page demo, never shipped

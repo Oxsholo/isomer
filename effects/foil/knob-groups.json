@@ -1,0 +1,42 @@
+{
+  "bandHue": {
+    "group": "Colour",
+    "core": true
+  },
+  "foilColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "bandWidth": {
+    "group": "Light",
+    "core": true
+  },
+  "sheen": {
+    "group": "Light",
+    "core": false
+  },
+  "lineDensity": {
+    "group": "Shape",
+    "core": true
+  },
+  "patternScale": {
+    "group": "Shape",
+    "core": false
+  },
+  "ringsVsRays": {
+    "group": "Shape",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "tiltDepth": {
+    "group": "Interaction",
+    "core": false
+  },
+  "bandFollow": {
+    "group": "Interaction",
+    "core": false
+  }
+}

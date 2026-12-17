@@ -1,0 +1,8 @@
+{
+  "times": [0, 2, 6, 11],
+  "knobs": {},
+  "variants": [
+    { "name": "light-replaced", "knobs": { "light": "#6FA8FF" } },
+    { "name": "tilted", "knobs": { "tiltX": 1, "tiltY": 0 } }
+  ]
+}

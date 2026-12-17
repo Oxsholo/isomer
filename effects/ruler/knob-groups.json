@@ -1,0 +1,42 @@
+{
+  "tickColor": {
+    "group": "Colour",
+    "core": true
+  },
+  "accent": {
+    "group": "Colour",
+    "core": true
+  },
+  "tickSpacing": {
+    "group": "Shape",
+    "core": false
+  },
+  "magnification": {
+    "group": "Shape",
+    "core": true
+  },
+  "lensWidth": {
+    "group": "Shape",
+    "core": true
+  },
+  "trackHeight": {
+    "group": "Shape",
+    "core": false
+  },
+  "weight": {
+    "group": "Motion",
+    "core": false
+  },
+  "dampingRatio": {
+    "group": "Motion",
+    "core": false
+  },
+  "lensGloss": {
+    "group": "Light",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}

@@ -1,0 +1,192 @@
+name: bulbs
+kind: background
+poster: { t: 3 }
+description: NOW SHOWING on a square grid of warm incandescent bulbs, set in two heavy lines. Every bulb stays at its cell centre, with a glass rim, hot filament and soft halo. Empty sockets and corner screws sit in a dark painted board. Light chases through the columns in reading order, with a few dim or blown bulbs.
+knobs:
+  # The bulbs: a warm white by default. "#FFB766" is a sodium amber, "#FFE8C2" a candle white.
+  bulb:       { type: color, default: "#FFC98A", group: Colour, core: true }
+  # The painted board behind: a deep warm black.
+  board:      { type: color, default: "#1A1411", group: Colour, core: false }
+  # How far each bulb's warm light spills onto the board.
+  halo:       { type: float, default: 0.7, min: 0, max: 1.5, group: Light, core: true }
+  # Overall bulb brightness. Low is a tired old sign, high is a full show.
+  brightness: { type: float, default: 1, min: 0.5, max: 1.5, group: Light, core: false }
+  # The glass: the bright rim line and the window reflection on each bulb.
+  glass:      { type: float, default: 0.7, min: 0, max: 1, group: Light, core: false }
+  # Bulb size against its spacing.
+  bulbSize:   { type: float, default: 0.9, min: 0.5, max: 1, group: Shape, core: false }
+  # Square grid pitch in view points. The bulb radius stays below half the pitch.
+  spacing:    { type: float, default: 4.4, min: 3.2, max: 5.4, group: Shape, core: true }
+  # The share of bulbs that have blown and sit dark.
+  deadBulbs:  { type: float, default: 0.03, min: 0, max: 0.3, group: Shape, core: false }
+  # How fast light chases left to right through NOW, then SHOWING. Zero turns the chase off.
+  chaseSpeed: { type: float, default: 0.6, min: 0, max: 1.8, group: Motion, core: true }
+  # 0 is a travelling wave of light; 1 is alternating columns swapping their brightness.
+  pattern:    { type: float, default: 0, min: 0, max: 1, group: Motion, core: false }
+  # How much each bulb's light wavers, as old filaments do.
+  flicker:    { type: float, default: 0.35, min: 0, max: 1, group: Texture, core: false }
+  # Paint texture on the board and fine film grain.
+  grain:      { type: float, default: 0.5, min: 0, max: 1, group: Texture, core: false }
+inputs: [time, size, image]
+text: { string: "NOW SHOWING", font: Mona Sans, sizePts: 96, weight: 900 }
+fixture:
+  times: [0, 0.7, 1.5, 3, 5]
+  variants:
+    - { name: green-bulbs, knobs: { bulb: "#7DFFB0" } }
+    - { name: blue-board, knobs: { board: "#12344B" } }
+    - { name: chase-off, knobs: { chaseSpeed: 0, flicker: 0 } }
+    - { name: alternate-chase, knobs: { pattern: 1 } }
+    - { name: large-grid, knobs: { spacing: 5.4, bulbSize: 1 } }
+    - { name: fine-grid, knobs: { spacing: 3.2, bulbSize: 0.5 } }
+shader:
+  lang: glsl
+  geometry: sizePts
+  source: |
+    // Bulbs (Isomer original). Body shared by the web and Metal versions; see bulbs.metal for the port.
+    // Every bulb and empty socket stays on the same square grid in view points.
+    // The existing single-line atlas is sampled in two windows: NOW above SHOWING.
+    // All coordinate math is arithmetic only; exponentials below shade colour, never geometry.
+
+    float bulbs_hash(vec2 p) {
+        uvec2 q = uvec2(ivec2(p) + ivec2(16384));
+        q = q * 1664525u + 1013904223u;
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        q.x += q.y * 1664525u; q.y += q.x * 1664525u;
+        q = q ^ (q >> 16u);
+        return float(q.x) * (1.0 / 4294967296.0);
+    }
+    float bulbs_noise(vec2 p) {
+        vec2 i = floor(p), f = p - i;
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(bulbs_hash(i), bulbs_hash(i + vec2(1.0, 0.0)), u.x),
+                   mix(bulbs_hash(i + vec2(0.0, 1.0)), bulbs_hash(i + vec2(1.0, 1.0)), u.x), u.y);
+    }
+    // Reading order: columns of NOW, then columns of SHOWING. Rows in one line share a phase.
+    float bulbs_pulse(float f) {
+        return smoothstep(0.0, 0.22, f) * (1.0 - smoothstep(0.22, 0.62, f));
+    }
+    float bulbs_level(vec2 id, float columns, float t, float speed, float pattern) {
+        float line = 1.0 - step(0.0, id.y + 0.5);
+        float order = id.x + 0.5 * columns + line * columns;
+        float f = fract(order / (2.0 * columns) - t * speed * 0.35);
+        float wave = 0.6 + 0.4 * bulbs_pulse(f);
+        float par = mod(id.x, 2.0);
+        float sw = smoothstep(0.35, 0.65, fract(t * speed * 0.4));
+        float alt = 0.6 + 0.4 * mix(sw, 1.0 - sw, par);
+        return mix(1.0, mix(wave, alt, pattern), smoothstep(0.0, 0.05, speed));
+    }
+    // Mona Sans 900 at 96 pt: ink widths 244.512 / 496.704, cap height 69.984.
+    // The compiler supports weight but not wrapping. Reposition the two atlas windows here.
+    // The x clip keeps the neighbouring word out of each window, including its halo.
+    float bulbs_text(sampler2D image, vec2 c, float fit) {
+        float top = step(0.0, c.y);
+        float width = mix(496.704, 244.512, top);
+        float centre = mix(521.664, 127.92, top);
+        vec2 p = c / fit + vec2(centre, 34.992 - mix(-53.0, 53.0, top));
+        float clipX = abs(p.x - centre) - width * 0.5;
+        return max(isomer_text(image, p), clipX) * fit;
+    }
+    vec4 bulbs(vec2 uv, vec2 size, float t, sampler2D image, vec3 bulb, vec3 board, float halo, float brightness,
+               float glass, float bulbSize, float spacing, float deadBulbs, float chaseSpeed, float pattern,
+               float flicker, float grain) {
+        vec2 pt = uv * size;
+        // Two lines keep the 69.984 pt capitals over eleven grid rows at 402 pt width.
+        float fit = max(0.05, min(size.x * 0.88 / 496.704, size.y * 0.46 / 177.904));
+        vec2 p = pt - size * 0.5;
+        float s = spacing;
+        float R = s * 0.42 * bulbSize;
+
+        // The board: deep paint, brush marks, a little wear, and screws.
+        float brush = bulbs_noise(vec2(pt.x / 70.0, pt.y / 1.7)) - 0.5;
+        float mottle = bulbs_noise(pt / 55.0 + 7.0) - 0.5;
+        float wear = smoothstep(0.7, 0.9, bulbs_noise(pt / 6.5 + 3.0)) * bulbs_noise(pt / 1.4);
+        vec3 paint = board * (1.0 + grain * (0.22 * brush + 0.16 * mottle) + grain * 0.5 * wear);
+        // Screw holes: three along each long edge, set in from the corners.
+        float inset = 20.0;
+        float nx = clamp(floor(pt.x / (0.5 * size.x) + 0.5), 0.0, 2.0);
+        float ny = step(0.5 * size.y, pt.y);
+        vec2 sq = pt - vec2(nx * 0.5 * size.x + (1.0 - nx) * inset, inset + ny * (size.y - 2.0 * inset));
+        float sr = length(sq);
+        float screwHole = 1.0 - smoothstep(2.4, 3.2, sr);
+        float screwRim = smoothstep(2.8, 3.4, sr) * (1.0 - smoothstep(3.4, 4.6, sr));
+        paint *= 1.0 - 0.7 * screwHole;
+        paint += board * 0.9 * screwRim * (0.6 + 0.8 * clamp(-sq.y / 4.0, 0.0, 1.0));
+        vec3 col = paint;
+
+        // Four nearest grid centres cover the whole disc and its compact halo.
+        // Even the largest socket rim has a radius of only 0.4788 * pitch.
+        vec3 glowAdd = vec3(0.0);
+        float region = max(abs(p.x) - 0.5 * 496.704 * fit, abs(p.y) - 88.952 * fit);
+        if (region < s * 2.5) {
+            vec2 cid = floor(p / s);
+            vec2 hf = step(vec2(0.5), p / s - cid);
+            for (int k = 0; k < 4; k++) {
+                vec2 id = cid + vec2(mod(float(k), 2.0) * (hf.x * 2.0 - 1.0), floor(float(k) * 0.5) * (hf.y * 2.0 - 1.0));
+                vec2 centre = (id + 0.5) * s;
+                float d = bulbs_text(image, centre, fit);
+                // The 900-weight I stem is 19.488 atlas points wide. Inset by 1.5% of that
+                // stroke width, independent of bulb size, so centres stay inside the glyph.
+                // A narrow transition avoids an exact distance-field tie on either renderer.
+                float strokeWidth = 19.488 * fit;
+                float filled = 1.0 - smoothstep(-0.015 * strokeWidth - 0.035, -0.015 * strokeWidth + 0.035, d);
+                vec2 q = (p - centre) / R;
+                float r = length(q);
+                // Unlit sockets carry the same grid into the empty cells beside each letter.
+                float nearLetter = 1.0 - smoothstep(s * 0.8, s * 2.2, d);
+                float socket = smoothstep(0.77, 0.89, r) * (1.0 - smoothstep(1.02, 1.14, r));
+                float socketShade = 0.6 + 0.4 * clamp(q.y, -1.0, 1.0);
+                col += vec3(0.055, 0.044, 0.032) * socket * socketShade * nearLetter * (1.0 - filled);
+                float h1 = bulbs_hash(id + vec2(3.0, 71.0));
+                float h2 = bulbs_hash(id + vec2(19.0, 5.0));
+                float h3 = bulbs_hash(id + vec2(41.0, 13.0));
+                // Per-bulb level: the chase, a little natural variation, a few dim ones and the blown ones.
+                float lvl = bulbs_level(id, ceil(496.704 * fit / s), t, chaseSpeed, pattern);
+                float variation = 0.82 + 0.18 * h1;
+                float dim = 1.0 - 0.38 * smoothstep(0.86, 0.9, h2);
+                float blown = 1.0 - 0.93 * (1.0 - smoothstep(deadBulbs, deadBulbs + 0.008, h3)) * smoothstep(0.0, 0.002, deadBulbs);
+                float wob = bulbs_noise(vec2(t * 6.5 + h1 * 90.0, h2 * 30.0));
+                float flick = 1.0 - flicker * 0.45 * wob;
+                float lit = clamp(lvl * variation * dim * blown * flick * brightness, 0.0, 1.5);
+
+                // Ring of the socket, glass, filament.
+                float body = 1.0 - smoothstep(0.88, 0.97, r);
+                float ring = smoothstep(0.88, 0.97, r) * (1.0 - smoothstep(1.02, 1.14, r));
+                vec3 brass = vec3(0.3, 0.2, 0.1) * (0.55 + 0.9 * max(0.0, dot((q + 0.0001) * inversesqrt(max(dot((q + 0.0001), (q + 0.0001)), 1e-30)), vec2(-0.6, 0.8)))); // the 1e-30 floor keeps the direction defined (zero) where the vector is zero
+                // Glass: warm, brightest at the heart, darker toward the rim.
+                float heart = exp(-r * r / 0.34);
+                vec3 hot = mix(bulb, vec3(1.0, 0.96, 0.86), 0.7);
+                vec3 glassCol = bulb * (0.3 + 0.7 * heart) * (0.4 + 0.6 * lit);
+                // Filament: a small bright vertical coil with two tiny supports.
+                float fx = q.x;
+                float fy = q.y;
+                float coil = exp(-(fx * fx) / 0.018 - (fy * fy) / 0.2) * (0.78 + 0.22 * (1.0 - smoothstep(0.0, 0.3, abs(fract(fy * 5.0) - 0.5) - 0.2)));
+                float support = exp(-(fx * fx) / 0.0016) * (1.0 - smoothstep(0.3, 0.55, abs(fy))) * 0.35;
+                vec3 filament = hot * (coil + support * 0.2) * pow(lit, 1.2) * 1.9;
+                vec3 emit = glassCol + filament;
+                // Glass rim and the window reflection, only on a good glass.
+                float rim = exp(-(r - 0.86) * (r - 0.86) / 0.0016) * (0.25 + 0.75 * max(0.0, dot((q + 0.0001) * inversesqrt(max(dot((q + 0.0001), (q + 0.0001)), 1e-30)), vec2(-0.55, 0.83)))); // the 1e-30 floor keeps the direction defined (zero) where the vector is zero
+                vec2 gq = q - vec2(-0.42, 0.48);
+                float glint = exp(-dot(gq * vec2(1.0, 2.0), gq * vec2(1.0, 2.0)) / 0.025);
+                emit += vec3(1.0, 0.97, 0.9) * glass * (rim * 0.9 + glint * 1.1) * (0.35 + 0.65 * lit) * body;
+                emit *= 1.0 - 0.25 * (1.0 - glass) * smoothstep(0.4, 0.9, r);
+                vec3 bulbCol = brass * ring + emit * body;
+                // Composite this bulb over the board by its disc, and add its halo.
+                float disc = clamp(body + ring, 0.0, 1.0);
+                col = mix(col, bulbCol, disc * filled);
+                float hr = r;
+                glowAdd += bulb * exp(-hr * hr / 1.9) * (1.0 - smoothstep(1.3, 2.35, hr)) * lit * filled * 0.6 * halo;
+            }
+        }
+        col += glowAdd;
+
+        // Film grain, off the pixel lattice so no pixel sits on a cell edge.
+        float g = bulbs_hash(floor(pt * 1.9 + 0.113)) - 0.5;
+        col += vec3(g) * 0.05 * grain * (0.4 + col.r + col.g + col.b);
+        vec2 vv = uv - 0.5;
+        col *= 1.0 - 0.45 * dot(vv, vv);
+        return vec4(clamp(col, vec3(0.0), vec3(1.0)), 1.0);
+    }
+platforms:
+  ios: { effect: colorEffect }
+  web: { mount: canvas, demo: demo.js, background: "#1A1411" }

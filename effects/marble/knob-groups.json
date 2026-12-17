@@ -1,0 +1,54 @@
+{
+  "vein": {
+    "group": "Colour",
+    "core": true
+  },
+  "stone": {
+    "group": "Colour",
+    "core": true
+  },
+  "polish": {
+    "group": "Light",
+    "core": true
+  },
+  "veinScale": {
+    "group": "Shape",
+    "core": true
+  },
+  "glint": {
+    "group": "Light",
+    "core": false
+  },
+  "veinDensity": {
+    "group": "Shape",
+    "core": false
+  },
+  "branching": {
+    "group": "Shape",
+    "core": false
+  },
+  "swirl": {
+    "group": "Shape",
+    "core": false
+  },
+  "cornerRadius": {
+    "group": "Shape",
+    "core": false
+  },
+  "depth": {
+    "group": "Texture",
+    "core": false
+  },
+  "cloud": {
+    "group": "Texture",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  },
+  "tiltDepth": {
+    "group": "Interaction",
+    "core": false
+  }
+}

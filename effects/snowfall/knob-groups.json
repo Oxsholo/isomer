@@ -1,0 +1,46 @@
+{
+  "lamp": {
+    "group": "Colour",
+    "core": true
+  },
+  "coneWidth": {
+    "group": "Light",
+    "core": true
+  },
+  "density": {
+    "group": "Shape",
+    "core": true
+  },
+  "fallSpeed": {
+    "group": "Motion",
+    "core": true
+  },
+  "ambient": {
+    "group": "Colour",
+    "core": false
+  },
+  "lampStrength": {
+    "group": "Light",
+    "core": false
+  },
+  "flakeSize": {
+    "group": "Shape",
+    "core": false
+  },
+  "depth": {
+    "group": "Shape",
+    "core": false
+  },
+  "wind": {
+    "group": "Motion",
+    "core": false
+  },
+  "sway": {
+    "group": "Motion",
+    "core": false
+  },
+  "grain": {
+    "group": "Texture",
+    "core": false
+  }
+}
