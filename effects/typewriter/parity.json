@@ -1,0 +1,640 @@
+{
+  "effect": "typewriter",
+  "date": "2026-12-17",
+  "device": "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac",
+  "web": "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+  "run": {
+    "id": "2026-12-17T09-40-25-377Z-d5ac81dd",
+    "commit": "8164f96b0d498a49284a26572a7dcd710d2b450a"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.18,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.36,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.68,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "1d9c78d965035352daf135c134c2945296e109bf7595c3aa8051c93ce1fc8dd8",
+        "ios": "96150589296988ef227530d80440673a410c6f7139cec9ae79348a5f411c0bfb"
+      }
+    },
+    {
+      "t": 1.1,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "c16380cf9c21953aab94e1944405a3e50f244e52e789ca94c006ab251aa8793e",
+        "ios": "0284df339f7db65cbf3d49b0d748ce69831ed9738b072ae0b37c002ff4fca5c5"
+      }
+    },
+    {
+      "t": 1.8,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "4e4025f7e7efa02f521c2731feaad0df5c9f86dfde3285b4bd77d00a00bb9396",
+        "ios": "6af9f5bf400325f5789712eb3bd019d5098aa450f6c9a240ec6607174405529d"
+      }
+    },
+    {
+      "t": 2.6,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "748a10dee79b47dab6fc9efccae1dbd279215f745f242584cfc4b4dd9847e7e7",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    },
+    {
+      "t": 4,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "748a10dee79b47dab6fc9efccae1dbd279215f745f242584cfc4b4dd9847e7e7",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    },
+    {
+      "t": 7,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "748a10dee79b47dab6fc9efccae1dbd279215f745f242584cfc4b4dd9847e7e7",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    },
+    {
+      "t": 0,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.18,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.36,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.68,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0.00427,
+      "chanP99": 0,
+      "chanMax": 142,
+      "regionDEmax": 1.092,
+      "headline": 87,
+      "files": {
+        "web": "df3c569fc1aa2f33a103e220894a2e87d2ca73f13d1ffa6c4f97d75d0788cc73",
+        "ios": "96150589296988ef227530d80440673a410c6f7139cec9ae79348a5f411c0bfb"
+      }
+    },
+    {
+      "t": 1.1,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0.00659,
+      "chanP99": 0,
+      "chanMax": 142,
+      "regionDEmax": 1.503,
+      "headline": 81.4,
+      "files": {
+        "web": "eb190e9e4ba80019f38271d518208bb6b4d5e5065e3ac222988cb493fcf09f9c",
+        "ios": "0284df339f7db65cbf3d49b0d748ce69831ed9738b072ae0b37c002ff4fca5c5"
+      }
+    },
+    {
+      "t": 1.8,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0.01089,
+      "chanP99": 27,
+      "chanMax": 142,
+      "regionDEmax": 1.605,
+      "headline": 26.3,
+      "files": {
+        "web": "d64781f67fb9189fd15d8d4cd774459803189c98865ddce8b6f7340fb1efcd73",
+        "ios": "6af9f5bf400325f5789712eb3bd019d5098aa450f6c9a240ec6607174405529d"
+      }
+    },
+    {
+      "t": 2.6,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0.01332,
+      "chanP99": 34,
+      "chanMax": 148,
+      "regionDEmax": 1.605,
+      "headline": 9.8,
+      "files": {
+        "web": "3329d19970470add06f0abe1828edc55bd588ee047f595982d1f4e78b4877ece",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    },
+    {
+      "t": 4,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0.01332,
+      "chanP99": 34,
+      "chanMax": 148,
+      "regionDEmax": 1.605,
+      "headline": 9.8,
+      "files": {
+        "web": "3329d19970470add06f0abe1828edc55bd588ee047f595982d1f4e78b4877ece",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    },
+    {
+      "t": 7,
+      "variant": "clean-ribbon",
+      "pixelRatio": 0.01332,
+      "chanP99": 34,
+      "chanMax": 148,
+      "regionDEmax": 1.605,
+      "headline": 9.8,
+      "files": {
+        "web": "3329d19970470add06f0abe1828edc55bd588ee047f595982d1f4e78b4877ece",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    },
+    {
+      "t": 0,
+      "variant": "slow-typing",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.18,
+      "variant": "slow-typing",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.36,
+      "variant": "slow-typing",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "33f94fbbcb76036aaedbf0df450645e7a9f48ad1671897d7a1cd00a452225cd8"
+      }
+    },
+    {
+      "t": 0.68,
+      "variant": "slow-typing",
+      "pixelRatio": 0.0045,
+      "chanP99": 0,
+      "chanMax": 205,
+      "regionDEmax": 2.881,
+      "headline": 72.4,
+      "files": {
+        "web": "f2c4c40e8d8f21ac8950eaafc71d7af8eefda160c4e4c316c991e639ac00d2ec",
+        "ios": "96150589296988ef227530d80440673a410c6f7139cec9ae79348a5f411c0bfb"
+      }
+    },
+    {
+      "t": 1.1,
+      "variant": "slow-typing",
+      "pixelRatio": 0.00461,
+      "chanP99": 0,
+      "chanMax": 211,
+      "regionDEmax": 5.173,
+      "headline": 54,
+      "files": {
+        "web": "4c15d0c9506f3b40867247e18ff33935ddb333fb7aba462e27270af6235231bc",
+        "ios": "0284df339f7db65cbf3d49b0d748ce69831ed9738b072ae0b37c002ff4fca5c5"
+      }
+    },
+    {
+      "t": 1.8,
+      "variant": "slow-typing",
+      "pixelRatio": 0.00731,
+      "chanP99": 1,
+      "chanMax": 207,
+      "regionDEmax": 5.175,
+      "headline": 51.3,
+      "files": {
+        "web": "5dacba143215e39f1b39df53c5cd642ead747840afec03d74e3afc2e87e884f4",
+        "ios": "6af9f5bf400325f5789712eb3bd019d5098aa450f6c9a240ec6607174405529d"
+      }
+    },
+    {
+      "t": 2.6,
+      "variant": "slow-typing",
+      "pixelRatio": 0.00645,
+      "chanP99": 0,
+      "chanMax": 196,
+      "regionDEmax": 5.044,
+      "headline": 53.2,
+      "files": {
+        "web": "9cea7f80b44023d8181744a3a1d23a626740430845054ff2d06819861f4da5c2",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    },
+    {
+      "t": 4,
+      "variant": "slow-typing",
+      "pixelRatio": 0.00199,
+      "chanP99": 0,
+      "chanMax": 183,
+      "regionDEmax": 1.914,
+      "headline": 82.7,
+      "files": {
+        "web": "041f1422748322a635f3b33580cc381049cfd29c319bde4938bc0c7febabaed0",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    },
+    {
+      "t": 7,
+      "variant": "slow-typing",
+      "pixelRatio": 0,
+      "chanP99": 0,
+      "chanMax": 1,
+      "regionDEmax": 0,
+      "headline": 100,
+      "files": {
+        "web": "748a10dee79b47dab6fc9efccae1dbd279215f745f242584cfc4b4dd9847e7e7",
+        "ios": "7ccb4009932a0285b189afe6d9f6b5c2853dd0a1658aa3f1a5ed97d700e482b5"
+      }
+    }
+  ],
+  "summary": {
+    "minHeadline": 100,
+    "meanHeadline": 100,
+    "pass": true,
+    "passLine": 95
+  },
+  "variants": {
+    "clean-ribbon": {
+      "minHeadline": 9.8,
+      "expectedToFail": true,
+      "fails": true
+    },
+    "slow-typing": {
+      "minHeadline": 51.3,
+      "expectedToFail": true,
+      "fails": true
+    }
+  },
+  "live": {
+    "date": "2026-12-17",
+    "checks": {
+      "plays": {
+        "pass": true,
+        "detail": "runtime: 12 distinct frames before settleAt=7s; attract playback may replay afterwards; demo: 12 distinct frames before settleAt=7s; attract playback may replay afterwards"
+      },
+      "responds": {
+        "pass": true,
+        "detail": "runtime: image: image replacement changes pixels; original asset restored; demo: image: image replacement changes pixels; original asset restored"
+      },
+      "flash": {
+        "pass": true,
+        "detail": "runtime: 21 startup screenshots; poster luminance 0.917, no white or black flash; demo: 21 startup screenshots; poster luminance 0.457, no white or black flash"
+      },
+      "clean": {
+        "pass": true,
+        "detail": "runtime: zero page/console/request errors; no context warning or lost context; demo: zero page/console/request errors; no context warning or lost context"
+      },
+      "installed": {
+        "pass": true,
+        "detail": "plays: 11 distinct frames before settleAt=7s; 1 after (12 samples); clean: zero page/console/request errors; no context warning or lost context"
+      },
+      "knobs": {
+        "pass": true,
+        "detail": "12 knobs change pixels across their ranges (default endpoints excluded)",
+        "dead": [],
+        "knobs": {
+          "ink": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "hue120",
+                "value": "#3B202B",
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "paper": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "hue120",
+                "value": "#DDF2EB",
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "sizeScale": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0.75,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1.2,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "jitter": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1.4,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "wear": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 0.9,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "speed": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 2,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 9,
+                "changed": true,
+                "t": 0.36,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "rhythm": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 0.36,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 0.68,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "unevenness": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "paperGrain": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "impression": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "strike": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 0.68,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1.5,
+                "changed": true,
+                "t": 0.68,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "smudge": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 0.8,
+                "changed": true,
+                "t": 4,
+                "sameAsDefault": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "pass": true
+  }
+}

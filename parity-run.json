@@ -1,0 +1,485 @@
+{
+  "id": "2026-12-17T09-40-25-377Z-d5ac81dd",
+  "commit": "8164f96b0d498a49284a26572a7dcd710d2b450a",
+  "started": "2026-12-17T09:40:25.377Z",
+  "finished": "2026-12-17T11:13:12.980Z",
+  "seconds": 5568,
+  "method": {
+    "web": "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+    "ios": "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac",
+    "variants": "every fixture variant",
+    "live": "live checks on"
+  },
+  "passed": 78,
+  "total": 78,
+  "effects": [
+    {
+      "name": "ember",
+      "pass": true,
+      "headline": 100,
+      "seconds": 69
+    },
+    {
+      "name": "shallows",
+      "pass": true,
+      "headline": 100,
+      "seconds": 56
+    },
+    {
+      "name": "komorebi",
+      "pass": true,
+      "headline": 100,
+      "seconds": 53
+    },
+    {
+      "name": "glasscast",
+      "pass": true,
+      "headline": 100,
+      "seconds": 64
+    },
+    {
+      "name": "oxide",
+      "pass": true,
+      "headline": 100,
+      "seconds": 63
+    },
+    {
+      "name": "rainpane",
+      "pass": true,
+      "headline": 100,
+      "seconds": 50
+    },
+    {
+      "name": "localsky",
+      "pass": true,
+      "headline": 100,
+      "seconds": 82
+    },
+    {
+      "name": "strata",
+      "pass": true,
+      "headline": 100,
+      "seconds": 64
+    },
+    {
+      "name": "tideline",
+      "pass": true,
+      "headline": 100,
+      "seconds": 60
+    },
+    {
+      "name": "aurora",
+      "pass": true,
+      "headline": 100,
+      "seconds": 65
+    },
+    {
+      "name": "silk",
+      "pass": true,
+      "headline": 100,
+      "seconds": 73
+    },
+    {
+      "name": "frost",
+      "pass": true,
+      "headline": 100,
+      "seconds": 132
+    },
+    {
+      "name": "grainient",
+      "pass": true,
+      "headline": 100,
+      "seconds": 94
+    },
+    {
+      "name": "dotgrid",
+      "pass": true,
+      "headline": 100,
+      "seconds": 156
+    },
+    {
+      "name": "stormglass",
+      "pass": true,
+      "headline": 100,
+      "seconds": 63
+    },
+    {
+      "name": "smoke",
+      "pass": true,
+      "headline": 100,
+      "seconds": 71
+    },
+    {
+      "name": "fireflies",
+      "pass": true,
+      "headline": 100,
+      "seconds": 64
+    },
+    {
+      "name": "snowfall",
+      "pass": true,
+      "headline": 100,
+      "seconds": 65
+    },
+    {
+      "name": "contour",
+      "pass": true,
+      "headline": 100,
+      "seconds": 71
+    },
+    {
+      "name": "lightleak",
+      "pass": true,
+      "headline": 100,
+      "seconds": 74
+    },
+    {
+      "name": "thunderhead",
+      "pass": true,
+      "headline": 100,
+      "seconds": 88
+    },
+    {
+      "name": "dunes",
+      "pass": true,
+      "headline": 100,
+      "seconds": 58
+    },
+    {
+      "name": "nightwater",
+      "pass": true,
+      "headline": 100,
+      "seconds": 74
+    },
+    {
+      "name": "prism",
+      "pass": true,
+      "headline": 100,
+      "seconds": 89
+    },
+    {
+      "name": "beams",
+      "pass": true,
+      "headline": 100,
+      "seconds": 62
+    },
+    {
+      "name": "ripples",
+      "pass": true,
+      "headline": 100,
+      "seconds": 86
+    },
+    {
+      "name": "halftone",
+      "pass": true,
+      "headline": 100,
+      "seconds": 98
+    },
+    {
+      "name": "guilloche",
+      "pass": true,
+      "headline": 100,
+      "seconds": 59
+    },
+    {
+      "name": "waxseal",
+      "pass": true,
+      "headline": 100,
+      "seconds": 60
+    },
+    {
+      "name": "bearing",
+      "pass": true,
+      "headline": 100,
+      "seconds": 62
+    },
+    {
+      "name": "eulercoin",
+      "pass": true,
+      "headline": 100,
+      "seconds": 69
+    },
+    {
+      "name": "newton",
+      "pass": true,
+      "headline": 100,
+      "seconds": 90
+    },
+    {
+      "name": "orb",
+      "pass": true,
+      "headline": 100,
+      "seconds": 54
+    },
+    {
+      "name": "velvet",
+      "pass": true,
+      "headline": 100,
+      "seconds": 60
+    },
+    {
+      "name": "crackle",
+      "pass": true,
+      "headline": 99.9,
+      "seconds": 61
+    },
+    {
+      "name": "leather",
+      "pass": true,
+      "headline": 100,
+      "seconds": 64
+    },
+    {
+      "name": "obsidian",
+      "pass": true,
+      "headline": 99.8,
+      "seconds": 54
+    },
+    {
+      "name": "washi",
+      "pass": true,
+      "headline": 99.8,
+      "seconds": 70
+    },
+    {
+      "name": "carbon",
+      "pass": true,
+      "headline": 100,
+      "seconds": 58
+    },
+    {
+      "name": "origami",
+      "pass": true,
+      "headline": 99.8,
+      "seconds": 61
+    },
+    {
+      "name": "glitter",
+      "pass": true,
+      "headline": 100,
+      "seconds": 50
+    },
+    {
+      "name": "marble",
+      "pass": true,
+      "headline": 100,
+      "seconds": 49
+    },
+    {
+      "name": "foil",
+      "pass": true,
+      "headline": 100,
+      "seconds": 54
+    },
+    {
+      "name": "terrazzo",
+      "pass": true,
+      "headline": 100,
+      "seconds": 80
+    },
+    {
+      "name": "breath",
+      "pass": true,
+      "headline": 100,
+      "seconds": 86
+    },
+    {
+      "name": "lacquer",
+      "pass": true,
+      "headline": 100,
+      "seconds": 61
+    },
+    {
+      "name": "lantern",
+      "pass": true,
+      "headline": 100,
+      "seconds": 76
+    },
+    {
+      "name": "lathe",
+      "pass": true,
+      "headline": 100,
+      "seconds": 50
+    },
+    {
+      "name": "filament",
+      "pass": true,
+      "headline": 100,
+      "seconds": 59
+    },
+    {
+      "name": "compass",
+      "pass": true,
+      "headline": 99.9,
+      "seconds": 75
+    },
+    {
+      "name": "orbit",
+      "pass": true,
+      "headline": 100,
+      "seconds": 67
+    },
+    {
+      "name": "rubber",
+      "pass": true,
+      "headline": 100,
+      "seconds": 79
+    },
+    {
+      "name": "tick",
+      "pass": true,
+      "headline": 100,
+      "seconds": 77
+    },
+    {
+      "name": "taffy",
+      "pass": true,
+      "headline": 100,
+      "seconds": 74
+    },
+    {
+      "name": "beacon",
+      "pass": true,
+      "headline": 100,
+      "seconds": 56
+    },
+    {
+      "name": "paperfall",
+      "pass": true,
+      "headline": 100,
+      "seconds": 72
+    },
+    {
+      "name": "ruler",
+      "pass": true,
+      "headline": 100,
+      "seconds": 69
+    },
+    {
+      "name": "lens",
+      "pass": true,
+      "headline": 100,
+      "seconds": 67
+    },
+    {
+      "name": "shimmer",
+      "pass": true,
+      "headline": 100,
+      "seconds": 62
+    },
+    {
+      "name": "matchstrike",
+      "pass": true,
+      "headline": 100,
+      "seconds": 68
+    },
+    {
+      "name": "inkdrop",
+      "pass": true,
+      "headline": 100,
+      "seconds": 65
+    },
+    {
+      "name": "mercury",
+      "pass": true,
+      "headline": 100,
+      "seconds": 63
+    },
+    {
+      "name": "embers",
+      "pass": true,
+      "headline": 100,
+      "seconds": 73
+    },
+    {
+      "name": "gilt",
+      "pass": true,
+      "headline": 100,
+      "seconds": 42
+    },
+    {
+      "name": "letterpress",
+      "pass": true,
+      "headline": 100,
+      "seconds": 48
+    },
+    {
+      "name": "wetink",
+      "pass": true,
+      "headline": 100,
+      "seconds": 87
+    },
+    {
+      "name": "level",
+      "pass": true,
+      "headline": 99.9,
+      "seconds": 44
+    },
+    {
+      "name": "chalk",
+      "pass": true,
+      "headline": 100,
+      "seconds": 92
+    },
+    {
+      "name": "swing",
+      "pass": true,
+      "headline": 95.8,
+      "seconds": 63
+    },
+    {
+      "name": "typewriter",
+      "pass": true,
+      "headline": 100,
+      "seconds": 98
+    },
+    {
+      "name": "embroidery",
+      "pass": true,
+      "headline": 100,
+      "seconds": 93
+    },
+    {
+      "name": "watercolour",
+      "pass": true,
+      "headline": 100,
+      "seconds": 131
+    },
+    {
+      "name": "engrave",
+      "pass": true,
+      "headline": 100,
+      "seconds": 56
+    },
+    {
+      "name": "stencil",
+      "pass": true,
+      "headline": 99.9,
+      "seconds": 90
+    },
+    {
+      "name": "parallax",
+      "pass": true,
+      "headline": 100,
+      "seconds": 45
+    },
+    {
+      "name": "sandscript",
+      "pass": true,
+      "headline": 100,
+      "seconds": 106
+    },
+    {
+      "name": "vapour",
+      "pass": true,
+      "headline": 100,
+      "seconds": 76
+    },
+    {
+      "name": "bulbs",
+      "pass": true,
+      "headline": 100,
+      "seconds": 77
+    }
+  ]
+}

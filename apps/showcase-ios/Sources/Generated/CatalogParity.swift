@@ -6,7 +6,7 @@ extension Catalog {
     static let parity: [String: CatalogParity] = [
         "ember": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 3.4, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 7.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -14,7 +14,7 @@ extension Catalog {
                 mistakes: [.init(name: "Accent replaced", caught: true, headline: 0.0), .init(name: "Horizon raised", caught: true, headline: 0.0), .init(name: "Flat world", caught: true, headline: 0.0), .init(name: "Pure flame", caught: true, headline: 0.0)]),
         "shallows": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -23,7 +23,7 @@ extension Catalog {
                 mistakes: [.init(name: "Accent replaced", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "komorebi": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -31,7 +31,7 @@ extension Catalog {
                 mistakes: [.init(name: "Moonlight", caught: true, headline: 0.0), .init(name: "Dense canopy", caught: true, headline: 0.0)]),
         "glasscast": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -40,7 +40,7 @@ extension Catalog {
                 mistakes: [.init(name: "Light moved", caught: true, headline: 0.0), .init(name: "Light replaced", caught: true, headline: 0.0)]),
         "oxide": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -49,7 +49,7 @@ extension Catalog {
                 mistakes: [.init(name: "Blue film", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0), .init(name: "Faded broad glow", caught: true, headline: 0.0), .init(name: "Key right", caught: true, headline: 0.0)]),
         "rainpane": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 8.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 8.0, regionDE: 0.0),
                     .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 4.0, regionDE: 0.0), .init(t: 11.0, headline: 100.0, pixelRatio: 0.0, chanMax: 72.0, regionDE: 0.0),
@@ -57,7 +57,7 @@ extension Catalog {
                 mistakes: [.init(name: "Light replaced", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "localsky": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.001), .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.001),
                     .init(t: 4.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.001), .init(t: 768.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -65,7 +65,7 @@ extension Catalog {
                 mistakes: [.init(name: "Noon not dusk", caught: true, headline: 0.0), .init(name: "Exposure up", caught: true, headline: 0.0), .init(name: "Stars turned", caught: true, headline: 0.0), .init(name: "Sun left", caught: true, headline: 0.0), .init(name: "Veiled sun", caught: true, headline: 87.2)]),
         "strata": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -74,7 +74,7 @@ extension Catalog {
                 mistakes: [.init(name: "Ink replaced", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 3.9), .init(name: "Pale tall ridges", caught: true, headline: 0.0), .init(name: "Left shadow dark sky", caught: true, headline: 0.0)]),
         "tideline": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 9.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -82,7 +82,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cool foam", caught: true, headline: 92.4), .init(name: "Short reach", caught: true, headline: 15.1), .init(name: "Fast drying", caught: true, headline: 55.4), .init(name: "Even waves left light", caught: true, headline: 0.0), .init(name: "Ridged no lines", caught: true, headline: 94.5)]),
         "aurora": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 4.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 8.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 14.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -90,7 +90,7 @@ extension Catalog {
                 mistakes: [.init(name: "Accent replaced", caught: true, headline: 0.0), .init(name: "Curtains wrong", caught: true, headline: 0.0), .init(name: "Height wrong", caught: true, headline: 0.0), .init(name: "Low flat hems", caught: true, headline: 0.0), .init(name: "Bright veil", caught: true, headline: 0.0)]),
         "silk": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 3.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 10.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -98,7 +98,7 @@ extension Catalog {
                 mistakes: [.init(name: "Light cool", caught: true, headline: 0.0), .init(name: "Lamp moved", caught: true, headline: 0.0), .init(name: "Folds wrong", caught: true, headline: 0.0), .init(name: "Low lamp deep folds", caught: true, headline: 0.0), .init(name: "Pressed white shine", caught: true, headline: 0.0)]),
         "frost": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 13.0, regionDE: 0.0),
                     .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 32.0, regionDE: 0.0), .init(t: 11.0, headline: 100.0, pixelRatio: 0.0, chanMax: 32.0, regionDE: 0.0),
@@ -107,7 +107,7 @@ extension Catalog {
                 mistakes: [.init(name: "Sparse", caught: true, headline: 0.0), .init(name: "Unbranched", caught: true, headline: 0.0), .init(name: "Slow growth", caught: true, headline: 0.0), .init(name: "Icy white", caught: true, headline: 0.0), .init(name: "Torn front", caught: true, headline: 0.0)]),
         "grainient": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -116,7 +116,7 @@ extension Catalog {
                 mistakes: [.init(name: "Blue hour", caught: true, headline: 0.0), .init(name: "Clean film", caught: true, headline: 0.0), .init(name: "Paper", caught: true, headline: 0.0), .init(name: "Open frame", caught: true, headline: 0.0), .init(name: "Fast drift", caught: true, headline: 0.0), .init(name: "Cold stock", caught: true, headline: 0.6), .init(name: "Bright stock", caught: true, headline: 0.0), .init(name: "Steep split", caught: true, headline: 0.0)]),
         "dotgrid": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -125,7 +125,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cool metal", caught: true, headline: 0.0), .init(name: "Wide pitch", caught: true, headline: 0.0), .init(name: "Broad field", caught: true, headline: 0.0), .init(name: "No lift", caught: true, headline: 0.0), .init(name: "Pointer moved", caught: true, headline: 0.0), .init(name: "Pointer rested", caught: true, headline: 0.0), .init(name: "Small dots", caught: true, headline: 0.0), .init(name: "Large dots", caught: true, headline: 0.0), .init(name: "Round dots", caught: true, headline: 48.3), .init(name: "Long filings", caught: true, headline: 59.8), .init(name: "No glow", caught: true, headline: 52.7), .init(name: "Soft glow", caught: true, headline: 41.6), .init(name: "Slow wander", caught: true, headline: 0.0), .init(name: "Fast wander", caught: true, headline: 0.0), .init(name: "Quick relax", caught: true, headline: 0.0), .init(name: "Slow relax", caught: true, headline: 0.0), .init(name: "Pale paper", caught: true, headline: 0.0)]),
         "stormglass": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 4.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 8.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -133,7 +133,7 @@ extension Catalog {
                 mistakes: [.init(name: "Fair", caught: true, headline: 0.0), .init(name: "Amber", caught: true, headline: 0.0), .init(name: "Bare", caught: true, headline: 0.0), .init(name: "Silted", caught: true, headline: 0.0), .init(name: "Lamp low", caught: true, headline: 0.0)]),
         "smoke": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 11.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -141,7 +141,7 @@ extension Catalog {
                 mistakes: [.init(name: "Accent replaced", caught: true, headline: 0.0), .init(name: "Drift straight", caught: true, headline: 0.0), .init(name: "Thickness doubled", caught: true, headline: 0.0), .init(name: "Breath from left", caught: true, headline: 0.0), .init(name: "Wide small curls", caught: true, headline: 0.0), .init(name: "Flat bright veil", caught: true, headline: 0.0)]),
         "fireflies": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 4.0, regionDE: 0.0), .init(t: 3.0, headline: 100.0, pixelRatio: 0.0, chanMax: 9.0, regionDE: 0.0),
                     .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 11.0, headline: 100.0, pixelRatio: 0.0, chanMax: 3.0, regionDE: 0.0),
@@ -149,7 +149,7 @@ extension Catalog {
                 mistakes: [.init(name: "Firefly replaced", caught: true, headline: 0.0), .init(name: "Fewer", caught: true, headline: 0.0), .init(name: "Taller grass", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "snowfall": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 4.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 9.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -157,7 +157,7 @@ extension Catalog {
                 mistakes: [.init(name: "Lamp replaced", caught: true, headline: 0.0), .init(name: "Narrow cone", caught: true, headline: 0.0), .init(name: "Heavy fall", caught: true, headline: 18.3), .init(name: "Pointer left", caught: true, headline: 0.0)]),
         "contour": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 12.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -165,7 +165,7 @@ extension Catalog {
                 mistakes: [.init(name: "Night map", caught: true, headline: 0.0), .init(name: "Hill shade off", caught: true, headline: 43.0), .init(name: "Wide interval", caught: true, headline: 0.0)]),
         "lightleak": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 1.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 4.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -174,7 +174,7 @@ extension Catalog {
                 mistakes: [.init(name: "Green leak", caught: true, headline: 0.0), .init(name: "From the right", caught: true, headline: 0.0), .init(name: "Strong leak", caught: true, headline: 0.0), .init(name: "Grain off", caught: true, headline: 82.6), .init(name: "One bloom", caught: true, headline: 0.0), .init(name: "No frame", caught: true, headline: 0.0)]),
         "thunderhead": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 1.64, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.88, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.3, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -183,7 +183,7 @@ extension Catalog {
                 mistakes: [.init(name: "Warm flash", caught: true, headline: 0.0), .init(name: "Daylight", caught: true, headline: 0.0), .init(name: "Deep billows", caught: true, headline: 0.0), .init(name: "No bolt", caught: true, headline: 66.4), .init(name: "Pointer", caught: true, headline: 0.0)]),
         "dunes": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 30.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 29.0, regionDE: 0.0),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 27.0, regionDE: 0.0),
@@ -191,7 +191,7 @@ extension Catalog {
                 mistakes: [.init(name: "Sun replaced", caught: true, headline: 0.0), .init(name: "Sun higher", caught: true, headline: 0.0), .init(name: "Bigger dunes", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "nightwater": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -200,7 +200,7 @@ extension Catalog {
                 mistakes: [.init(name: "Amber water", caught: true, headline: 0.0), .init(name: "Long swells", caught: true, headline: 0.0), .init(name: "Dark water", caught: true, headline: 0.0), .init(name: "Stirred", caught: true, headline: 0.0)]),
         "prism": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -209,7 +209,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cool glass", caught: true, headline: 0.0), .init(name: "Wide light", caught: true, headline: 0.0), .init(name: "Fanned light", caught: true, headline: 0.0), .init(name: "Shifted source", caught: true, headline: 0.0), .init(name: "Rainbow slant", caught: true, headline: 0.0), .init(name: "Lit plaster", caught: true, headline: 0.0)]),
         "beams": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -218,7 +218,7 @@ extension Catalog {
                 mistakes: [.init(name: "Daylight", caught: true, headline: 0.0), .init(name: "Two lights", caught: true, headline: 0.0), .init(name: "Dense haze", caught: true, headline: 15.9), .init(name: "White cones", caught: true, headline: 0.0), .init(name: "Upright lights", caught: true, headline: 0.0)]),
         "ripples": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -227,7 +227,7 @@ extension Catalog {
                 mistakes: [.init(name: "Pale water", caught: true, headline: 0.0), .init(name: "Downpour", caught: true, headline: 0.0), .init(name: "Pointer drop", caught: true, headline: 89.8), .init(name: "Old drop", caught: true, headline: 94.8)]),
         "halftone": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -236,7 +236,7 @@ extension Catalog {
                 mistakes: [.init(name: "Dark card", caught: true, headline: 0.0), .init(name: "Large dots", caught: true, headline: 0.0), .init(name: "Turn screen", caught: true, headline: 0.0), .init(name: "Pointer light", caught: true, headline: 0.0), .init(name: "Soft bleed", caught: true, headline: 0.0), .init(name: "Faded spotlight", caught: true, headline: 0.0)]),
         "guilloche": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -245,7 +245,7 @@ extension Catalog {
                 mistakes: [.init(name: "Basket", caught: true, headline: 89.3), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "waxseal": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.12, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.25, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.45, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0),
@@ -254,7 +254,7 @@ extension Catalog {
                 mistakes: [.init(name: "Orange wax", caught: true, headline: 0.0), .init(name: "Heavier press", caught: true, headline: 0.0), .init(name: "Long spill", caught: true, headline: 68.2), .init(name: "Lit wax", caught: true, headline: 0.0)]),
         "bearing": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.08, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.18, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.3, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -263,7 +263,7 @@ extension Catalog {
                 mistakes: [.init(name: "Blue accent", caught: true, headline: 42.4), .init(name: "Off", caught: true, headline: 63.1), .init(name: "Anodised ball", caught: true, headline: 80.0), .init(name: "Bright groove", caught: true, headline: 82.4)]),
         "eulercoin": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0), .init(t: 0.15, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.6, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 1.2, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0),
@@ -272,7 +272,7 @@ extension Catalog {
                 mistakes: [.init(name: "Silver", caught: true, headline: 0.0), .init(name: "Steeper landing", caught: true, headline: 0.0), .init(name: "Thick wide border", caught: true, headline: 0.0), .init(name: "Key from right", caught: true, headline: 0.0)]),
         "newton": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.1, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.3, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.8, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -281,7 +281,7 @@ extension Catalog {
                 mistakes: [.init(name: "Contact moved", caught: true, headline: 0.0), .init(name: "Tighter rings", caught: true, headline: 33.3)]),
         "orb": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 1.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 3.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -289,7 +289,7 @@ extension Catalog {
                 mistakes: [.init(name: "Accent replaced", caught: true, headline: 0.0), .init(name: "Light moved", caught: true, headline: 0.0), .init(name: "Swirl off", caught: true, headline: 0.0), .init(name: "Smoke fine fast", caught: true, headline: 56.5), .init(name: "White rim high light", caught: true, headline: 0.0)]),
         "velvet": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 9.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 9.0, regionDE: 0.0),
                     .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 9.0, regionDE: 0.0),
@@ -297,7 +297,7 @@ extension Catalog {
                 mistakes: [.init(name: "Nap relaxed", caught: true, headline: 0.0), .init(name: "Nap rested", caught: true, headline: 0.0), .init(name: "Midnight", caught: true, headline: 0.0), .init(name: "Matte", caught: true, headline: 0.0), .init(name: "Coarse pile", caught: true, headline: 72.2)]),
         "crackle": CatalogParity(
                 min: 99.9, mean: 99.9, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 99.9, pixelRatio: 0.0, chanMax: 47.0, regionDE: 0.013), .init(t: 2.0, headline: 99.9, pixelRatio: 0.0, chanMax: 40.0, regionDE: 0.014),
                     .init(t: 5.0, headline: 99.9, pixelRatio: 0.0, chanMax: 33.0, regionDE: 0.01),
@@ -305,7 +305,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cream glaze", caught: true, headline: 0.0), .init(name: "Dense crazing", caught: true, headline: 0.0), .init(name: "Satin", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0), .init(name: "Deep stained cracks", caught: true, headline: 44.6), .init(name: "High lamp lit room", caught: true, headline: 0.0)]),
         "leather": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.003), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.003),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.004),
@@ -313,7 +313,7 @@ extension Catalog {
                 mistakes: [.init(name: "Tan", caught: true, headline: 0.0), .init(name: "Coarse grain", caught: true, headline: 0.0), .init(name: "Flat panel", caught: true, headline: 35.8), .init(name: "Tilted", caught: true, headline: 0.0), .init(name: "Low lamp deep pebble", caught: true, headline: 0.0), .init(name: "Mottled burnished bright", caught: true, headline: 0.0)]),
         "obsidian": CatalogParity(
                 min: 99.8, mean: 99.8, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 99.8, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.022), .init(t: 2.0, headline: 99.9, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.017),
                     .init(t: 5.0, headline: 99.8, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.024),
@@ -321,7 +321,7 @@ extension Catalog {
                 mistakes: [.init(name: "Tint replaced", caught: true, headline: 0.0), .init(name: "No reflection", caught: true, headline: 0.0), .init(name: "Fewer ripples", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "washi": CatalogParity(
                 min: 99.8, mean: 99.9, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 99.9, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.018), .init(t: 1.0, headline: 99.8, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.019),
                     .init(t: 3.0, headline: 99.9, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.018),
@@ -329,7 +329,7 @@ extension Catalog {
                 mistakes: [.init(name: "Indigo paper", caught: true, headline: 0.0), .init(name: "Cool lamp", caught: true, headline: 0.0), .init(name: "Tissue thin", caught: true, headline: 0.0), .init(name: "No fibres", caught: true, headline: 52.8), .init(name: "Long kozo", caught: true, headline: 30.8), .init(name: "Cut edge", caught: true, headline: 0.0), .init(name: "Pointer low left", caught: true, headline: 0.0)]),
         "carbon": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 124.0, regionDE: 0.002), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 126.0, regionDE: 0.002),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 132.0, regionDE: 0.002),
@@ -337,7 +337,7 @@ extension Catalog {
                 mistakes: [.init(name: "Blue carbon", caught: true, headline: 0.0), .init(name: "Coarse weave", caught: true, headline: 0.0), .init(name: "Flat print", caught: true, headline: 0.0), .init(name: "Diagonal", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "origami": CatalogParity(
                 min: 99.8, mean: 99.8, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 99.8, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.02), .init(t: 2.0, headline: 99.8, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.02),
                     .init(t: 5.0, headline: 99.8, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.02),
@@ -345,7 +345,7 @@ extension Catalog {
                 mistakes: [.init(name: "Sage paper", caught: true, headline: 0.0), .init(name: "More creases", caught: true, headline: 0.0), .init(name: "Flat sheet", caught: true, headline: 0.0), .init(name: "Other pattern", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "glitter": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.003), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.003),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.003),
@@ -353,7 +353,7 @@ extension Catalog {
                 mistakes: [.init(name: "Gold on navy", caught: true, headline: 0.0), .init(name: "Density low", caught: true, headline: 0.0), .init(name: "Glint off", caught: true, headline: 82.6)]),
         "marble": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -361,7 +361,7 @@ extension Catalog {
                 mistakes: [.init(name: "Vein replaced", caught: true, headline: 0.0), .init(name: "Carrara", caught: true, headline: 0.0), .init(name: "Larger veins", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "foil": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.004), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.004),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.004),
@@ -369,7 +369,7 @@ extension Catalog {
                 mistakes: [.init(name: "Pale gold", caught: true, headline: 0.0), .init(name: "Raking light", caught: true, headline: 0.0), .init(name: "Fine rays", caught: true, headline: 0.0), .init(name: "Wide band", caught: true, headline: 0.0)]),
         "terrazzo": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 3.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 3.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 4.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 4.0, regionDE: 0.0),
@@ -378,7 +378,7 @@ extension Catalog {
                 mistakes: [.init(name: "Jade stone", caught: true, headline: 0.0), .init(name: "Large chips", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0), .init(name: "Pale binder", caught: true, headline: 0.0), .init(name: "Grey cement", caught: true, headline: 0.0), .init(name: "Big aggregate", caught: true, headline: 0.0)]),
         "breath": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 1.45, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 2.4, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 4.2, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -387,7 +387,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cold lights", caught: true, headline: 3.2), .init(name: "Thin fog", caught: true, headline: 0.0), .init(name: "Quick regrowth", caught: true, headline: 0.0), .init(name: "Daylight", caught: true, headline: 0.0), .init(name: "Bright fog", caught: true, headline: 0.0), .init(name: "Wide finger", caught: true, headline: 0.0)]),
         "lacquer": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.004), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.004),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.005),
@@ -395,7 +395,7 @@ extension Catalog {
                 mistakes: [.init(name: "Silver flecks", caught: true, headline: 0.0), .init(name: "Cinnabar", caught: true, headline: 0.0), .init(name: "Density doubled", caught: true, headline: 0.0), .init(name: "No reflection", caught: true, headline: 0.0), .init(name: "Gold deep", caught: true, headline: 0.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "lantern": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 3.4, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -404,7 +404,7 @@ extension Catalog {
                 mistakes: [.init(name: "Blue flame", caught: true, headline: 0.0), .init(name: "Dark paper", caught: true, headline: 0.0), .init(name: "Wide folds", caught: true, headline: 0.0), .init(name: "Still candle", caught: true, headline: 0.0), .init(name: "High flame", caught: true, headline: 0.0), .init(name: "Deep folds", caught: true, headline: 0.0)]),
         "lathe": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.1, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.3, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.8, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -413,7 +413,7 @@ extension Catalog {
                 mistakes: [.init(name: "Brass", caught: true, headline: 0.0), .init(name: "Shallow knurl", caught: true, headline: 90.1)]),
         "filament": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0), .init(t: 0.1, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0),
                     .init(t: 0.25, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0), .init(t: 0.5, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0),
@@ -422,7 +422,7 @@ extension Catalog {
                 mistakes: [.init(name: "Slow warmup", caught: true, headline: 92.8), .init(name: "Cold glow", caught: true, headline: 94.8), .init(name: "Off", caught: true, headline: 91.2), .init(name: "Grey track", caught: true, headline: 89.2), .init(name: "Bouncy white", caught: true, headline: 93.4)]),
         "compass": CatalogParity(
                 min: 99.9, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.001), .init(t: 0.08, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.001),
                     .init(t: 0.18, headline: 99.9, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.018), .init(t: 0.35, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.001),
@@ -432,7 +432,7 @@ extension Catalog {
                 mistakes: [.init(name: "Brass tip", caught: true, headline: 69.4), .init(name: "Large dial", caught: true, headline: 0.0), .init(name: "Heavy needle", caught: true, headline: 75.1), .init(name: "West", caught: true, headline: 62.8), .init(name: "Pale dial", caught: true, headline: 0.0), .init(name: "Lamp east", caught: true, headline: 0.0), .init(name: "Loose swing", caught: true, headline: 88.8)]),
         "orbit": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.08, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.18, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.4, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -442,7 +442,7 @@ extension Catalog {
                 mistakes: [.init(name: "Blue", caught: true, headline: 44.1), .init(name: "Empty", caught: true, headline: 74.1), .init(name: "Complete", caught: true, headline: 50.0)]),
         "rubber": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.08, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.18, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.45, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -452,7 +452,7 @@ extension Catalog {
                 mistakes: [.init(name: "Graphite", caught: true, headline: 0.0), .init(name: "Released", caught: true, headline: 0.0), .init(name: "Resting", caught: true, headline: 1.4), .init(name: "Square shoulders", caught: true, headline: 79.9)]),
         "tick": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.08, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.18, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.24, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -463,7 +463,7 @@ extension Catalog {
                 mistakes: [.init(name: "Blue ink", caught: true, headline: 0.0), .init(name: "Off", caught: true, headline: 0.0), .init(name: "Dark tick", caught: true, headline: 89.7)]),
         "taffy": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 0.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 0.0, regionDE: 0.0),
                     .init(t: 3.9, headline: 100.0, pixelRatio: 0.0, chanMax: 0.0, regionDE: 0.0), .init(t: 4.04, headline: 100.0, pixelRatio: 0.0, chanMax: 0.0, regionDE: 0.0),
@@ -473,7 +473,7 @@ extension Catalog {
                 mistakes: [.init(name: "Orange to blue", caught: true, headline: 81.3), .init(name: "Brittle", caught: true, headline: 86.6), .init(name: "Early trigger", caught: true, headline: 87.4), .init(name: "Big drop", caught: true, headline: 48.8), .init(name: "Heavy fall", caught: true, headline: 0.0), .init(name: "Light fall", caught: true, headline: 0.0)]),
         "beacon": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.00001, chanMax: 31.0, regionDE: 0.0), .init(t: 0.18, headline: 100.0, pixelRatio: 0.00001, chanMax: 31.0, regionDE: 0.0),
                     .init(t: 0.82, headline: 100.0, pixelRatio: 0.00001, chanMax: 34.0, regionDE: 0.0), .init(t: 1.6, headline: 100.0, pixelRatio: 0.00002, chanMax: 36.0, regionDE: 0.0),
@@ -482,7 +482,7 @@ extension Catalog {
                 mistakes: [.init(name: "Paused", caught: true, headline: 73.4), .init(name: "Broad signal", caught: true, headline: 56.7), .init(name: "Cool signal", caught: true, headline: 75.1)]),
         "paperfall": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 0.0, regionDE: 0.0), .init(t: 0.12, headline: 100.0, pixelRatio: 0.0, chanMax: 17.0, regionDE: 0.0),
                     .init(t: 0.4, headline: 100.0, pixelRatio: 0.0, chanMax: 16.0, regionDE: 0.001), .init(t: 0.85, headline: 100.0, pixelRatio: 0.0, chanMax: 11.0, regionDE: 0.0),
@@ -492,7 +492,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cream paper", caught: true, headline: 17.3), .init(name: "Broad burst", caught: true, headline: 0.0), .init(name: "Heavy paper", caught: true, headline: 0.0)]),
         "ruler": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.00001, chanMax: 24.0, regionDE: 0.0), .init(t: 0.08, headline: 100.0, pixelRatio: 0.00001, chanMax: 26.0, regionDE: 0.0),
                     .init(t: 0.18, headline: 100.0, pixelRatio: 0.00001, chanMax: 25.0, regionDE: 0.0), .init(t: 0.35, headline: 100.0, pixelRatio: 0.00001, chanMax: 26.0, regionDE: 0.0),
@@ -502,7 +502,7 @@ extension Catalog {
                 mistakes: [.init(name: "Full travel", caught: true, headline: 78.0), .init(name: "Fine ticks", caught: true, headline: 91.9), .init(name: "Wide lens", caught: true, headline: 55.2)]),
         "lens": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 8.0, regionDE: 0.0), .init(t: 0.1, headline: 100.0, pixelRatio: 0.0, chanMax: 8.0, regionDE: 0.0),
                     .init(t: 0.22, headline: 100.0, pixelRatio: 0.0, chanMax: 8.0, regionDE: 0.001), .init(t: 0.45, headline: 100.0, pixelRatio: 0.0, chanMax: 8.0, regionDE: 0.004),
@@ -512,7 +512,7 @@ extension Catalog {
                 mistakes: [.init(name: "Off", caught: true, headline: 0.0), .init(name: "Blue glass", caught: true, headline: 0.0)]),
         "shimmer": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.002), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.002),
                     .init(t: 4.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.002), .init(t: 8.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.002),
@@ -521,7 +521,7 @@ extension Catalog {
                 mistakes: [.init(name: "Light grey", caught: true, headline: 0.0), .init(name: "Single row", caught: true, headline: 0.0), .init(name: "Round avatars", caught: true, headline: 0.0), .init(name: "Warm satin", caught: true, headline: 0.0), .init(name: "Pointer", caught: true, headline: 0.0)]),
         "matchstrike": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0), .init(t: 0.08, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0),
                     .init(t: 0.15, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.3, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -531,7 +531,7 @@ extension Catalog {
                 mistakes: [.init(name: "Gas blue", caught: true, headline: 0.0), .init(name: "Straight up", caught: true, headline: 0.0), .init(name: "No flare", caught: true, headline: 0.0), .init(name: "Candle", caught: true, headline: 0.0), .init(name: "Tall flame", caught: true, headline: 0.0)]),
         "inkdrop": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 0.0, regionDE: 0.0), .init(t: 0.45, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.9, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0), .init(t: 1.4, headline: 100.0, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.0),
@@ -541,7 +541,7 @@ extension Catalog {
                 mistakes: [.init(name: "Amber ink", caught: true, headline: 0.0), .init(name: "Wide bloom", caught: true, headline: 0.0), .init(name: "Slow drop", caught: true, headline: 0.0), .init(name: "River current", caught: true, headline: 21.0), .init(name: "Narrow plume", caught: true, headline: 58.3)]),
         "mercury": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.08, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.18, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.35, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -550,7 +550,7 @@ extension Catalog {
                 mistakes: [.init(name: "Blue reflection", caught: true, headline: 79.7), .init(name: "Tall track", caught: true, headline: 0.0), .init(name: "Empty track", caught: true, headline: 0.0), .init(name: "Full track", caught: true, headline: 0.0), .init(name: "Cool window", caught: true, headline: 88.8), .init(name: "Low window", caught: true, headline: 94.7)]),
         "embers": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 0.0, regionDE: 0.0), .init(t: 0.12, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.3, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.65, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -560,7 +560,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cold embers", caught: true, headline: 27.8), .init(name: "Extinguished", caught: true, headline: 31.4), .init(name: "Rising high", caught: true, headline: 0.0), .init(name: "Short lived", caught: true, headline: 31.4), .init(name: "White hot", caught: true, headline: 15.4), .init(name: "Wide fan", caught: true, headline: 29.7)]),
         "gilt": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.002), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.003),
                     .init(t: 4.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.001),
@@ -568,7 +568,7 @@ extension Catalog {
                 mistakes: [.init(name: "Leaf doubled", caught: true, headline: 30.3), .init(name: "Tilted", caught: true, headline: 0.0), .init(name: "Even leaf", caught: true, headline: 50.4), .init(name: "Wide window", caught: true, headline: 0.0)]),
         "letterpress": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 4.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -576,7 +576,7 @@ extension Catalog {
                 mistakes: [.init(name: "Depth doubled", caught: true, headline: 77.0), .init(name: "Tilted", caught: true, headline: 35.6)]),
         "wetink": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.4, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.9, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 1.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -585,14 +585,14 @@ extension Catalog {
                 mistakes: [.init(name: "Feather tripled", caught: true, headline: 74.6), .init(name: "Dry doubled", caught: true, headline: 62.9), .init(name: "Pale dried", caught: true, headline: 0.0), .init(name: "Rough paper", caught: true, headline: 88.4)]),
         "level": CatalogParity(
                 min: 99.9, mean: 99.9, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 99.9, pixelRatio: 0.0, chanMax: 2.0, regionDE: 0.006),
                 ],
                 mistakes: [.init(name: "Tilt right", caught: true, headline: 0.0), .init(name: "Tilt left", caught: true, headline: 0.0), .init(name: "Low fill", caught: true, headline: 0.0), .init(name: "Slosh start", caught: true, headline: 0.0), .init(name: "Slosh early", caught: true, headline: 0.0), .init(name: "Fresh slosh", caught: true, headline: 0.0), .init(name: "Slosh return", caught: true, headline: 0.0), .init(name: "Slosh settled", caught: true, headline: 0.0), .init(name: "Heavy slosh", caught: true, headline: 0.0)]),
         "chalk": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.9, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.7, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.8, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -601,7 +601,7 @@ extension Catalog {
                 mistakes: [.init(name: "Accent replaced", caught: true, headline: 0.0), .init(name: "Broken solid", caught: true, headline: 85.7), .init(name: "Dust off", caught: true, headline: 81.7), .init(name: "Write slowed", caught: true, headline: 2.7), .init(name: "Bold steady hand", caught: true, headline: 80.9), .init(name: "Pale slate ghosts", caught: true, headline: 0.0)]),
         "swing": CatalogParity(
                 min: 95.8, mean: 96.1, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 97.0, pixelRatio: 0.0005, chanMax: 215.0, regionDE: 0.312), .init(t: 0.18, headline: 96.1, pixelRatio: 0.00112, chanMax: 215.0, regionDE: 0.349),
                     .init(t: 0.42, headline: 95.9, pixelRatio: 0.00116, chanMax: 215.0, regionDE: 0.364), .init(t: 0.85, headline: 95.8, pixelRatio: 0.00115, chanMax: 215.0, regionDE: 0.38),
@@ -611,7 +611,7 @@ extension Catalog {
                 mistakes: [.init(name: "Heavier", caught: true, headline: 0.0), .init(name: "Damped", caught: true, headline: 0.0), .init(name: "Reverse", caught: true, headline: 0.0)]),
         "typewriter": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.18, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.36, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.68, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -622,7 +622,7 @@ extension Catalog {
                 mistakes: [.init(name: "Clean ribbon", caught: true, headline: 9.8), .init(name: "Slow typing", caught: true, headline: 51.3)]),
         "embroidery": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.00001, chanMax: 16.0, regionDE: 0.0), .init(t: 0.18, headline: 100.0, pixelRatio: 0.00001, chanMax: 16.0, regionDE: 0.0),
                     .init(t: 0.55, headline: 100.0, pixelRatio: 0.00001, chanMax: 16.0, regionDE: 0.0), .init(t: 1.2, headline: 100.0, pixelRatio: 0.00001, chanMax: 16.0, regionDE: 0.0),
@@ -632,7 +632,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cotton thread", caught: true, headline: 58.1), .init(name: "Coarse stitches", caught: true, headline: 43.9)]),
         "watercolour": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.18, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 0.35, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.75, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -643,7 +643,7 @@ extension Catalog {
                 mistakes: [.init(name: "Rose madder", caught: true, headline: 0.0), .init(name: "Pigment swap", caught: true, headline: 80.3), .init(name: "Edge ring off", caught: true, headline: 82.8), .init(name: "Bleed large", caught: true, headline: 59.1), .init(name: "Smooth wash", caught: true, headline: 63.6), .init(name: "Slow flow", caught: true, headline: 0.0)]),
         "engrave": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 5.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -651,7 +651,7 @@ extension Catalog {
                 mistakes: [.init(name: "Steel", caught: true, headline: 0.0), .init(name: "Light from right", caught: true, headline: 0.0), .init(name: "Deeper cut", caught: true, headline: 80.0), .init(name: "Tilted", caught: true, headline: 0.0)]),
         "stencil": CatalogParity(
                 min: 99.9, mean: 99.9, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.3, headline: 100.0, pixelRatio: 0.00003, chanMax: 63.0, regionDE: 0.002),
                     .init(t: 0.8, headline: 99.9, pixelRatio: 0.0001, chanMax: 111.0, regionDE: 0.001), .init(t: 1.4, headline: 99.9, pixelRatio: 0.00009, chanMax: 83.0, regionDE: 0.002),
@@ -661,7 +661,7 @@ extension Catalog {
                 mistakes: [.init(name: "Pale wall", caught: true, headline: 0.0), .init(name: "Slow spray", caught: true, headline: 0.0), .init(name: "Dry spray", caught: true, headline: 0.0)]),
         "parallax": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 3.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 6.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -669,7 +669,7 @@ extension Catalog {
                 mistakes: [.init(name: "Cold light", caught: true, headline: 0.0), .init(name: "Depth doubled", caught: true, headline: 44.8), .init(name: "Tilted", caught: true, headline: 0.0), .init(name: "Big bokeh bright", caught: true, headline: 0.0), .init(name: "Dim no burn", caught: true, headline: 16.2)]),
         "sandscript": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.8, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.8, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 2.8, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -679,7 +679,7 @@ extension Catalog {
                 mistakes: [.init(name: "Grey sand", caught: true, headline: 0.0), .init(name: "Tide in", caught: true, headline: 0.0), .init(name: "Sun from below", caught: true, headline: 0.0)]),
         "vapour": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.6, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 3.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
@@ -688,7 +688,7 @@ extension Catalog {
                 mistakes: [.init(name: "Paper light", caught: true, headline: 0.0), .init(name: "No smoke", caught: true, headline: 0.0), .init(name: "Tall curl", caught: true, headline: 0.0), .init(name: "Broad clumpy", caught: true, headline: 33.3), .init(name: "Fine crisp", caught: true, headline: 0.0)]),
         "bulbs": CatalogParity(
                 min: 100.0, mean: 100.0, pass: true, passLine: 95.0,
-                date: "2026-12-16", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+                date: "2026-12-17", device: "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac", web: "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
                 frames: [
                     .init(t: 0.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 0.7, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),
                     .init(t: 1.5, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0), .init(t: 3.0, headline: 100.0, pixelRatio: 0.0, chanMax: 1.0, regionDE: 0.0),

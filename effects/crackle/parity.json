@@ -1,0 +1,549 @@
+{
+  "effect": "crackle",
+  "date": "2026-12-17",
+  "device": "Isomer iPhone (iPhone 17 Pro) simulator (iOS 26.3), Xcode 26.3, on this Mac",
+  "web": "Chromium 156.0.8078.4 visible, graphics card (ANGLE (Apple, ANGLE Metal Renderer: Apple M4 Pro, Unspecified Version))",
+  "run": {
+    "id": "2026-12-17T09-40-25-377Z-d5ac81dd",
+    "commit": "8164f96b0d498a49284a26572a7dcd710d2b450a"
+  },
+  "frames": [
+    {
+      "t": 0,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 47,
+      "regionDEmax": 0.013,
+      "headline": 99.9,
+      "files": {
+        "web": "9c4618b62cc3e8031a8b1f7686dcb6aa09abe3179623505253df2b90c24e0483",
+        "ios": "d371a151b8febdef86b4bab39f5122080d4e424aaada67a6ca2fd48e8fc1ff11"
+      }
+    },
+    {
+      "t": 2,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 40,
+      "regionDEmax": 0.014,
+      "headline": 99.9,
+      "files": {
+        "web": "7236cbf2a2987d45e80e8d5639a056e75ba42604428fbadeb86ce887ad2faf8c",
+        "ios": "5b38d3a6f0a5cdb796978d654d45ac8c5570baa58283bad08a599bbcae9527f9"
+      }
+    },
+    {
+      "t": 5,
+      "variant": "base",
+      "pixelRatio": 0,
+      "chanP99": 1,
+      "chanMax": 33,
+      "regionDEmax": 0.01,
+      "headline": 99.9,
+      "files": {
+        "web": "9bb3149994ca0ac06231edec002e892b9aa712a2d0ffa16756c0dbb837b91133",
+        "ios": "c5e46cd7f6ede88d95417c487dae3a8e07835c41abfd453874bbb4abd46b2a59"
+      }
+    },
+    {
+      "t": 0,
+      "variant": "cream-glaze",
+      "pixelRatio": 0.95584,
+      "chanP99": 162,
+      "chanMax": 166,
+      "regionDEmax": 40.188,
+      "headline": 0,
+      "files": {
+        "web": "3e6ff0409361b96023e20cb01a590249a584ad35b1a963386b9f51f912c95376",
+        "ios": "d371a151b8febdef86b4bab39f5122080d4e424aaada67a6ca2fd48e8fc1ff11"
+      }
+    },
+    {
+      "t": 2,
+      "variant": "cream-glaze",
+      "pixelRatio": 0.95619,
+      "chanP99": 163,
+      "chanMax": 166,
+      "regionDEmax": 40.011,
+      "headline": 0,
+      "files": {
+        "web": "bcab4ce09c866de55383ac1552b7970157c0424bd24598b9a0743fbebf58ee9d",
+        "ios": "5b38d3a6f0a5cdb796978d654d45ac8c5570baa58283bad08a599bbcae9527f9"
+      }
+    },
+    {
+      "t": 5,
+      "variant": "cream-glaze",
+      "pixelRatio": 0.957,
+      "chanP99": 163,
+      "chanMax": 166,
+      "regionDEmax": 40.184,
+      "headline": 0,
+      "files": {
+        "web": "9aa125470442b0e85b12095d14cceebcca14b6c75f44f30c72179e04ec70147d",
+        "ios": "c5e46cd7f6ede88d95417c487dae3a8e07835c41abfd453874bbb4abd46b2a59"
+      }
+    },
+    {
+      "t": 0,
+      "variant": "dense-crazing",
+      "pixelRatio": 0.09592,
+      "chanP99": 92,
+      "chanMax": 224,
+      "regionDEmax": 0.983,
+      "headline": 0,
+      "files": {
+        "web": "e1af5b2353513bbf4fcd200497549f70374a0bf849697e7bd9c6edb378d3422d",
+        "ios": "d371a151b8febdef86b4bab39f5122080d4e424aaada67a6ca2fd48e8fc1ff11"
+      }
+    },
+    {
+      "t": 2,
+      "variant": "dense-crazing",
+      "pixelRatio": 0.09624,
+      "chanP99": 90,
+      "chanMax": 222,
+      "regionDEmax": 0.995,
+      "headline": 0,
+      "files": {
+        "web": "413284ec1b6be130564ac37a4a93fa94f9aa5c70029bb04b92f913f33bd93aca",
+        "ios": "5b38d3a6f0a5cdb796978d654d45ac8c5570baa58283bad08a599bbcae9527f9"
+      }
+    },
+    {
+      "t": 5,
+      "variant": "dense-crazing",
+      "pixelRatio": 0.09853,
+      "chanP99": 92,
+      "chanMax": 219,
+      "regionDEmax": 1.067,
+      "headline": 0,
+      "files": {
+        "web": "d45445764c816ff93856136aa9f6ae2c4374a3432a42b2174415a028a909dc3a",
+        "ios": "c5e46cd7f6ede88d95417c487dae3a8e07835c41abfd453874bbb4abd46b2a59"
+      }
+    },
+    {
+      "t": 0,
+      "variant": "satin",
+      "pixelRatio": 0.10283,
+      "chanP99": 104,
+      "chanMax": 125,
+      "regionDEmax": 21.188,
+      "headline": 0,
+      "files": {
+        "web": "e0b4357e04a52e23d385163f5d5051ce5ad0b7f5c4acaac7e04bce83b3111ca2",
+        "ios": "d371a151b8febdef86b4bab39f5122080d4e424aaada67a6ca2fd48e8fc1ff11"
+      }
+    },
+    {
+      "t": 2,
+      "variant": "satin",
+      "pixelRatio": 0.10205,
+      "chanP99": 104,
+      "chanMax": 125,
+      "regionDEmax": 22.519,
+      "headline": 0,
+      "files": {
+        "web": "7d0dfdb748597ce4d20398c72ad30b35a6fe6713d0fdded0f98a83ba288afc66",
+        "ios": "5b38d3a6f0a5cdb796978d654d45ac8c5570baa58283bad08a599bbcae9527f9"
+      }
+    },
+    {
+      "t": 5,
+      "variant": "satin",
+      "pixelRatio": 0.1028,
+      "chanP99": 104,
+      "chanMax": 125,
+      "regionDEmax": 24.254,
+      "headline": 0,
+      "files": {
+        "web": "a1836eda3c1c3534c2448c6e47e32a694471fdf9005e749dd3ede161aad4e58e",
+        "ios": "c5e46cd7f6ede88d95417c487dae3a8e07835c41abfd453874bbb4abd46b2a59"
+      }
+    },
+    {
+      "t": 0,
+      "variant": "tilted",
+      "pixelRatio": 0.73377,
+      "chanP99": 173,
+      "chanMax": 244,
+      "regionDEmax": 50.66,
+      "headline": 0,
+      "files": {
+        "web": "5e16b6ee593193724703fea817f45cc234ba65649b81d69fb80ec61ca18248fc",
+        "ios": "d371a151b8febdef86b4bab39f5122080d4e424aaada67a6ca2fd48e8fc1ff11"
+      }
+    },
+    {
+      "t": 2,
+      "variant": "tilted",
+      "pixelRatio": 0.70888,
+      "chanP99": 173,
+      "chanMax": 243,
+      "regionDEmax": 53.64,
+      "headline": 0,
+      "files": {
+        "web": "1df57a6113389d0c0e7fa1a935fcdb6d13d2a611c08f6e54e5c3f749b712fbe9",
+        "ios": "5b38d3a6f0a5cdb796978d654d45ac8c5570baa58283bad08a599bbcae9527f9"
+      }
+    },
+    {
+      "t": 5,
+      "variant": "tilted",
+      "pixelRatio": 0.73067,
+      "chanP99": 173,
+      "chanMax": 243,
+      "regionDEmax": 57.53,
+      "headline": 0,
+      "files": {
+        "web": "7e681befbc9b88d525232a4a7deb611eb1ccaa26a71b0f215f89cb73f59f734e",
+        "ios": "c5e46cd7f6ede88d95417c487dae3a8e07835c41abfd453874bbb4abd46b2a59"
+      }
+    },
+    {
+      "t": 0,
+      "variant": "deep-stained-cracks",
+      "pixelRatio": 0.01529,
+      "chanP99": 18,
+      "chanMax": 48,
+      "regionDEmax": 0.967,
+      "headline": 45,
+      "files": {
+        "web": "bb20965ace2b167f24e37b0fadc1ac0535bc18fcba8375c5d8b76bdc83a27265",
+        "ios": "d371a151b8febdef86b4bab39f5122080d4e424aaada67a6ca2fd48e8fc1ff11"
+      }
+    },
+    {
+      "t": 2,
+      "variant": "deep-stained-cracks",
+      "pixelRatio": 0.01527,
+      "chanP99": 18,
+      "chanMax": 41,
+      "regionDEmax": 0.955,
+      "headline": 45.1,
+      "files": {
+        "web": "907a036247e36e642a5a8c8f154a815ba608090e6e1769b03b8d9cbc56079019",
+        "ios": "5b38d3a6f0a5cdb796978d654d45ac8c5570baa58283bad08a599bbcae9527f9"
+      }
+    },
+    {
+      "t": 5,
+      "variant": "deep-stained-cracks",
+      "pixelRatio": 0.01574,
+      "chanP99": 18,
+      "chanMax": 37,
+      "regionDEmax": 0.961,
+      "headline": 44.6,
+      "files": {
+        "web": "3087946dd8b0d782e09f8109a81532497d4eceb57398f26d85f292b8cec8ff32",
+        "ios": "c5e46cd7f6ede88d95417c487dae3a8e07835c41abfd453874bbb4abd46b2a59"
+      }
+    },
+    {
+      "t": 0,
+      "variant": "high-lamp-lit-room",
+      "pixelRatio": 0.73929,
+      "chanP99": 141,
+      "chanMax": 195,
+      "regionDEmax": 28.132,
+      "headline": 0,
+      "files": {
+        "web": "a9f369dcc15f8bbb0db3a946bfa34f63412770512c250f40a3c8dbfe993dadd9",
+        "ios": "d371a151b8febdef86b4bab39f5122080d4e424aaada67a6ca2fd48e8fc1ff11"
+      }
+    },
+    {
+      "t": 2,
+      "variant": "high-lamp-lit-room",
+      "pixelRatio": 0.74883,
+      "chanP99": 142,
+      "chanMax": 197,
+      "regionDEmax": 29.167,
+      "headline": 0,
+      "files": {
+        "web": "0dd76d4c88b2ebd6ccb8c159b94b85fa98cc7076f2ad2b6257bea3cd58164855",
+        "ios": "5b38d3a6f0a5cdb796978d654d45ac8c5570baa58283bad08a599bbcae9527f9"
+      }
+    },
+    {
+      "t": 5,
+      "variant": "high-lamp-lit-room",
+      "pixelRatio": 0.74333,
+      "chanP99": 141,
+      "chanMax": 196,
+      "regionDEmax": 29.375,
+      "headline": 0,
+      "files": {
+        "web": "f57a153b8030766d7dd606f1e8634832f24b1d4941b29ce42d15fcb39f9db561",
+        "ios": "c5e46cd7f6ede88d95417c487dae3a8e07835c41abfd453874bbb4abd46b2a59"
+      }
+    }
+  ],
+  "summary": {
+    "minHeadline": 99.9,
+    "meanHeadline": 99.9,
+    "pass": true,
+    "passLine": 95
+  },
+  "variants": {
+    "cream-glaze": {
+      "minHeadline": 0,
+      "expectedToFail": true,
+      "fails": true
+    },
+    "dense-crazing": {
+      "minHeadline": 0,
+      "expectedToFail": true,
+      "fails": true
+    },
+    "satin": {
+      "minHeadline": 0,
+      "expectedToFail": true,
+      "fails": true
+    },
+    "tilted": {
+      "minHeadline": 0,
+      "expectedToFail": true,
+      "fails": true
+    },
+    "deep-stained-cracks": {
+      "minHeadline": 44.6,
+      "expectedToFail": true,
+      "fails": true
+    },
+    "high-lamp-lit-room": {
+      "minHeadline": 0,
+      "expectedToFail": true,
+      "fails": true
+    }
+  },
+  "live": {
+    "date": "2026-12-17",
+    "checks": {
+      "plays": {
+        "pass": true,
+        "detail": "runtime: 18 distinct frames over at least 3s (18 samples); expected at least 3; demo: 18 distinct frames over at least 3s (18 samples); expected at least 3"
+      },
+      "responds": {
+        "pass": true,
+        "detail": "runtime: tiltX: pixels change at t=0; tiltY: pixels change at t=0; demo: tiltX: pixels change at t=0; tiltY: pixels change at t=0"
+      },
+      "flash": {
+        "pass": true,
+        "detail": "runtime: 21 startup screenshots; poster luminance 0.347, no white or black flash; demo: 21 startup screenshots; poster luminance 0.151, no white or black flash"
+      },
+      "clean": {
+        "pass": true,
+        "detail": "runtime: zero page/console/request errors; no context warning or lost context; demo: zero page/console/request errors; no context warning or lost context"
+      },
+      "installed": {
+        "pass": true,
+        "detail": "plays: 13 distinct frames over at least 3s (13 samples); expected at least 3; clean: zero page/console/request errors; no context warning or lost context"
+      },
+      "knobs": {
+        "pass": true,
+        "detail": "10 knobs change pixels across their ranges (default endpoints excluded)",
+        "dead": [],
+        "knobs": {
+          "accent": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "hue120",
+                "value": "#662F6A",
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "crazing": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "gloss": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "pooling": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "grain": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "roomLight": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 0.3,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "lightHeight": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 1.4,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 4,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "crackDepth": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0.1,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 1,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "stain": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 0.6,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          },
+          "sway": {
+            "pass": true,
+            "dead": false,
+            "endpoints": [
+              {
+                "endpoint": "min",
+                "value": 0,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              },
+              {
+                "endpoint": "max",
+                "value": 0.15,
+                "changed": true,
+                "t": 2,
+                "sameAsDefault": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "pass": true
+  }
+}
